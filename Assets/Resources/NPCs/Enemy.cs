@@ -94,6 +94,7 @@ public static class EnemyID
     public static readonly GameObject Peaclock = LoadNPC("Peaclock/Peaclock");
     public static readonly GameObject Snobble = LoadNPC("Snobble/Snobble");
     public static readonly GameObject BoxerEnemy = LoadNPC("Boxer/Boxer");
+    public static readonly GameObject BirdKnightBoss = LoadNPC("Boss/Knights/BirdKnight");
 }
 public class Enemy : Entity, IImpactedByProjIFrames
 {
