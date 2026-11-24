@@ -10,7 +10,7 @@ public partial class Entity : MonoBehaviour
     public float Life { get; set; } = 10f;
     public float MaxLife { get; set; } = -1;
     public float DamageTaken { get; protected set; } = 0;
-    public bool SpawnedIn = false;
+    public bool SpawnedIn { get; protected set; } = false;
     public static readonly string PlayerTag = "Player";
     public static readonly string ProjTag = "Proj";
     public static readonly string EnemyTag = "Enemy";
@@ -55,7 +55,7 @@ public partial class Entity : MonoBehaviour
     {
 
     }
-    public bool HasCalledInit = false;
+    public bool HasCalledInit { get; protected set; } = false;
     public void Start()
     {
         if(!HasCalledInit)
