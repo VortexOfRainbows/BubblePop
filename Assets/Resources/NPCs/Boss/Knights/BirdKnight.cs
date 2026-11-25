@@ -11,15 +11,18 @@ public class BirdKnight : Enemy
     public override float Inertia => 0.96f;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
-        data.BaseMaxLife = 10;
+        data.BaseMaxLife = 100;
         data.BaseMaxCoin = 25;
         data.BaseMinCoin = 25;
         data.Cost = 10;
         data.WaveNumber = 10;
+        data.Rarity = 6;
     }
     public override void ModifyUIOffsets(ref Vector2 offset, ref float scale)
     {
-        scale *= 1.1f;
+        scale *= 0.775f;
+        offset.x -= 0.34f;
+        offset.y -= 0.7f;
     }
     public void UpdateDirection(float i)
     {
@@ -30,8 +33,11 @@ public class BirdKnight : Enemy
     public Transform LanceHand;
     public Transform ClawHand;
     public CircleCollider2D LanceTip;
+    public int AIState = 0;
     public float AITimer = 0;
+    public int FeathersThrown = 0;
     public bool HasPlayedChargeSound = false;
+    public bool CanFireFeathers = false;
     public void SetAnimationDefaults(float p)
     {
         p = Mathf.Clamp01(p);
@@ -63,85 +69,192 @@ public class BirdKnight : Enemy
         Vector2 offset = new Vector2(-Mathf.Sin(p * Mathf.PI * 1.5f) * (p * 0.75f + 0.75f), 0).RotatedBy(LanceHand.transform.localEulerAngles.z * Mathf.Deg2Rad);
         LanceHand.transform.localPosition = LanceHand.transform.localPosition + (Vector3)(offset);
     }
+    public void FeatherThrowWindUpAnimation(float p)
+    {
+        p = Mathf.Clamp01(p);
+        Vector2 toPlayer = Target.Position - (Vector2)transform.position;
+        toPlayer.x *= Utils.SignNoZero(Visual.transform.localScale.x);
+        toPlayer = toPlayer.normalized;
+        ClawHand.transform.LerpLocalPosition(toPlayer * 0.25f + (toPlayer * 0.75f).RotatedBy(Utils.TwoPI / 3f), p * p);
+        ClawHand.transform.LerpLocalEulerZ(45, p);
+
+        LanceHand.transform.LerpLocalPosition(new Vector2(-0.7f, 0.3f), p);
+        LanceHand.transform.LerpLocalEulerZ(-24, p * p);
+    }
+    public void ThrowShotgunAnimation(float p)
+    {
+        p = Mathf.Clamp01(p);
+        if (p <= 0)
+            return;
+        Vector2 toPlayer = Target.Position - (Vector2)transform.position;
+        toPlayer.x *= Utils.SignNoZero(Visual.transform.localScale.x);
+        toPlayer = toPlayer.normalized;
+
+        ClawHand.transform.LerpLocalPosition(toPlayer * 0.25f + (toPlayer * 0.75f).RotatedBy(Mathf.Lerp(Utils.TwoPI / 3f, -Utils.HalfPI, p)), p);
+        ClawHand.transform.LerpLocalEulerZ(Mathf.Lerp(60, -45, p), p);
+        LanceHand.transform.LerpLocalPosition(new Vector2(-0.6f, 0.3f), p);
+        LanceHand.transform.LerpLocalEulerZ(-24 + Mathf.Sin(p * Mathf.PI) * 2, p );
+
+        if (p > 0.25f && p < 0.9f)
+        {
+            Vector2 offset = (Vector2)ClawHand.transform.localPosition * 7;
+            offset.x *= Utils.SignNoZero(Visual.transform.localScale.x);
+            Vector2 ClawToPlayer = (Target.Position - (Vector2)ClawHand.transform.position).normalized;
+            ParticleManager.NewParticle((Vector2)ClawHand.transform.position + ClawToPlayer * 0.25f, Utils.RandFloat(1.6f, 1.8f), ClawToPlayer * 5 + offset, 2, Utils.RandFloat(0.6f, .8f), ParticleManager.ID.Pixel, Color.red.WithAlpha(0.5f));
+        }
+    }
+    public void DefaultMovement(Vector2 moveDir)
+    {
+        SetAnimationDefaults(0.1f + (AITimer / 100f) * (AITimer / 100f));
+        RB.velocity += moveDir * MoveSpeed;
+        RB.velocity *= Inertia;
+        if (Mathf.Abs(RB.velocity.x) > 0.1f)
+            UpdateDirection(RB.velocity.x);
+    }
     public override void AI()
     {
+        Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         Vector2 moveDir = GetPathfindingToPlayerNorm();
         int soundChance = Random.Range(1, 500);
         if (soundChance == 1)
         {
             AudioManager.PlaySound(SoundID.DuckNoise, transform.position, 0.13f, 1.2f);
         }
-        AITimer++;
-        if(AITimer > 100) // Begin winding up attack
+        if(AITimer > 100 || AITimer < 0 || (HasLineOfSightWithTarget && toPlayer.magnitude < 24))
         {
-            float windUpPercent = (AITimer - 100) / 75f;
-            float preparePercent = (AITimer - 215) / 25f;
-            float chargePercent = (AITimer - 245) / 50f;
-
-            SetAnimationDefaults(1);
-            WindupAnimation(windUpPercent);
-            PrepareAnimation(preparePercent);
-            ChargeWindUpAnimation(chargePercent);
-
-            if (windUpPercent > 0.8f && windUpPercent < 1.4f)
+            AITimer++;
+        }
+        else
+        {
+            AITimer = 0;
+        }
+        if (AIState == 0) //ChargeAttack
+        {
+            if (AITimer > 100) // Begin winding up attack
             {
-                if(!HasPlayedChargeSound && windUpPercent > 1.2f)
+                float windUpPercent = (AITimer - 100) / 75f;
+                float preparePercent = (AITimer - 215) / 25f;
+                float chargePercent = (AITimer - 245) / 50f;
+
+                SetAnimationDefaults(1);
+                WindupAnimation(windUpPercent);
+                PrepareAnimation(preparePercent);
+                ChargeWindUpAnimation(chargePercent);
+
+                if (windUpPercent > 0.8f && windUpPercent < 1.4f)
                 {
-                    HasPlayedChargeSound = true;
-                    AudioManager.PlaySound(SoundID.Infect, transform.position, 1.0f, 1.6f);
+                    if (!HasPlayedChargeSound && windUpPercent > 1.2f)
+                    {
+                        HasPlayedChargeSound = true;
+                        AudioManager.PlaySound(SoundID.Infect, transform.position, 1.0f, 1.6f);
+                    }
+                    Vector2 randCircle = Utils.RandCircleEdge(1);
+                    ParticleManager.NewParticle((Vector2)LanceTip.bounds.center + randCircle + new Vector2(0, Utils.RandFloat(-2.5f, 0.25f)), Utils.RandFloat(1, 2), -randCircle * 5, 1, 0.3f, ParticleManager.ID.Pixel, Color.red);
                 }
-                Vector2 randCircle = Utils.RandCircleEdge(1);
-                ParticleManager.NewParticle((Vector2)LanceTip.bounds.center + randCircle + new Vector2(0, Utils.RandFloat(-1.5f, 0.5f)), Utils.RandFloat(1, 2), -randCircle * 5, 1, 0.3f, ParticleManager.ID.Pixel, ColorHelper.RarityColors[5]);
-            }
-            else
-                HasPlayedChargeSound = false;
+                else
+                    HasPlayedChargeSound = false;
 
-            if (chargePercent >= 1f) //cycle for now
-            {
-                AITimer = -110;
-                RB.velocity += 24 * moveDir;
-                AudioManager.PlaySound(SoundID.GolemMultiShoot, transform.position, 1.5f, 1.5f);
+                if (chargePercent >= 1f) //cycle for now
+                {
+                    AITimer = -110;
+                    RB.velocity += 24 * moveDir;
+                    AudioManager.PlaySound(SoundID.GolemMultiShoot, transform.position, 1.5f, 1.5f);
+                }
+                else if (windUpPercent < 1.0f)
+                {
+                    RB.velocity += (0.05f * MoveSpeed + Mathf.Clamp01(chargePercent) * 0.5f) * moveDir;
+                    UpdateDirection(RB.velocity.x);
+                    RB.velocity *= Inertia;
+                }
+                else
+                {
+                    UpdateDirection(toPlayer.x);
+                    RB.velocity *= Inertia;
+                }
             }
-            else if(windUpPercent < 1.0f)
+            else if (AITimer < 0)
             {
-                RB.velocity += (0.05f * MoveSpeed + Mathf.Clamp01(chargePercent) * 0.5f) * moveDir;
+                if (RB.velocity.magnitude > 1)
+                {
+                    for (int i = 0; i < Utils.RandInt(1, 3); ++i)
+                        ParticleManager.NewParticle(LanceTip.bounds.center, Utils.RandFloat(2, 2.5f), RB.velocity * Utils.RandFloat(-0.2f, 0.8f), 1, Utils.RandFloat(0.5f, 1.4f), ParticleManager.ID.Pixel, Color.red);
+                }
+                if (AITimer % 10 == 0)
+                {
+                    AudioManager.PlaySound(SoundID.GolemMultiShoot, transform.position, 1.5f, 2.5f);
+                }
+                if (AITimer % 20 == 0)
+                    for (int i = -1; i <= 1; i += 2)
+                        Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (RB.velocity.normalized * 2).RotatedBy(Mathf.PI * i / 2f), 1, this, 1);
+                if (AITimer == -1)
+                {
+                    for (int i = -1; i <= 1; ++i)
+                        Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (RB.velocity.normalized * 3).RotatedBy(Mathf.PI * i * 0.15f), 1, this, 1);
+                    AITimer = 0;
+                    AIState = 1;
+                }
                 UpdateDirection(RB.velocity.x);
-                RB.velocity *= Inertia;
+            }
+            else //Default move behavior
+                DefaultMovement(moveDir);
+        }
+        else if(AIState == 1) //ShotgunAttack
+        {
+            if(AITimer >= 100)
+            {
+                UpdateDirection(toPlayer.x);
+                RB.velocity *= Inertia * 0.95f;
+
+                float windUpPercent = (AITimer - 100) / 20f;
+                float throwPercent = (AITimer - 120) / 35f;
+                Vector2 ClawToPlayer = (Target.Position - (Vector2)ClawHand.transform.position).normalized;
+                if(throwPercent > 0.65f)
+                {
+                    if(CanFireFeathers)
+                    {
+                        int count = FeathersThrown + 2;
+                        for (int i = 0; i < count; ++i)
+                        {
+                            Vector2 circular = ClawToPlayer.RotatedBy(Mathf.Lerp(-1, 1, (i + 0.5f) / count) * (10 + count * 10f) * Mathf.Deg2Rad);
+                            Projectile.NewProjectile<RedFeather>((Vector2)ClawHand.transform.position + circular * 0.75f, circular * (3f - FeathersThrown), 1, this, 1);
+                        }
+                        AudioManager.PlaySound(SoundID.GolemShoot, ClawHand.transform.position, 1.5f, 1.5f);
+                        CanFireFeathers = false;
+                        RB.velocity += -toPlayer * (0.05f * count);
+                        ++FeathersThrown;
+                    }
+                }
+                if (throwPercent > 1)
+                {
+                    if(FeathersThrown < 3)
+                    {
+                        AITimer = 130;
+                        CanFireFeathers = true;
+                    }
+                    else if(throwPercent > 1.5f)
+                    {
+                        AITimer = 0;
+                        AIState = 0;
+                        RB.velocity *= 0.1f;
+                        RB.velocity += toPlayer * 0.1f;
+                    }
+                    else
+                        SetAnimationDefaults(0.1f);
+                }
+                else
+                    ThrowShotgunAnimation(throwPercent);
+                if (throwPercent < 0)
+                {
+                    SetAnimationDefaults(1);
+                    FeatherThrowWindUpAnimation(windUpPercent);
+                }
             }
             else
             {
-                UpdateDirection(Target.Position.x - transform.position.x);
-                RB.velocity *= Inertia;
+                FeathersThrown = 0;
+                CanFireFeathers = true;
+                DefaultMovement(moveDir);
             }
-        }
-        else if(AITimer < 0)
-        {
-            if(RB.velocity.magnitude > 1)
-            {
-                for(int i = 0; i < Utils.RandInt(1, 3); ++i)
-                    ParticleManager.NewParticle(LanceTip.bounds.center, Utils.RandFloat(2, 2.5f), RB.velocity * Utils.RandFloat(-0.2f, 0.8f), 1, Utils.RandFloat(0.5f, 1.4f), ParticleManager.ID.Pixel, ColorHelper.RarityColors[5]);
-            }
-            if(AITimer % 10 == 0)
-            {
-                AudioManager.PlaySound(SoundID.GolemMultiShoot, transform.position, 1.5f, 2.5f);
-            }
-            if (AITimer % 20 == 0)
-                for (int i = -1; i <= 1; i += 2)
-                    Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (RB.velocity.normalized * 2).RotatedBy(Mathf.PI * i / 2f), 1, this, 1);
-            if(AITimer == -1)
-            {
-                for (int i = -1; i <= 1; ++i)
-                    Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (RB.velocity.normalized * 3).RotatedBy(Mathf.PI * i * 0.15f), 1, this, 1);
-            }
-            UpdateDirection(RB.velocity.x);
-        }
-        else //Default move behavior
-        {
-            SetAnimationDefaults(0.1f + (AITimer / 100f) * (AITimer / 100f));
-            RB.velocity += moveDir * MoveSpeed;
-            RB.velocity *= Inertia;
-            if (Mathf.Abs(RB.velocity.x) > 0.1f)
-                UpdateDirection(RB.velocity.x);
         }
         float tilt = Mathf.Sqrt(Mathf.Abs(RB.velocity.x)) * Utils.SignNoZero(Visual.transform.localScale.x) * -0.5f;
         tilt += RB.velocity.y * 1.0f * Utils.SignNoZero(Visual.transform.localScale.x);
