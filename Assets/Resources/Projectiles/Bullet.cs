@@ -1,5 +1,3 @@
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 
 public class Bullet : Projectile
@@ -24,7 +22,7 @@ public class Bullet : Projectile
     }
     public override void AI()
     {
-        transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one * 0.5f * SizeMult, 0.06f);
+        transform.localScale = Vector3.Lerp(transform.localScale, 0.5f * SizeMult * Vector3.one, 0.06f);
         if(Data.Length > 5)
         {
             float curveFactor = Data[5];
@@ -232,6 +230,51 @@ public class SnowBullet : Bullet
         {
             Vector2 circular = new Vector2(Utils.RandFloat(3) * SizeMult, 0).RotatedBy(Utils.RandFloat(Mathf.PI * 2));
             ParticleManager.NewParticle((Vector2)transform.position, Utils.RandFloat(0.2f, 0.3f) * SizeMult, circular + Vector2.up * 0.2f, 1f, Utils.RandFloat(0.3f, 0.4f), ParticleManager.ID.Snow, Color.white);
+        }
+    }
+}
+public class RedFeather : Projectile
+{
+    public float SizeMult => Data.Length > 0 ? Data[0] : 1f;
+    public override void Init()
+    {
+        SpriteRenderer.sprite = Main.TextureAssets.RedFeather;
+        SpriteRendererGlow.transform.localScale *= 1.1f;
+        SpriteRenderer.material = Main.TextureAssets.SpriteGlowmask;
+        SpriteRendererGlow.material = Main.TextureAssets.AdditiveShader;
+        SpriteRendererGlow.color = new Color(1, 0, 0, 0.5f);
+        cmp.c2D.radius *= 1f;
+        transform.localScale *= 0.2f * SizeMult;
+        Friendly = false;
+        Hostile = true;
+    }
+    public override void AI()
+    {
+            Vector2 norm = RB.velocity.normalized;
+        transform.SetLocalEulerZ(norm.ToRotation() * Mathf.Rad2Deg - 90);
+        transform.localScale = Vector3.Lerp(transform.localScale, 0.8f * SizeMult * Vector3.one, 0.1f);
+        RB.velocity *= 1.02f;
+        float deathTime = 330;
+        float FadeOutTime = 15;
+        if (timer > deathTime + FadeOutTime)
+            Kill();
+        ParticleManager.NewParticle((Vector2)transform.position - norm * 0.2f, 2.0f, norm * -.75f + RB.velocity * 0.1f, 0.5f, .5f, ParticleManager.ID.Pixel, SpriteRendererGlow.color);
+        if (timer > deathTime)
+        {
+            float alphaOut = 1 - (timer - deathTime) / FadeOutTime;
+            SpriteRenderer.color = SpriteRenderer.color.WithAlpha(alphaOut);
+            SpriteRendererGlow.color = SpriteRendererGlow.color.WithAlpha(alphaOut);
+        }
+        timer++;
+    }
+    public override void OnKill()
+    {
+        Color c = SpriteRendererGlow.color.WithAlpha(1);
+        for (int i = 0; i < 6; i++)
+        {
+            Vector2 circular = new Vector2(Utils.RandFloat(3) * SizeMult, 0).RotatedBy(Utils.RandFloat(Mathf.PI * 2));
+            ParticleManager.NewParticle((Vector2)transform.position, Utils.RandFloat(0.3f, 0.4f) * SizeMult, circular, 1f, 0.3f, 2, c);
+            ParticleManager.NewParticle((Vector2)transform.position, Utils.RandFloat(2f, 4f) * SizeMult, circular, 1f, 0.3f, 3, c);
         }
     }
 }

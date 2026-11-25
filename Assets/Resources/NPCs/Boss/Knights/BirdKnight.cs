@@ -24,7 +24,7 @@ public class BirdKnight : Enemy
     public void UpdateDirection(float i)
     {
         i = i >= 0 ? 1 : -1;
-        Visual.transform.localScale = new Vector3(i * 1.0f, 1.0f, 1);
+        Visual.transform.localScale = new Vector3(i * 1.25f, 1.25f, 1);
     }
     public Transform Feather;
     public Transform LanceHand;
@@ -52,7 +52,7 @@ public class BirdKnight : Enemy
         p = Mathf.Clamp01(p);
         LanceHand.transform.LerpLocalPosition(new Vector2(-0.5f, 0.2f), p);
         Vector2 toPlayer = (Target.Position - (Vector2)LanceHand.transform.position);
-        toPlayer.x *= Visual.transform.localScale.x;
+        toPlayer.x *= Utils.SignNoZero(Visual.transform.localScale.x);
         LanceHand.transform.LerpLocalEulerZ(-12 + toPlayer.ToRotation() * Mathf.Rad2Deg, p * p);
         ClawHand.transform.LerpLocalPosition(new Vector2(0.3f, 0.45f), p);
     }
@@ -98,14 +98,19 @@ public class BirdKnight : Enemy
 
             if (chargePercent >= 1f) //cycle for now
             {
-                AITimer = -100;
-                RB.velocity += 12 * moveDir;
+                AITimer = -110;
+                RB.velocity += 24 * moveDir;
                 AudioManager.PlaySound(SoundID.GolemMultiShoot, transform.position, 1.5f, 1.5f);
             }
-            else
+            else if(windUpPercent < 1.0f)
             {
                 RB.velocity += (0.05f * MoveSpeed + Mathf.Clamp01(chargePercent) * 0.5f) * moveDir;
                 UpdateDirection(RB.velocity.x);
+                RB.velocity *= Inertia;
+            }
+            else
+            {
+                UpdateDirection(Target.Position.x - transform.position.x);
                 RB.velocity *= Inertia;
             }
         }
@@ -113,13 +118,22 @@ public class BirdKnight : Enemy
         {
             if(RB.velocity.magnitude > 1)
             {
-                for(int i = 0; i < 2; ++i)
-                    ParticleManager.NewParticle(Vector2.Lerp(LanceHand.transform.position, LanceTip.bounds.center, 0.25f), Utils.RandFloat(2, 2.5f), RB.velocity * Utils.RandFloat(-0.2f, 0.8f), 1, Utils.RandFloat(0.5f, 1.4f), ParticleManager.ID.Pixel, ColorHelper.RarityColors[5]);
+                for(int i = 0; i < Utils.RandInt(1, 3); ++i)
+                    ParticleManager.NewParticle(LanceTip.bounds.center, Utils.RandFloat(2, 2.5f), RB.velocity * Utils.RandFloat(-0.2f, 0.8f), 1, Utils.RandFloat(0.5f, 1.4f), ParticleManager.ID.Pixel, ColorHelper.RarityColors[5]);
             }
             if(AITimer % 10 == 0)
             {
                 AudioManager.PlaySound(SoundID.GolemMultiShoot, transform.position, 1.5f, 2.5f);
             }
+            if (AITimer % 20 == 0)
+                for (int i = -1; i <= 1; i += 2)
+                    Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (RB.velocity.normalized * 2).RotatedBy(Mathf.PI * i / 2f), 1, this, 1);
+            if(AITimer == -1)
+            {
+                for (int i = -1; i <= 1; ++i)
+                    Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (RB.velocity.normalized * 3).RotatedBy(Mathf.PI * i * 0.15f), 1, this, 1);
+            }
+            UpdateDirection(RB.velocity.x);
         }
         else //Default move behavior
         {
@@ -129,12 +143,12 @@ public class BirdKnight : Enemy
             if (Mathf.Abs(RB.velocity.x) > 0.1f)
                 UpdateDirection(RB.velocity.x);
         }
-        float tilt = Mathf.Sqrt(Mathf.Abs(RB.velocity.x)) * Visual.transform.localScale.x * -0.5f;
-        tilt += RB.velocity.y * 1.0f * Visual.transform.localScale.x;
+        float tilt = Mathf.Sqrt(Mathf.Abs(RB.velocity.x)) * Utils.SignNoZero(Visual.transform.localScale.x) * -0.5f;
+        tilt += RB.velocity.y * 1.0f * Utils.SignNoZero(Visual.transform.localScale.x);
         if (AITimer < 0)
             tilt = 0;
         Visual.transform.localEulerAngles = Vector3.forward * Mathf.LerpAngle(Visual.transform.localEulerAngles.z, tilt, 0.05f);
-        Feather.transform.LerpLocalEulerZ(Mathf.Clamp(RB.velocity.x * 15f * Visual.transform.localScale.x + RB.velocity.y * 10f, -25, 25), 0.1f);
+        Feather.transform.LerpLocalEulerZ(Mathf.Clamp(RB.velocity.x * 15f * Utils.SignNoZero(Visual.transform.localScale.x) + RB.velocity.y * 10f, -25, 25), 0.1f);
     }
     public override void OnKill()
     {

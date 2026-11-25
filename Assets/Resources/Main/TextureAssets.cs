@@ -23,7 +23,7 @@ public partial class Main : MonoBehaviour
         public static Sprite BubbleSprite;
         public static Sprite BubbleSmall;
         public static Sprite[] BathBombShards;
-        public static Sprite Feather;
+        public static Sprite Feather, RedFeather;
         public static Sprite Laser;
         public static Sprite Sparkle;
         public static Sprite Shadow;
@@ -55,6 +55,7 @@ public partial class Main : MonoBehaviour
             BathBombShards = new Sprite[] { Resources.Load<Sprite>("Projectiles/BathBomb/BBS1"), Resources.Load<Sprite>("Projectiles/BathBomb/BBS2"),
                 Resources.Load<Sprite>("Projectiles/BathBomb/BBS3"), Resources.Load<Sprite>("Projectiles/BathBomb/BBS4"), Resources.Load<Sprite>("Projectiles/BathBomb/BBS5") };
             Feather = Resources.Load<Sprite>("Projectiles/Feather");
+            RedFeather = Resources.Load<Sprite>("Projectiles/RedFeather");
             Laser = Resources.Load<Sprite>("Projectiles/Laser");
             Sparkle = Resources.Load<Sprite>("Projectiles/Sparkle");
             GradientLine = Resources.Load<Sprite>("LongGradient");
