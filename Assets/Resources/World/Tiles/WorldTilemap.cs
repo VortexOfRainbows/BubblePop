@@ -88,6 +88,7 @@ public class WorldTilemap : MonoBehaviour
         BorderMap.Reset();
         GroundMap.Reset();
         BottomMap.Reset();
+        TallBorderMap.Reset();
         LiquidMaps.Clear();
         PrepareTileLevel(Layer2Parent, BorderMap, VisualMapSuperParent);
         PrepareTileLevel(VisualMapSuperParent, GroundMap);

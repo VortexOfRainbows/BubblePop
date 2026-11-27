@@ -50,7 +50,7 @@ Sounds Needed:
 
 Done: 	
 
-11/23/26 to 11/25/26
+11/23/26 to 11/26/26
 1. WIP Fencing Fowl "boss" enemy?
 	1. Just imported sprites and assembled.
 	2. Added attack 1 (charge attack), with a projectile release effect and red feather projectiles
@@ -68,6 +68,8 @@ Done:
 	4. Also attacks could get faster as other knights die, and can heal hp.
 	5. Bird night maybe needs a vulnerability period when runs into walls?
 	6. Animation for growing when other knights are killed (maybe grow in size and gain cool looking aura?)
+5. (FIX) Dialogue box is now visible in front of most other UI elements (specifically, powers)
+6. (FIX) Fix bug where looping was causing a buggy softlock
 
 11/14/26 to 11/18/26
 1. Fixed UI offsets for Flamingo and Leonard after hitbox changes adjusted them
