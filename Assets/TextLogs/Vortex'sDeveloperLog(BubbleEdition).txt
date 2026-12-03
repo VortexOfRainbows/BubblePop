@@ -50,20 +50,20 @@ Sounds Needed:
 
 Done: 	
 
-11/23/26 to 11/26/26 and 12/2/26
+11/23/26 to 11/26/26 and 12/2/26 to 12/3/26
 1. WIP Fencing Fowl "boss" enemy?
 	1. Just imported sprites and assembled.
 	2. Added attack 1 (charge attack), with a projectile release effect and red feather projectiles
 	3. Added attack 2 (shotgun attack)
 2. WIP Human Knight boss
 	1. WIP animations (basic skeleton implementation) + compendium
-	2. Attack1: Big Sword Slash
+	2. Attack1: Big Sword Slash, NEEDS: Polish, Particles, Projectiles, Direction checks, SFX, Hitbox/balancing
 	3. Attack2: Shield bash (runs at you with shield and drags sword on ground)
 3. TODO: Ent Knight Boss
 	1. Attack1: Throws hammers
 	2. Attack2: Slams hammer into the ground to release waves of bullets similar to ent death projectile
 4. TODO: Knight Bosses In General
-	1. Animation for assembling from pieces on the ground when boss is activated. Maybe also red shaders to showcase their ghostliness?
+	1. Animation for assembling from pieces on the ground when boss is activated (maybe repurpose for death too). Maybe also red shaders to showcase their ghostliness? 
 	2. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
 	3. For example, bird knight charge attack could now chain into multiple or potentially also release projectiles
 	4. Also attacks could get faster as other knights die, and can heal hp.

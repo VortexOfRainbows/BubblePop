@@ -11,15 +11,15 @@ public static class TileID
     public static Queue<Tuple<DualGridTile, DualGridTile>> WallTileRelationQueue = new();
     public static readonly List<DualGridTile> TileTypes = new();
     public static readonly Dictionary<TileBase, DualGridTile> TileToParentTile = new();
-    public static readonly DualGridTile Dirt = LoadTile("Dirt/DirtTile", 7);
-    public static readonly DualGridTile Grass = LoadTile("Grass/GrassTile", 5);
-    public static readonly DualGridTile Cobblestone = LoadTile("Cobblestone/CobblestoneTile", 2);
     public static readonly DualGridTile Plank = LoadTile("Wood/WoodTile", 1);
+    public static readonly DualGridTile Cobblestone = LoadTile("Cobblestone/CobblestoneTile", 2);
+    public static readonly DualGridTile Snow = LoadTile("Snow/Snow", 3);
     public static readonly DualGridTile DarkGrass = LoadTile("DarkGrass/DarkGrassTile", 4);
+    public static readonly DualGridTile Grass = LoadTile("Grass/GrassTile", 5);
     public static readonly DualGridTile TestTile = LoadTile("TestTile/TestTile", 6);
-    public static readonly DualGridTile Snow = LoadTile("Snow/Snow", 4);
+    public static readonly DualGridTile Dirt = LoadTile("Dirt/DirtTile", 7);
     public static readonly DualGridTile Mushroom = LoadTile("Mushroom/Mushroom", 8);
-    public static readonly DualGridTile Stone = LoadTile("Stone/Stone", 3);
+    public static readonly DualGridTile Stone = LoadTile("Stone/Stone", 9);
 
     public static readonly DualGridTile WoodWall = LoadWall("WoodWall/WoodWall", Plank);
     public static readonly DualGridTile GrassWall = LoadWall("GrassWall/GrassWall", Grass);

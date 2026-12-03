@@ -24,6 +24,12 @@ public class HumanKnight : Enemy
         data.WaveNumber = 10;
         data.Rarity = 6;
     }
+    public Transform LeftLeg, RightLeg;
+    public Transform Body;
+    public Transform ShieldArm;
+    public Transform SwordArm;
+    public CircleCollider2D SwordCollider;
+    public float AITimer = 0;
     public void UpdateDirection(float i)
     {
         i = i >= 0 ? 1 : -1;
@@ -36,11 +42,105 @@ public class HumanKnight : Enemy
         if (Mathf.Abs(RB.velocity.x) > 0.5f)
             UpdateDirection(RB.velocity.x);
     }
+    public void SetAnimationDefaults(float p)
+    {
+        p = Mathf.Clamp01(p);
+        SwordArm.transform.LerpLocalPosition(Vector2.zero, p);
+        SwordArm.transform.LerpLocalEulerZ(0, p);
+        ShieldArm.transform.LerpLocalPosition(Vector2.zero, p);
+        ShieldArm.transform.LerpLocalEulerZ(0, p);
+        Body.transform.LerpLocalPosition(Vector2.zero, p);
+        Body.transform.LerpLocalEulerZ(0, p);
+        LeftLeg.transform.LerpLocalPosition(new Vector2(-0.55f, -0.75f), p);
+        LeftLeg.transform.LerpLocalEulerZ(0, p);
+        RightLeg.transform.LerpLocalPosition(new Vector2(0.35f, -0.725f), p);
+        RightLeg.transform.LerpLocalEulerZ(0, p);
+    }
+    public void WindupAnimation(float p)
+    {
+        p = Mathf.Clamp01(p);
+        SwordArm.transform.LerpLocalPosition(new Vector2(-0.6f, p * -0.05f) + Utils.RandCircleEdge(0.02f * p), p * p);
+        SwordArm.transform.LerpLocalEulerZ(-10, p);
+        ShieldArm.transform.LerpLocalPosition(new Vector2(p * -0.4f, -0.4f + Mathf.Sin(Mathf.PI * p) * 0.7f), p);
+
+        Body.transform.LerpLocalPosition(new Vector2(-0.3f, -0.25f), p);
+        Body.transform.LerpLocalEulerZ(-15f * p, p);
+        LeftLeg.transform.LerpLocalPosition(new Vector2(-1.65f, -0.75f), p);
+    }
+    public void ChargeAnimation(float p)
+    {
+        p = Mathf.Clamp01(p);
+
+        SwordArm.transform.LerpLocalPosition(new Vector2(-0.75f, 0.2f) + Utils.RandCircleEdge(0.02f), p);
+        SwordArm.transform.LerpLocalEulerZ(-30, p);
+
+        float sin = Mathf.Sin(Mathf.PI * p * p);
+        Body.transform.LerpLocalPosition(new Vector2(-0.6f, -0.325f), sin);
+        Body.transform.LerpLocalEulerZ(-18f, sin);
+        LeftLeg.transform.LerpLocalPosition(new Vector2(-1.75f, -0.75f), sin);
+        RightLeg.transform.LerpLocalPosition(new Vector2(0.05f, -0.725f), sin);
+    }
+    public void SwingAnimation(float p)
+    {
+        p = Mathf.Clamp01(p);
+        float pSQR = p * p;
+        float degrees = -30f + 270 * pSQR;
+        Vector2 circular = new Vector2(-pSQR * (3 + 2.25f * Mathf.Sin(Mathf.PI * p)), 0).RotatedBy(degrees * Mathf.Deg2Rad);
+        circular.x *= 1.2f;
+        if (circular.y > 0)
+            circular.y *= 0.7f;
+        else
+            circular.y *= 0.9f;
+        SwordArm.transform.LerpLocalPosition(circular, p);
+        if(p > 0)
+            SwordArm.transform.SetLocalEulerZ(degrees);
+
+        Body.transform.LerpLocalPosition(new Vector2(0f, .1f), pSQR);
+        LeftLeg.transform.LerpLocalPosition(new Vector2(-0.55f, -0.75f), pSQR);
+        ShieldArm.transform.LerpLocalPosition(new Vector2(0, 0.1f), pSQR);
+        RightLeg.transform.LerpLocalPosition(new Vector2(0.35f, -0.725f), pSQR);
+        Body.transform.LerpLocalEulerZ(25f * p, p);
+    }
     public override void AI()
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         Vector2 moveDir = GetPathfindingToPlayerNorm();
-        DefaultMovement(moveDir);
+
+        if(toPlayer.magnitude < 10 || AITimer > 0)
+        {
+            AITimer++;
+            if(AITimer > 20)
+            {
+                float windUpPercent = (AITimer - 20) / 40f;
+                float chargePercent = (AITimer - 60) / 50f;
+                float swingPercent = (AITimer - 110) / 60f;
+                SetAnimationDefaults(1);
+                WindupAnimation(windUpPercent);
+                ChargeAnimation(chargePercent);
+                SwingAnimation(swingPercent);
+                if (swingPercent > 0.0f && swingPercent < 1)
+                {
+                    RB.velocity += moveDir * (MoveSpeed * Mathf.Sin(Mathf.PI * swingPercent) * 5f);
+                }
+                else
+                    RB.velocity *= Inertia * 0.9f;
+                UpdateDirection(RB.velocity.x);
+                if (swingPercent > 1.1f)
+                {
+                    AITimer = -100;
+                }
+            }
+            else
+            {
+                SetAnimationDefaults(0.05f);
+                DefaultMovement(moveDir);
+            }
+        }
+        else
+        {
+            SetAnimationDefaults(0.05f);
+            DefaultMovement(moveDir);
+        }
     }
     public override void OnKill()
     {
