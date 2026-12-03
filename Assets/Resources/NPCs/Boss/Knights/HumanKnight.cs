@@ -7,8 +7,14 @@ public class HumanKnight : Enemy
         inlineThreshold = 0.05f;
         outlineSize *= 0.5f;
     }
-    public override float MoveSpeed => 0.1f;
-    public override float Inertia => 0.96f;
+    public override void ModifyUIOffsets(ref Vector2 offset, ref float scale)
+    {
+        scale *= 0.545f;
+        offset.x += 0.725f;
+        offset.y -= 1.05f;
+    }
+    public override float MoveSpeed => 0.125f;
+    public override float Inertia => 0.95f;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
         data.BaseMaxLife = 100;
@@ -21,13 +27,13 @@ public class HumanKnight : Enemy
     public void UpdateDirection(float i)
     {
         i = i >= 0 ? 1 : -1;
-        Visual.transform.localScale = new Vector3(i, 1.25f, 1.25f);
+        Visual.transform.localScale = new Vector3(i * 1.25f, 1.25f, 1);
     }
     public void DefaultMovement(Vector2 moveDir)
     {
         RB.velocity += moveDir * MoveSpeed;
         RB.velocity *= Inertia;
-        if (Mathf.Abs(RB.velocity.x) > 0.1f)
+        if (Mathf.Abs(RB.velocity.x) > 0.5f)
             UpdateDirection(RB.velocity.x);
     }
     public override void AI()

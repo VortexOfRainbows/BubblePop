@@ -176,12 +176,12 @@ public class DialogueController : MonoBehaviour
         }
         if (t == NPCType.Gachapon || t == NPCType.Shady)
         {
-            AudioManager.PlaySound(SoundID.GhostBlip, soundPos, volume, Utils.RandFloat(1.4f, 1.5f));
+            AudioManager.PlaySound(SoundID.GhostBlip, soundPos, volume, Utils.RandFloat(1.3f, 1.4f));
             return;
         }
         else if(t == NPCType.OilKing)
         {
-            AudioManager.PlaySound(SoundID.KingOilBlip, soundPos, volume, Utils.RandFloat(0.95f, 1.05f));
+            AudioManager.PlaySound(SoundID.KingOilBlip, soundPos, volume * 1.1f, Utils.RandFloat(0.5f, 0.6f));
             return;
         }
         else if(t == NPCType.ThoughtBubble)
