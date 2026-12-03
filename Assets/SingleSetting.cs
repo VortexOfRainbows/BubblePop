@@ -10,7 +10,7 @@ public class SingleSetting : MonoBehaviour
     public TextMeshProUGUI Label;
     public Toggle Toggle;
     public Slider Slider;
-    public KeyCode Key;
+    public Button Button;
     public StandardButton DiscreteButton;
     public TMP_InputField SliderInputField;
     public TextMeshProUGUI DiscreteValueDisplayField;
@@ -41,10 +41,12 @@ public class SingleSetting : MonoBehaviour
         Toggle = 0,
         Slider = 1,
         Discrete = 2,
+        Button = 3,
     }
     public SettingBinder<bool> ToggleBinder;
     public SettingBinder<float> SliderBinder;
     public SettingBinder<int> DiscreteBinder;
+    public SettingBinder<KeyCode> ButtonBinder;
     public SettingType MyType { get; private set; }
     public int DiscreteValueNonInclusiveUpperBound { get; private set; }
     //public void Assign(Func<int> get, Action<int> set, int totalValues = 3)
@@ -173,17 +175,19 @@ public class SingleSetting : MonoBehaviour
         PlayerData.SaveSettingSliders();
     }
     #endregion
-    #region KeyCode
-    public void Assign(string Label, Func<bool> get, Action<bool> set, KeyCode input)
+    #region Button
+    public void Assign(string Label, Func<KeyCode> get, Action<KeyCode> set, KeyCode input)
     {
         this.Label.text = Label;
         BGImage.sprite = Main.TextureAssets.SecondaryUISquare;
-        MyType = SettingType.Toggle;
-        ToggleBinder = new(get, set);
-        LoadToggleSetting();
-        Toggle.gameObject.SetActive(true);
-        BoolModeImage.gameObject.SetActive(true);
-        BoolModeImage.color = ColorHelper.Cyan.WithAlpha(0.5f);
+        MyType = SettingType.Button;
+        ButtonBinder = new(get, set);
+        //LoadKeycodeSetting();
+        Button.gameObject.SetActive(true);
+    }
+    public void LoadKeycodeSetting()
+    {
+        
     }
     #endregion
 }
