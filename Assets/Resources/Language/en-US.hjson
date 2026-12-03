@@ -1907,6 +1907,12 @@
       Description: ...
       Lore: Enemy.BirdKnight.Lore
     }
+    HumanKnight:
+    {
+      Title: Enemy.HumanKnight.Title
+      Description: Enemy.HumanKnight.Description
+      Lore: Enemy.HumanKnight.Lore
+    }
   }
   Dialogue:
   {

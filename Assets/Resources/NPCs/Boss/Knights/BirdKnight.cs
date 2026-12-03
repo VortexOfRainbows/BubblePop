@@ -157,17 +157,19 @@ public class BirdKnight : Enemy
                 if (chargePercent >= 1f) //cycle for now
                 {
                     AITimer = -110;
+                    RB.velocity *= 0.5f;
                     RB.velocity += 24 * moveDir;
                     AudioManager.PlaySound(SoundID.GolemMultiShoot, transform.position, 1.5f, 1.5f);
                 }
                 else if (windUpPercent < 1.0f)
                 {
-                    RB.velocity += (0.05f * MoveSpeed + Mathf.Clamp01(chargePercent) * 0.5f) * moveDir;
+                    RB.velocity += (0.05f * MoveSpeed) * moveDir;
                     UpdateDirection(RB.velocity.x);
                     RB.velocity *= Inertia;
                 }
                 else
                 {
+                    RB.velocity += 1.2f * Mathf.Clamp01(chargePercent) * moveDir;
                     UpdateDirection(toPlayer.x);
                     RB.velocity *= Inertia;
                 }

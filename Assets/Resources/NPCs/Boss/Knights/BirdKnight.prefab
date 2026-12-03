@@ -1820,8 +1820,11 @@ MonoBehaviour:
   LanceHand: {fileID: 3915008536925740970}
   ClawHand: {fileID: 4929748319251106743}
   LanceTip: {fileID: 4026761062448212329}
+  AIState: 0
   AITimer: 0
+  FeathersThrown: 0
   HasPlayedChargeSound: 0
+  CanFireFeathers: 0
 --- !u!1 &8109777246101020421
 GameObject:
   m_ObjectHideFlags: 0
@@ -2115,7 +2118,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2500481615466577727, guid: 7460b23132e1a2e4c9ec0ea4ae57e1eb, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2500481615466577727, guid: 7460b23132e1a2e4c9ec0ea4ae57e1eb, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2159,7 +2162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2794212975230324768, guid: 7460b23132e1a2e4c9ec0ea4ae57e1eb, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2
+      value: 2.4
       objectReference: {fileID: 0}
     - target: {fileID: 2794212975230324768, guid: 7460b23132e1a2e4c9ec0ea4ae57e1eb, type: 3}
       propertyPath: m_LocalScale.y
