@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class SettingsMenu : MonoBehaviour
@@ -91,13 +92,16 @@ public class SettingsMenu : MonoBehaviour
         EstablishConnection();
         SwapToAudio();
     }
+
+    KeyCode temp;
+
     public void EstablishConnection()
     {
         SingleSetting.RequestDivider(AudioLayout, "Audio");
         SingleSetting.RequestNewSetting(AudioLayout).Assign("Sound", () => PlayerData.SFXVolume, val => PlayerData.SFXVolume = val, 0, 1);
         SingleSetting.RequestNewSetting(AudioLayout).Assign("Music", () => PlayerData.MusicVolume, val => PlayerData.MusicVolume = val, 0, 1);
         SingleSetting.RequestDivider(ControlsLayout, "Controls");
-        
+        SingleSetting.RequestNewSetting(ControlsLayout).Assign("Up", () => temp, val => temp = val, KeyCode.W);
         SingleSetting.RequestDivider(GameplayLayout, "Gameplay");
         SingleSetting.RequestNewSetting(GameplayLayout).Assign("Pause During Power Select", () => PlayerData.PauseDuringPowerSelect, val => PlayerData.PauseDuringPowerSelect = val);
         SingleSetting.RequestNewSetting(GameplayLayout).Assign("Pause During Card Select", () => PlayerData.PauseDuringCardSelect, val => PlayerData.PauseDuringCardSelect = val);
