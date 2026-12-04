@@ -26,6 +26,11 @@ public class MeleeHitbox : Projectile
         Friendly = false;
         Hostile = false;
         Penetrate = -1;
+        if(Type == 1)
+        {
+            Friendly = false;
+            Hostile = true;
+        }
     }
     public override void OnHitTarget(Entity target)
     {
@@ -48,7 +53,7 @@ public class MeleeHitbox : Projectile
     }
     public override void AI()
     {
-        if (Type == 0)
+        if (Type == 0 || Type == 1)
         {
             transform.position -= (Vector3)(RB.velocity * Time.fixedDeltaTime);
         }

@@ -24,11 +24,13 @@ public class HumanKnight : Enemy
         data.WaveNumber = 10;
         data.Rarity = 6;
     }
+    public SpecialTrail SwordTrail { get; set; }
     public Transform LeftLeg, RightLeg;
     public Transform Body;
     public Transform ShieldArm;
     public Transform SwordArm;
     public CircleCollider2D SwordCollider;
+    public Transform SwordTip;
     public float AITimer = 0;
     public void UpdateDirection(float i)
     {
@@ -121,6 +123,8 @@ public class HumanKnight : Enemy
                 if (swingPercent > 0.0f && swingPercent < 1)
                 {
                     RB.velocity += moveDir * (MoveSpeed * Mathf.Sin(Mathf.PI * swingPercent) * 5f);
+                    if (SwordTrail == null && swingPercent < 0.5f)
+                        SwordTrail = SpecialTrail.NewTrail(SwordTip, Color.red, .5f, .5f, 0.2f, true, orderInLayer: LayerHelper.Enemy - 1);
                 }
                 else
                     RB.velocity *= Inertia * 0.9f;
@@ -128,6 +132,25 @@ public class HumanKnight : Enemy
                 if (swingPercent > 1.1f)
                 {
                     AITimer = -100;
+                }
+
+                if(swingPercent > .95f && SwordTrail != null)
+                {
+                    SwordTrail.FakeParent = null;
+                    SwordTrail = null;
+                }
+                else if (SwordTrail != null)
+                {
+                    SwordTrail.AIUpdate();
+                    swingPercent = Mathf.Clamp01(swingPercent);
+                    Vector2 circular = new Vector2(0, -1).RotatedBy((-30f + 270 * swingPercent * swingPercent) * Mathf.Deg2Rad * Utils.SignNoZero(Visual.transform.localScale.x));
+                    for (int i = 0; i < 2; ++i)
+                    {
+                        float f = Utils.RandFloat(0.0f, 1);
+                        f *= f;
+                        Vector2 particlePosition = Vector2.Lerp(SwordTip.transform.position, SwordCollider.transform.position, f);
+                        ParticleManager.NewParticle(particlePosition, Mathf.Lerp(3.75f, 2.5f, f), circular * Utils.RandFloat(3, 9), 0.4f, Utils.RandFloat(0.5f, 0.6f), ParticleManager.ID.Pixel, Color.red.WithAlpha(swingPercent));
+                    }
                 }
             }
             else
@@ -138,6 +161,11 @@ public class HumanKnight : Enemy
         }
         else
         {
+            if (SwordTrail != null)
+            {
+                SwordTrail.FakeParent = null;
+                SwordTrail = null;
+            }
             SetAnimationDefaults(0.05f);
             DefaultMovement(moveDir);
         }
