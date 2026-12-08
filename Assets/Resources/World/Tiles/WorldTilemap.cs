@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -31,7 +32,7 @@ public class WorldTilemap : MonoBehaviour
     public static GameObject SnowPile;
     public static GameObject TallGrass;
     public static GameObject Mushroom;
-    public static GameObject BubbleMushroom, BubblePlantObj;  
+    public static GameObject BubbleMushroom, BubblePlantObj;
     public static GameObject VisualMapPrefab;
     public static GameObject CratePrefab, BarrelPrefab, UrnPrefab;
     public static GameObject Lilypad, LotusPad, BubbleLilypad, Cattail;
@@ -82,7 +83,7 @@ public class WorldTilemap : MonoBehaviour
                     Destroy(kvp.Value.gameObject);
         }
     }
-    public void Init()
+    public async Task Init(FrameBudget FrameBudgeter)
     {
         LoadWorldObjectPrefabs();
         BorderMap.Reset();
@@ -94,12 +95,12 @@ public class WorldTilemap : MonoBehaviour
         PrepareTileLevel(VisualMapSuperParent, GroundMap);
         PrepareTileLevel(VisualMapSuperParent, BottomMap);
         PrepareTileLevel(Layer2Parent, TallBorderMap, VisualMapSuperParent);
-        AddDecor();
-        NewFasterRefresh(TallBorderMap, BorderMap, GroundMap, BottomMap);
+        await AddDecor(FrameBudgeter);
+        await NewFasterRefresh(TallBorderMap, BorderMap, GroundMap, BottomMap, FrameBudgeter);
     }
     public static void PrepareTileLevel(Transform SuperParent, TileLevel Level, Transform SecondaryParent = null)
     {
-        if(SecondaryParent == null)
+        if (SecondaryParent == null)
             SecondaryParent = SuperParent;
         for (int i = 0; i < 2; ++i)
         {
@@ -112,15 +113,15 @@ public class WorldTilemap : MonoBehaviour
             Visual.transform.localScale = Vector3.one;
             Visual.transform.localPosition = new Vector3(0, Mathf.Clamp(Level.Level, -1, 1) * 0.3f, 0); //Walls get higher by .3 units each time
             SortingGroup group = Visual.gameObject.AddComponent<SortingGroup>();
-            if(Level.Level == 2)
+            if (Level.Level == 2)
             {
                 if (wall)
                     group.sortingLayerID = World.FloorSortingLayer;
                 group.sortingOrder = wall ? LayerHelper.SuperTopWallLayer : LayerHelper.SuperTopFloorLayer;
             }
-            else if(Level.Level == 1) //Border
+            else if (Level.Level == 1) //Border
             {
-                if(wall)
+                if (wall)
                     group.sortingLayerID = World.FloorSortingLayer;
                 group.sortingOrder = wall ? LayerHelper.TopWallLayer : LayerHelper.TopFloorLayer;
             }
@@ -144,15 +145,15 @@ public class WorldTilemap : MonoBehaviour
         {
             DualGridTile tile = TileID.TileTypes[k];
             Color c;
-            if(TileLevel.Level >= 1)
+            if (TileLevel.Level >= 1)
             {
                 c = tile.BorderColor;
                 if (wall) //post process darkening to account for removal of shadow impact on wall tiles in engine
                     c = (tile.BorderColor.linear * 0.55f).gamma.WithAlpha(1);
-                else if(TileLevel.Level == 2)
+                else if (TileLevel.Level == 2)
                     c = tile.BorderColor.Lerp(Color.black, 0.1f);
             }
-            else if(TileLevel.Level == 0)
+            else if (TileLevel.Level == 0)
             {
                 c = wall ? tile.BorderColor.Lerp(Color.white, 0.15f) : Color.white;
             }
@@ -257,7 +258,7 @@ public class WorldTilemap : MonoBehaviour
                TileIsLiquidOrRendersBelow(i - 1, j + 1, myLayerOffset) || TileIsLiquidOrRendersBelow(i + 1, j, myLayerOffset) ||
                TileIsLiquidOrRendersBelow(i - 1, j - 1, myLayerOffset) || TileIsLiquidOrRendersBelow(i - 1, j, myLayerOffset);
     }
-    public static void NewFasterRefresh(TileLevel TallTop, TileLevel Top, TileLevel Ground, TileLevel Bottom)
+    public static async Task NewFasterRefresh(TileLevel TallTop, TileLevel Top, TileLevel Ground, TileLevel Bottom, FrameBudget FrameBudgeter)
     {
         World.GetCorners(out int left, out int right, out int bottom, out int top, 7);
         DualGridTile[] tileBuffer = new DualGridTile[4];
@@ -270,12 +271,12 @@ public class WorldTilemap : MonoBehaviour
             {
                 for (int k = 0; k < 4; ++k)
                 {
+                    await FrameBudgeter.YieldIfNeeded();
                     int i2 = i - DualGridTile.NEIGHBOURS[k].x;
                     int j2 = j - DualGridTile.NEIGHBOURS[k].y;
-                    ref World.TileData unsafeData = ref World.UnsafeGetTileData(i2, j2);
-                    ref World.TileData belowData = ref World.UnsafeGetTileData(i2, j2 - 1);
-                    DualGridTile tile = tileBuffer[k] = unsafeData.TileType;
-                    DualGridTile tileBelow = belowData.TileType;
+                    (DualGridTile UnsafeTileType, bool UnsafeIsSolid, int UnsafeTileHeightLevel) = ReferenceHandlerAsync(i2, j2);
+                    DualGridTile tile = tileBuffer[k] = UnsafeTileType;
+                    DualGridTile tileBelow = belowDataAsync(i2, j2);
                     if (tile == null)
                         continue;
                     bool isTallWall = tile.CountsAsWall();
@@ -284,9 +285,9 @@ public class WorldTilemap : MonoBehaviour
                         //tile.MarkForDirectTallWallUpdate[TallTop.ID] = true;
                         tile.MarkForSpecialWallUpdate[Top.ID] = true;
                     }
-                    if (unsafeData.IsSolid)
+                    if (UnsafeIsSolid)
                     {
-                        if (unsafeData.TileHeightLevel == 2)
+                        if (UnsafeTileHeightLevel == 2)
                         {
                             tile.MarkForGroundUpdate[TallTop.ID] = true;
                             if ((k >= 2) && !tile.MarkForSpecialWallUpdate[TallTop.ID] && tile.HasWallVariant() && TileIsNotBlendableSolidWall(i2, j2, tile.LayerOffset))
@@ -303,21 +304,22 @@ public class WorldTilemap : MonoBehaviour
                     //{
                     //    tile.MarkForGroundUpdate[Bottom.ID] = true;
                     //}
-                    if (!unsafeData.IsSolid || tileBelow.IsLiquid)
+                    if (!UnsafeIsSolid || tileBelow.IsLiquid)
                     {
                         tilesNeededForGround++;
                         //if (!tile.IsLiquid)
                         tile.MarkForGroundUpdate[Ground.ID] = true;
-                        if(!tile.MarkForSpecialWallUpdate[Ground.ID] && (tile.HasWallVariant() || tile.CountsAsWall()) && TileIsNotBlendableGroundWall(i2, j2, tile.LayerOffset))
+                        if (!tile.MarkForSpecialWallUpdate[Ground.ID] && (tile.HasWallVariant() || tile.CountsAsWall()) && TileIsNotBlendableGroundWall(i2, j2, tile.LayerOffset))
                             tile.MarkForSpecialWallUpdate[Ground.ID] = true;
-                        if(tile.IsLiquid) //Place floors below liquid tiles; they can be seen through the liquid
+                        if (tile.IsLiquid) //Place floors below liquid tiles; they can be seen through the liquid
                             tile.MarkForGroundUpdate[Bottom.ID] = true;
                     }
                 }
                 for (int k = 0; k < 4; ++k)
                 {
+                    await FrameBudgeter.YieldIfNeeded();
                     DualGridTile tile = tileBuffer[k];
-                    if(tile != null)
+                    if (tile != null)
                     {
                         if (tile.MarkForDirectTallWallUpdate[TallTop.ID])
                         {
@@ -377,7 +379,8 @@ public class WorldTilemap : MonoBehaviour
         }
         foreach (DualGridTile tile in TileID.TileTypes)
         {
-            if(tile.CountsAsWall())
+            await FrameBudgeter.YieldIfNeeded();
+            if (tile.CountsAsWall())
             {
                 TallTop.Wall[tile.TypeIndex].SetTiles(tile.QueuedWallUpdates[TallTop.ID].ToArray(), true);
                 Top.Wall[tile.TypeIndex].SetTiles(tile.QueuedWallUpdates[Top.ID].ToArray(), true);
@@ -398,7 +401,17 @@ public class WorldTilemap : MonoBehaviour
                 list.Clear();
         }
     }
-    public void AddDecor()
+    private static (DualGridTile TileType, bool IsSolid, int TileHeightLevel) ReferenceHandlerAsync(int i2, int j2)
+    {
+        ref World.TileData unsafeData = ref World.UnsafeGetTileData(i2, j2);
+        return (unsafeData.TileType, unsafeData.IsSolid, unsafeData.TileHeightLevel);
+    }
+    private static DualGridTile belowDataAsync(int i2, int j2)
+    {
+        return World.UnsafeGetTileData(i2, j2 - 1).TileType;
+    }
+    
+    public async Task AddDecor(FrameBudget FrameBudgeter)
     {
         World.GetCorners(out int left, out int right, out int bottom, out int top, 15);
         Color borderColor = new(0.5f, 0.5f, 0.5f);
@@ -410,13 +423,13 @@ public class WorldTilemap : MonoBehaviour
         Color c;
         Transform parent;
         int order;
-        bool border;
+        //bool border;
         for (int i = left; i < right; i++)
         {
             for (int j = bottom; j < top; j++)
             {
-                ref var UnsafeData = ref World.UnsafeGetTileData(i, j);
-                border = UnsafeData.IsSolid;
+                await FrameBudgeter.YieldIfNeeded();
+                var (border, t, liquid) = DataHandlerAsync(i, j);
                 if (border)
                 {
                     c = StandardColors[1];
@@ -433,7 +446,6 @@ public class WorldTilemap : MonoBehaviour
                     mushroom = false;
                     mult = 1.0f;
                 }
-                DualGridTile t = UnsafeData.TileType;
                 bool isGrassTile = t == TileID.Grass;
                 bool isDirtTile = t == TileID.Dirt;
                 bool isDarkGrass = t == TileID.DarkGrass;
@@ -445,7 +457,7 @@ public class WorldTilemap : MonoBehaviour
                 {
                     AddSparseDecor(i + Utils.RandInt(2), j + Utils.RandInt(2));
                 }
-                else  if (UnsafeData.IsLiquid && Utils.RandFloat() < 0.1f)
+                else  if (liquid && Utils.RandFloat() < 0.1f)
                 {
                     bool liquidAbove = World.GetTileData(i, j + 1).IsLiquid || World.GetTileData(i, j - 1).TileHeightLevel >= 2;
                     bool liquidBelow = World.GetTileData(i, j - 1).IsLiquid;
@@ -516,6 +528,12 @@ public class WorldTilemap : MonoBehaviour
                 }
             }
         }
+    }
+
+    private (bool isSolid, DualGridTile typeType, bool isLiquid) DataHandlerAsync(int i, int j)
+    {
+        ref var UnsafeData = ref World.UnsafeGetTileData(i, j);
+        return (UnsafeData.IsSolid, UnsafeData.TileType, UnsafeData.IsLiquid);
     }
     public SpriteRenderer SpawnSmallDecor(GameObject prefab, Transform parent, Vector2 localPosition, float scaler, int sortingOrder, Color? color = null)
     {

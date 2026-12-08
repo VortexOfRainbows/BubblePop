@@ -83,7 +83,8 @@ public class Coin : MonoBehaviour
     private float timer;
     public void FixedUpdate()
     {
-        if(BeforeCollectableTimer <= 0 || IsHeart)
+        if (!World.FinishedLoadingWorld) return; // Necessary as world now doesn't all load at once so it must wait for completion
+        if (BeforeCollectableTimer <= 0 || IsHeart)
             TryCollecting();
         if(++getPlayerTimer % 10 == 0 || p == null)
             p = Player.FindClosest(transform.position, out _, out _);

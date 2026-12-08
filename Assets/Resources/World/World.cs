@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.Tilemaps;
+using static UnityEditor.PlayerSettings;
 
 public partial class World : MonoBehaviour
 {
@@ -84,6 +86,7 @@ public partial class World : MonoBehaviour
     public static readonly List<WavePylon> Pylons = new();
     public static WarpPylon FinalPylon { get; private set; }
     public static readonly List<Roadblock> Roadblocks = new();
+    [SerializeField] WorldGenLoader Loader;
     public void FirstInitialization()
     {
         OriginalNodeCount = nodes.Count;
@@ -100,96 +103,135 @@ public partial class World : MonoBehaviour
         GachaponShop.TotalPowersPurchased = 0;
         GachaponShop.GlobalRestockCost = GachaponShop.SetDefaultGemRestockCost();
     }
-    public bool FinishedLoadingWorld { get; set; }
+    public static bool FinishedLoadingWorld { get; set; }
     public bool RunOnceFirstQuest { get; set; }
-    public void ResetWorld(bool firstInit)
+    private FrameBudget FrameBudgeter;
+    public async void ResetWorld(bool firstInit)
     {
+        FrameBudgeter = new FrameBudget(10);
+        Loader.WorldLoader(7);
         FinishedLoadingWorld = false;
 
+        try
+        {
+            await FrameBudgeter.YieldFrame();
+            await GenerateWorldAsync(firstInit);
+        }
+        catch (OperationCanceledException)
+        {
+            Debug.Log("ERROR WITH LOADING SCREEN");
+        }
+        finally
+        {
+            Loader.LoadFinished();
+        }
+    }
+    private async Task GenerateWorldAsync(bool firstInit)
+    {
         //UnityEngine.Random.InitState(1337);
         //Utils.rand.InitState(1337);
         System.Diagnostics.Stopwatch watch = new();
         watch.Start();
 
-        Main.PylonProgressionNumber = 0;
-        if (!firstInit)
+        for (int s = 0; s < Loader.totalSteps; ++s)
         {
-            foreach(Player p in Player.AllPlayers)
-                p.OnWorldReset();
-            Main.ResetContainers();
-            ResetTransformParents();
-        }
-        else //Do not reset on loops
-        {
-            ForgeHammer.ResetGlobalSpeed();
-            Crucible.ResetGlobalSpeed();
-        }
-        ResetAllTilemaps();
-        Player.ObjectsConsideredForUIInteraction.Clear();
-        GachaponShop.AllShops.Clear();
-        NextToGenerate.Clear();
-        Pylons.Clear();
-        Roadblocks.Clear();
-        foreach (DualGridTile tile in TileID.TileTypes)
-            tile.Init();
-        Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Step 1 Reset".WithColor("#FF6644"));
-
-        PlaceNodeLocations();
-        ApproximateWorldBounds();
-        LoadNodesOntoWorld();
-        Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Loading Nodes Onto World".WithColor("#FF6644"));
-
-        CreateWorldOuterFill();
-        FinalizeWorldTiles();
-        Debug.Log($"({watch.ElapsedMilliseconds} ms) Outer Fill and Finalize World Tiles".WithColor("#FF6699"));
-
-        RealTileMap.Init();
-        Debug.Log($"({watch.ElapsedMilliseconds} ms) Realmap Generation/Refresh".WithColor("#FFBBEE"));
-
-        if (NatureParent != null)
-            NatureParent.Init();
-        Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Nature Re-Ordering".WithColor("#44FF77"));
-
-        if (firstInit)
-        {
-            Player.AllPlayers.Clear();
-            foreach (Transform spawnPos in PlayerSpawnPosition)
+            switch (Loader.currentStep++)
             {
-                var p = Instantiate(Main.PrefabAssets.PlayerPrefab, spawnPos.position, Quaternion.identity).GetComponent<Player>();
-                p.InstanceID = Player.AllPlayers.Count;
-                Player.AllPlayers.Add(p);
-                Camera.main.transform.position = new Vector3(p.transform.position.x, p.transform.position.y, Camera.main.transform.position.z);
-                spawnPos.gameObject.SetActive(false);
+                case 0:
+                    Main.PylonProgressionNumber = 0;
+                    if (!firstInit)
+                    {
+                        foreach (Player p in Player.AllPlayers)
+                            p.OnWorldReset();
+                        Main.ResetContainers();
+                        ResetTransformParents();
+                    }
+                    else //Do not reset on loops
+                    {
+                        ForgeHammer.ResetGlobalSpeed();
+                        Crucible.ResetGlobalSpeed();
+                    }
+                    ResetAllTilemaps();
+                    Player.ObjectsConsideredForUIInteraction.Clear();
+                    GachaponShop.AllShops.Clear();
+                    NextToGenerate.Clear();
+                    Pylons.Clear();
+                    Roadblocks.Clear();
+                    foreach (DualGridTile tile in TileID.TileTypes)
+                        tile.Init();
+                    Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Step 1 Reset".WithColor("#FF6644"));
+                    break;
+                case 1:
+                    PlaceNodeLocations();
+                    await FrameBudgeter.YieldIfNeeded();
+                    ApproximateWorldBounds();
+                    await LoadNodesOntoWorld();
+                    Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Loading Nodes Onto World".WithColor("#FF6644"));
+                    break;
+                case 2:
+                    await CreateWorldOuterFill();
+                    FinalizeWorldTiles(); // TODO: Look into more pauses
+                    Debug.Log($"({watch.ElapsedMilliseconds} ms) Outer Fill and Finalize World Tiles".WithColor("#FF6699"));
+                    break;
+                case 3:
+                    await RealTileMap.Init(FrameBudgeter); // TODO: Look into more pauses towards the end
+                    Debug.Log($"({watch.ElapsedMilliseconds} ms) Realmap Generation/Refresh".WithColor("#FFBBEE"));
+                    break;
+                case 4:
+                    if (NatureParent != null)
+                        NatureParent.Init();
+                    Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Nature Re-Ordering".WithColor("#44FF77"));
+                    break;
+                case 5:
+                    if (firstInit)
+                    {
+                        Player.AllPlayers.Clear();
+                        foreach (Transform spawnPos in PlayerSpawnPosition)
+                        {
+                            var p = Instantiate(Main.PrefabAssets.PlayerPrefab, spawnPos.position, Quaternion.identity).GetComponent<Player>();
+                            p.InstanceID = Player.AllPlayers.Count;
+                            Player.AllPlayers.Add(p);
+                            Camera.main.transform.position = new Vector3(p.transform.position.x, p.transform.position.y, Camera.main.transform.position.z);
+                            spawnPos.gameObject.SetActive(false);
+                        }
+                    }
+                    else
+                    {
+                        foreach (Player p in Player.AllPlayers)
+                            p.transform.position = PlayerSpawnPosition[p.InstanceID].position;
+                    }
+
+                    Tilemap.GetComponent<TilemapRenderer>().enabled = false;
+                    int i = 0;
+                    foreach (WavePylon pylon in PylonParent.GetComponentsInChildren<WavePylon>())
+                    {
+                        pylon.name = $"Pylon:{i}";
+                        pylon.ProgressionNumber = (byte)i++;
+                        Pylons.Add(pylon);
+                    }
+                    foreach (Roadblock rb in RoadblockParent.GetComponentsInChildren<Roadblock>())
+                    {
+                        rb.name = $"{(rb.IsEndRoadblock ? "EndRoadblock" : "Roadblock")}:{rb.ProgressionLevel}";
+                        Roadblocks.Add(rb);
+                    }
+                    if (Pylons.Count > 0)
+                        Pylons.Last().WavesRequired = 1;
+                    FinalPylon = PylonParent.GetChild(PylonParent.childCount - 1).GetComponent<WarpPylon>();
+                    NodeID.ResetNodePositions();
+                    Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Step 2 Reset".WithColor("#AA55FF"));
+                    break;
+                case 6:
+                    Lighting.Setup(RealTileMap.Map, LightingTilemapFront, LightingTilemapBack, OcclusionMap); // TODO: Look adding pauses
+                    Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Lighting".WithColor("#DDFF33"));
+                    break;
             }
-        }
-        else
-        {
-            foreach(Player p in Player.AllPlayers)
-                p.transform.position = PlayerSpawnPosition[p.InstanceID].position;
+            Loader.NextStep();
+            await FrameBudgeter.YieldFrame();
         }
 
-        Tilemap.GetComponent<TilemapRenderer>().enabled = false;
-        int i = 0;
-        foreach (WavePylon pylon in PylonParent.GetComponentsInChildren<WavePylon>())
-        {
-            pylon.name = $"Pylon:{i}";
-            pylon.ProgressionNumber = (byte)i++;
-            Pylons.Add(pylon);
-        }
-        foreach (Roadblock rb in RoadblockParent.GetComponentsInChildren<Roadblock>())
-        {
-            rb.name = $"{(rb.IsEndRoadblock ? "EndRoadblock" : "Roadblock")}:{rb.ProgressionLevel}";
-            Roadblocks.Add(rb);
-        }
-        if(Pylons.Count > 0)
-            Pylons.Last().WavesRequired = 1;
-        FinalPylon = PylonParent.GetChild(PylonParent.childCount - 1).GetComponent<WarpPylon>();
-        NodeID.ResetNodePositions();
-        Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Step 2 Reset".WithColor("#AA55FF"));
-
-        Lighting.Setup(RealTileMap.Map, LightingTilemapFront, LightingTilemapBack, OcclusionMap);
-        Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Lighting".WithColor("#DDFF33"));
         watch.Stop();
+        await Task.Delay(1000); // Wait a second to let loading bar finish
+        Loader.LoadFinished();
 
         FinishedLoadingWorld = true;
         RunOnceFirstQuest = true;
@@ -380,7 +422,7 @@ public partial class World : MonoBehaviour
             throw new System.Exception("BUBBLE: WORLD GENERATED TOO LARGE OR NEGATIVE SIZE. CANCELLING FOR SAFETY");
         }
     }
-    public void LoadNodesOntoWorld()
+    public async Task LoadNodesOntoWorld()
     {
         WorldNode prevNode = null;
         byte genNum = 0;
@@ -393,6 +435,7 @@ public partial class World : MonoBehaviour
             if (!node.IsSubNode)
                 genNum++;
             prevNode = node;
+            await FrameBudgeter.YieldIfNeeded();
         }
         PlaceBonusNodes();
         GenerateBonusNodes();
@@ -479,7 +522,7 @@ public partial class World : MonoBehaviour
     {
 
     }
-    public void CreateWorldOuterFill()
+    public async Task CreateWorldOuterFill()
     {
         FastNoiseLite Noise = new();
         Noise.SetNoiseType(FastNoiseLite.NoiseType.Cellular);
@@ -503,6 +546,7 @@ public partial class World : MonoBehaviour
             {
                 for (int j = bottom; j < top; j++)
                 {
+                    await FrameBudgeter.YieldIfNeeded();
                     Vector3Int pos = new(i, j);
                     if (passNum == 0)
                     {
@@ -522,9 +566,7 @@ public partial class World : MonoBehaviour
                         }
                         else
                         {
-                            ref TileData data = ref UnsafeGetTileData(pos);
-                            if (data.IsLiquid)
-                                WaterCollisionMap.SetTile(pos, WaterCollisionTile);
+                            LiquidSetterAsync(pos);
                         }
                         //if (SolidTile(pos))
                         //{
@@ -537,59 +579,69 @@ public partial class World : MonoBehaviour
                     }
                     else if (passNum == 1)
                     {
-                        ref TileData data = ref UnsafeGetTileData(pos);
-                        if(data.IsRoadblock && !data.IsSolid)
-                        {
-                            Vector3Int tleft = new(pos.x - 1, pos.y);
-                            Vector3Int tright = new(pos.x + 1, pos.y);
-                            Vector3Int ttop = new(pos.x, pos.y + 1);
-                            Vector3Int tbot = new(pos.x, pos.y - 1);
-                            Color c = RoadblockColor(data.ProgressionNumber);
-                            if (SolidTile(tleft)) 
-                                RoadblockTilemap.SetTile(new(tleft, DepthTile, c, Matrix4x4.identity), true);
-                            if (SolidTile(tright))
-                                RoadblockTilemap.SetTile(new(tright, DepthTile, c, Matrix4x4.identity), true);
-                            if (SolidTile(ttop))
-                                RoadblockTilemap.SetTile(new(ttop, DepthTile, c, Matrix4x4.identity), true);
-                            if (SolidTile(tbot))
-                                RoadblockTilemap.SetTile(new(tbot, DepthTile, c, Matrix4x4.identity), true);
-                        }
-                        if (data.TileType.CountsAsWall())
-                        {
-                            var myWall = data.TileType;
-                            var myTile = data.TileType.MyTileVariant();
-                            ref TileData dataTwiceBelow = ref GetTileData(i, j - 2);
-                            ref TileData dataBelow = ref GetTileData(i, j - 1);
-                            ref TileData dataAbove = ref GetTileData(i, j + 1);
-                            var tileAbove = dataAbove.TileType;
-                            var tileBelow = dataBelow.TileType;
-                            //Rules:
-                            //To be considered a tall wall, the tile below must be the same as me, or already be an existing 2x height wall tile.
-                            bool tileBelowIsWall = dataBelow.TileHeightLevel == 2;
-                            bool tileBelowIsSame = tileBelow == myWall || (tileBelow == myTile && tileBelowIsWall);
-                            bool tileBelowIsAlreadyFloor = tileBelow != null && !tileBelow.CountsAsWall() && dataBelow.TileHeightLevel == 2;
-                            if (tileBelowIsWall && (tileBelowIsSame || tileBelowIsAlreadyFloor))
-                            {
-                                SetTile(new Vector3Int(i, j), myTile, 2);
-                            }
-                            else
-                            {
-                                //Shorten the tile to a 1x height wall if the tile above is not the same as me
-                                bool tileAboveIsDifferent = tileAbove != myWall && (tileAbove != myTile || dataAbove.TileHeightLevel != 2);
-                                if(tileAboveIsDifferent)
-                                    SetTile(new Vector3Int(i, j), myTile, 1);
-                            }
-                        }
-                        //else if(passNum == 2 && !data.IsRoadblock)
-                        //{
-                        //    if(!SolidTile(pos))
-                        //        Instance.InverseRoadblockMap.SetTile(new(pos, DepthTile, Color.white, Matrix4x4.identity), true);
-                        //}
-                        //Instance.RoadblockTilemap.SetTile(new(pos, DepthTile, Color.white, Matrix4x4.identity), true);
+                        DataHandlerAsync(pos);
                     }
                 }
             }
         }
+    }
+    private void LiquidSetterAsync(Vector3Int pos)
+    {
+        ref TileData data = ref UnsafeGetTileData(pos);
+        if (data.IsLiquid)
+            WaterCollisionMap.SetTile(pos, WaterCollisionTile);
+    }
+    private void DataHandlerAsync(Vector3Int pos)
+    {
+        ref TileData data = ref UnsafeGetTileData(pos);
+        if (data.IsRoadblock && !data.IsSolid)
+        {
+            Vector3Int tleft = new(pos.x - 1, pos.y);
+            Vector3Int tright = new(pos.x + 1, pos.y);
+            Vector3Int ttop = new(pos.x, pos.y + 1);
+            Vector3Int tbot = new(pos.x, pos.y - 1);
+            Color c = RoadblockColor(data.ProgressionNumber);
+            if (SolidTile(tleft))
+                RoadblockTilemap.SetTile(new(tleft, DepthTile, c, Matrix4x4.identity), true);
+            if (SolidTile(tright))
+                RoadblockTilemap.SetTile(new(tright, DepthTile, c, Matrix4x4.identity), true);
+            if (SolidTile(ttop))
+                RoadblockTilemap.SetTile(new(ttop, DepthTile, c, Matrix4x4.identity), true);
+            if (SolidTile(tbot))
+                RoadblockTilemap.SetTile(new(tbot, DepthTile, c, Matrix4x4.identity), true);
+        }
+        if (data.TileType.CountsAsWall())
+        {
+            var myWall = data.TileType;
+            var myTile = data.TileType.MyTileVariant();
+            ref TileData dataTwiceBelow = ref GetTileData(pos.x, pos.y - 2);
+            ref TileData dataBelow = ref GetTileData(pos.x, pos.y - 1);
+            ref TileData dataAbove = ref GetTileData(pos.x, pos.y + 1);
+            var tileAbove = dataAbove.TileType;
+            var tileBelow = dataBelow.TileType;
+            //Rules:
+            //To be considered a tall wall, the tile below must be the same as me, or already be an existing 2x height wall tile.
+            bool tileBelowIsWall = dataBelow.TileHeightLevel == 2;
+            bool tileBelowIsSame = tileBelow == myWall || (tileBelow == myTile && tileBelowIsWall);
+            bool tileBelowIsAlreadyFloor = tileBelow != null && !tileBelow.CountsAsWall() && dataBelow.TileHeightLevel == 2;
+            if (tileBelowIsWall && (tileBelowIsSame || tileBelowIsAlreadyFloor))
+            {
+                SetTile(new Vector3Int(pos.x, pos.y), myTile, 2);
+            }
+            else
+            {
+                //Shorten the tile to a 1x height wall if the tile above is not the same as me
+                bool tileAboveIsDifferent = tileAbove != myWall && (tileAbove != myTile || dataAbove.TileHeightLevel != 2);
+                if (tileAboveIsDifferent)
+                    SetTile(new Vector3Int(pos.x, pos.y), myTile, 1);
+            }
+        }
+        //else if(passNum == 2 && !data.IsRoadblock)
+        //{
+        //    if(!SolidTile(pos))
+        //        Instance.InverseRoadblockMap.SetTile(new(pos, DepthTile, Color.white, Matrix4x4.identity), true);
+        //}
+        //Instance.RoadblockTilemap.SetTile(new(pos, DepthTile, Color.white, Matrix4x4.identity), true);
     }
     public void FinalizeWorldTiles()
     {

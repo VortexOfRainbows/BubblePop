@@ -16,6 +16,7 @@ public class WavePylon : PylonBase
     public Player ClosestPlayer => Player.FindClosest(transform.position, out _, out _);
     public void FixedUpdate()
     {
+        if (!World.FinishedLoadingWorld) return; // Necessary as world now doesn't all load at once so it must wait for completion
         PlayersNearby = true;
         foreach(Player p in Player.AllPlayers)
             if(p.Distance(gameObject) > Main.PylonActivationDist)

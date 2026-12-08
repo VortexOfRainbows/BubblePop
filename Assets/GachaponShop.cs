@@ -1,6 +1,7 @@
 using JetBrains.Annotations;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Collections;
 
 public class GachaponShop : GemUtility
 {
@@ -22,8 +23,9 @@ public class GachaponShop : GemUtility
     public int NextFillUp = 0;
     public float FillUpTimer = 0;
     public bool InfiniteStock = false;
-    public void Start()
+    IEnumerator Start()
     {
+        yield return new WaitUntil(() => World.FinishedLoadingWorld); // Necessary as world now doesn't all load at once so it must wait for completion
         AllShops.Add(this);
         ProgressionNumber = World.SafeGetTileData(World.RealPosToTilePos(transform.position)).ProgressionNumber;
         RestockRemaining += Player.Instance.BonusStocks;
