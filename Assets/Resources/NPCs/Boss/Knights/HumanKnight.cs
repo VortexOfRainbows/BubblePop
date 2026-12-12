@@ -49,6 +49,7 @@ public class HumanKnight : Enemy
         p = Mathf.Clamp01(p);
         SwordArm.transform.LerpLocalPosition(Vector2.zero, p);
         SwordArm.transform.LerpLocalEulerZ(0, p);
+        SwordArm.transform.LerpLocalScale(Vector2.one * 0.95f, p);
         ShieldArm.transform.LerpLocalPosition(Vector2.zero, p);
         ShieldArm.transform.LerpLocalEulerZ(0, p);
         Body.transform.LerpLocalPosition(Vector2.zero, p);
@@ -102,6 +103,8 @@ public class HumanKnight : Enemy
         ShieldArm.transform.LerpLocalPosition(new Vector2(0, 0.1f), pSQR);
         RightLeg.transform.LerpLocalPosition(new Vector2(0.35f, -0.725f), pSQR);
         Body.transform.LerpLocalEulerZ(25f * p, p);
+
+        SwordArm.transform.LerpLocalScale(Vector2.one * (Mathf.Sin(pSQR * Mathf.PI) * 0.5f + 0.95f), p);
     }
     public override void AI()
     {
@@ -122,18 +125,28 @@ public class HumanKnight : Enemy
                 SwingAnimation(swingPercent);
                 if (swingPercent > 0.0f && swingPercent < 1)
                 {
-                    RB.velocity += moveDir * (MoveSpeed * Mathf.Sin(Mathf.PI * swingPercent) * 5f);
-                    if (SwordTrail == null && swingPercent < 0.5f)
+                    RB.velocity += (MoveSpeed * Mathf.Sin(Mathf.PI * swingPercent) * 5f) * 1.5f * moveDir;
+                    if (SwordTrail == null && swingPercent < 0.5f && swingPercent > 0.2f)
+                    {
+                        AudioManager.PlaySound(SoundID.Teleport, transform.position, 0.5f, .5f); //Placeholder for sword swing sound
                         SwordTrail = SpecialTrail.NewTrail(SwordTip, Color.red, .5f, .5f, 0.2f, true, orderInLayer: LayerHelper.Enemy - 1);
+                    }
+                    if(AITimer % 3 == 0 && swingPercent > 0.5f)
+                    {
+                        //AudioManager.PlaySound(SoundID.GolemShoot, SwordTip.transform.position, 1, 2);
+                        float dir = Utils.SignNoZero(Visual.transform.localScale.x);
+                        Vector2 away = new Vector2(-8 * dir, 0).RotatedBy(SwordArm.transform.localEulerAngles.z * Mathf.Deg2Rad * dir);
+                        Projectile.NewProjectile<Bullet>(SwordTip.transform.position, away, 1, this, 1, 1, 0, 0, 1, 2.1f * dir);
+                    }
                 }
                 else
                     RB.velocity *= Inertia * 0.9f;
-                UpdateDirection(RB.velocity.x);
+                if(swingPercent < 0.2f)
+                    UpdateDirection(RB.velocity.x);
                 if (swingPercent > 1.1f)
                 {
                     AITimer = -100;
                 }
-
                 if(swingPercent > .95f && SwordTrail != null)
                 {
                     SwordTrail.FakeParent = null;
