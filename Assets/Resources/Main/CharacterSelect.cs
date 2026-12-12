@@ -117,7 +117,7 @@ public class CharacterSelect : MonoBehaviour
     public void OnUpdate()
     {
         Instance = this;
-        if(!HasLoaded)
+        if(!HasLoaded && Player.Instance != null)
         {
             HasLoaded = true;
             LoadData();

@@ -50,6 +50,10 @@ Sounds Needed:
 
 Done: 	
 
+12/12/26
+1. Organizational adjustments to loading screen from David (mostly prefab changes)
+2. Worldgen step for resetting data structures now happens first, which should stop some race condition bugs that were causing stuff like interactables not to load before the list reset, causing them not to work
+
 11/23/26 to 11/26/26 and 12/2/26 to 12/3/26
 1. WIP Fencing Fowl "boss" enemy?
 	1. Just imported sprites and assembled.

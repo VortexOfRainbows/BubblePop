@@ -190,6 +190,8 @@ public class Chest : MonoBehaviour, IImpactedByProjIFrames
     }
     public void FixedUpdate()
     {
+        if (!World.FinishedLoadingWorld)
+            return;
         if (!World.WithinBorders(transform.position + new Vector3(0, 1f), false, true))
             Entity.PushIntoClosestPossibleTile(transform, RB, includeProgressionBounds: false, offset: new Vector3(0, 1f));
         Hat.enabled = PirateChest;

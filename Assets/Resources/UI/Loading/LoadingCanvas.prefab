@@ -299,6 +299,8 @@ GameObject:
   - component: {fileID: 3956452869325142430}
   - component: {fileID: 9141916416515919877}
   - component: {fileID: 830584527746659101}
+  - component: {fileID: 4926097968985073326}
+  - component: {fileID: 6816016477609549034}
   m_Layer: 5
   m_Name: LoadingCanvas
   m_TagString: Untagged
@@ -389,6 +391,45 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &4926097968985073326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6302067587862280303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adfd7fb8c55d4a946a5a42fd8f8b5463, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LoadingScreen: {fileID: 962925135294479202}
+  BarImage: {fileID: 8520530603818277448}
+  Spinner: {fileID: 1876036076080578114}
+  RotationSpeed: 250
+  TextComponent: {fileID: 7127460242283745170}
+  StartValue: 0
+  progressSpeed: 0.3
+  totalSteps: 0
+  currentStep: 0
+--- !u!114 &6816016477609549034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6302067587862280303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 379c74ac818cd1541b21988a4122464e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LoadingScreen: {fileID: 962925135294479202}
+  BarImage: {fileID: 8520530603818277448}
+  Spinner: {fileID: 1876036076080578114}
+  RotationSpeed: 250
+  TextComponent: {fileID: 7127460242283745170}
+  EndValue: 1
 --- !u!1 &9086615696458163621
 GameObject:
   m_ObjectHideFlags: 0

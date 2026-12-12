@@ -86,7 +86,7 @@ public partial class World : MonoBehaviour
     public static readonly List<WavePylon> Pylons = new();
     public static WarpPylon FinalPylon { get; private set; }
     public static readonly List<Roadblock> Roadblocks = new();
-    [SerializeField] WorldGenLoader Loader;
+    public WorldGenLoader WorldLoader;
     public void FirstInitialization()
     {
         OriginalNodeCount = nodes.Count;
@@ -108,14 +108,19 @@ public partial class World : MonoBehaviour
     private FrameBudget FrameBudgeter;
     public async void ResetWorld(bool firstInit)
     {
+        System.Diagnostics.Stopwatch watch = new();
+        watch.Start();
+
         FrameBudgeter = new FrameBudget(10);
-        Loader.WorldLoader(7);
+        WorldLoader.WorldLoader(7);
         FinishedLoadingWorld = false;
+
+        WorldgenStep_Reset(firstInit, watch);
 
         try
         {
             await FrameBudgeter.YieldFrame();
-            await GenerateWorldAsync(firstInit);
+            await GenerateWorldAsync(firstInit, watch);
         }
         catch (OperationCanceledException)
         {
@@ -123,43 +128,46 @@ public partial class World : MonoBehaviour
         }
         finally
         {
-            await Loader.LoadFinished();
+            await WorldLoader.LoadFinished();
         }
     }
-    private async Task GenerateWorldAsync(bool firstInit)
+    public void WorldgenStep_Reset(bool firstInit, System.Diagnostics.Stopwatch watch)
+    {
+        Main.PylonProgressionNumber = 0;
+        if (!firstInit)
+        {
+            foreach (Player p in Player.AllPlayers)
+                p.OnWorldReset();
+            Main.ResetContainers();
+            ResetTransformParents();
+        }
+        else //Do not reset on loops
+        {
+            ForgeHammer.ResetGlobalSpeed();
+            Crucible.ResetGlobalSpeed();
+        }
+        ResetAllTilemaps();
+        Player.ObjectsConsideredForUIInteraction.Clear();
+        GachaponShop.AllShops.Clear();
+        NextToGenerate.Clear();
+        Pylons.Clear();
+        Roadblocks.Clear();
+        foreach (DualGridTile tile in TileID.TileTypes)
+            tile.Init();
+        Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Step 1 Reset".WithColor("#FF6644"));
+    }
+    private async Task GenerateWorldAsync(bool firstInit, System.Diagnostics.Stopwatch watch)
     {
         //UnityEngine.Random.InitState(1337);
         //Utils.rand.InitState(1337);
-        System.Diagnostics.Stopwatch watch = new();
-        watch.Start();
 
-        for (int s = 0; s < Loader.totalSteps; ++s)
+        for (int s = 0; s < WorldLoader.totalSteps; ++s)
         {
-            switch (Loader.currentStep++)
+            switch (WorldLoader.currentStep++)
             {
                 case 0:
-                    Main.PylonProgressionNumber = 0;
-                    if (!firstInit)
-                    {
-                        foreach (Player p in Player.AllPlayers)
-                            p.OnWorldReset();
-                        Main.ResetContainers();
-                        ResetTransformParents();
-                    }
-                    else //Do not reset on loops
-                    {
-                        ForgeHammer.ResetGlobalSpeed();
-                        Crucible.ResetGlobalSpeed();
-                    }
-                    ResetAllTilemaps();
-                    Player.ObjectsConsideredForUIInteraction.Clear();
-                    GachaponShop.AllShops.Clear();
-                    NextToGenerate.Clear();
-                    Pylons.Clear();
-                    Roadblocks.Clear();
-                    foreach (DualGridTile tile in TileID.TileTypes)
-                        tile.Init();
-                    Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Step 1 Reset".WithColor("#FF6644"));
+                    //Commenting this outm, as the async seems to cause race conditions here
+                    //WorldgenStep_Reset(firstInit, watch);
                     break;
                 case 1:
                     PlaceNodeLocations();

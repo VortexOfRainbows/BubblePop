@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class SceneLoader : MonoBehaviour
 {
+    public static SceneLoader Instance { get; private set; }
     [SerializeField] GameObject LoadingScreen;
     [SerializeField] Image BarImage;
     [SerializeField] GameObject Spinner;
@@ -15,7 +16,7 @@ public class SceneLoader : MonoBehaviour
 
     private void Start()
     {
-        Main.CanvasManager.LoadingScript = this;
+        Instance = this;
     }
 
     private void Update()

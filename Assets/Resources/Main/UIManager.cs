@@ -21,7 +21,7 @@ public partial class Main : MonoBehaviour
         public Canvas MainCanvas, ScalingHelperCanvas;
         public GameObject PauseMenu, DebugMenu, MultiplayerMenu;
         public TextMeshProUGUI DeadHighscoreText;
-        public static SceneLoader LoadingScript;
+        public static SceneLoader LoadingScript => SceneLoader.Instance;
         public void OpenMultiplayerMenu(bool pause)
         {
             if (pause)

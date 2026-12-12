@@ -399,66 +399,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6302067587862280303, guid: 95cfe4ca776e4ea45b88bfb7bbe183fa, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1874732958}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 95cfe4ca776e4ea45b88bfb7bbe183fa, type: 3}
---- !u!1 &1874732953 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6302067587862280303, guid: 95cfe4ca776e4ea45b88bfb7bbe183fa, type: 3}
-  m_PrefabInstance: {fileID: 1874732952}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1874732954 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7127460242283745170, guid: 95cfe4ca776e4ea45b88bfb7bbe183fa, type: 3}
-  m_PrefabInstance: {fileID: 1874732952}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!1 &1874732955 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1876036076080578114, guid: 95cfe4ca776e4ea45b88bfb7bbe183fa, type: 3}
-  m_PrefabInstance: {fileID: 1874732952}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1874732956 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8520530603818277448, guid: 95cfe4ca776e4ea45b88bfb7bbe183fa, type: 3}
-  m_PrefabInstance: {fileID: 1874732952}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!1 &1874732957 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 962925135294479202, guid: 95cfe4ca776e4ea45b88bfb7bbe183fa, type: 3}
-  m_PrefabInstance: {fileID: 1874732952}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1874732958
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1874732953}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 379c74ac818cd1541b21988a4122464e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LoadingScreen: {fileID: 1874732957}
-  BarImage: {fileID: 1874732956}
-  Spinner: {fileID: 1874732955}
-  RotationSpeed: 250
-  TextComponent: {fileID: 1874732954}
-  EndValue: 1
 --- !u!1 &1934783204
 GameObject:
   m_ObjectHideFlags: 0

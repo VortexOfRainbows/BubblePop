@@ -10,7 +10,7 @@ public class WorldGenLoader : MonoBehaviour
     [SerializeField] GameObject Spinner;
     [SerializeField] float RotationSpeed = 250f;
     [SerializeField] TextMeshProUGUI TextComponent;
-    [SerializeField] float StartValue = 0f;
+    //[SerializeField] float StartValue = 0f;
 
     [SerializeField] float progressSpeed = 0.3f;
     public int totalSteps = 0;
