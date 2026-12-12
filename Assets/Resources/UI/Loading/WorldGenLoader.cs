@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,14 +12,10 @@ public class WorldGenLoader : MonoBehaviour
     [SerializeField] TextMeshProUGUI TextComponent;
     [SerializeField] float StartValue = 0f;
 
+    [SerializeField] float progressSpeed = 0.3f;
     public int totalSteps = 0;
     public int currentStep = 0;
-
-    private float progressValue;
-    private float targetValue;
-
-
-    [SerializeField] float lerpSpeed = 5f;
+    private float targetProgress = 0f;
 
     public void WorldLoader(int maxSteps)
     {
@@ -26,24 +23,34 @@ public class WorldGenLoader : MonoBehaviour
         LoadingScreen.SetActive(true);
     }
 
-    public void NextStep()
+    private void Update() // TODO: Check if step has changed so that it can surge past
     {
-        targetValue = Mathf.Clamp01((float)currentStep / totalSteps);
-        progressValue = progressValue * (1 - StartValue) + StartValue;
-    }
+        if (!LoadingScreen.activeSelf) return;
 
-    private void Update() // TODO: Optimize bar progress and add last target and check if it changed so that it can surge past
-    {
-        /*float displayValue = Mathf.MoveTowards(progressValue, targetValue, lerpSpeed * Time.deltaTime);
+        targetProgress = (float)currentStep / totalSteps;
+        float displayValue = BarImage.fillAmount;
 
-        if (displayValue < BarImage.fillAmount) return;
+        if (displayValue < (float)(currentStep - 1) / totalSteps)
+        {
+            displayValue = Mathf.MoveTowards(displayValue, targetProgress, (progressSpeed * 1.5f) * Time.deltaTime); // Gives 50% speed boost if bar is a step behind
+        }
+        else
+        {
+            displayValue = Mathf.MoveTowards(displayValue, targetProgress, progressSpeed * Time.deltaTime);
+        }
+
         BarImage.fillAmount = displayValue;
-        TextComponent.text = (displayValue * 100).ToString("F2") + "%";*/
+        TextComponent.text = (displayValue * 100).ToString("F2") + "%";
         Spinner.transform.Rotate(0, 0, -RotationSpeed * Time.deltaTime);
     }
 
-    public void LoadFinished()
+    public async Task LoadFinished()
     {
+        while (!Mathf.Approximately(BarImage.fillAmount, 1f))
+        {
+            await Task.Delay(100); // Keeps stalling to let the bar finish
+        }
+        await Task.Delay(500); // Lets the bar sit at full for a second
         LoadingScreen.SetActive(false);
     }
 }

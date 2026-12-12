@@ -123,7 +123,7 @@ public partial class World : MonoBehaviour
         }
         finally
         {
-            Loader.LoadFinished();
+            await Loader.LoadFinished();
         }
     }
     private async Task GenerateWorldAsync(bool firstInit)
@@ -225,14 +225,10 @@ public partial class World : MonoBehaviour
                     Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Lighting".WithColor("#DDFF33"));
                     break;
             }
-            Loader.NextStep();
             await FrameBudgeter.YieldFrame();
         }
 
         watch.Stop();
-        await Task.Delay(1000); // Wait a second to let loading bar finish
-        Loader.LoadFinished();
-
         FinishedLoadingWorld = true;
         RunOnceFirstQuest = true;
     }
