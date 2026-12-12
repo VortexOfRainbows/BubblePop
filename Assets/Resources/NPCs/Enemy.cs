@@ -160,6 +160,7 @@ public class Enemy : Entity, IImpactedByProjIFrames
     public bool HasBeenImplantedOnce { get; set; } = false;
     private bool HasBeenFrozenOnce { get; set; } = false;
     public int TarStacks { get; set; } = 0;
+    public int DefenseStacks { get; set; } = 0;
     public void ImplantChampion(Infector Infector)
     {
         if (Infector != null)
@@ -589,6 +590,15 @@ public class Enemy : Entity, IImpactedByProjIFrames
             if (ChampionDefenseBonus > 0)
             {
                 finalDamage *= (1 - ChampionDefenseBonus);
+            }
+            if (DefenseStacks > 0)
+            {
+                finalDamage -= DefenseStacks;
+            }
+            if (finalDamage <= 0) //Maybe add a special sound if true?
+            {
+                finalDamage = 0;
+                c = ColorHelper.LesserGray;
             }
             Injure(finalDamage, crit, c, 0);
             proj.HitTarget(this);

@@ -31,7 +31,9 @@ public class HumanKnight : Enemy
     public Transform SwordArm;
     public CircleCollider2D SwordCollider;
     public Transform SwordTip;
+    public int AIState = 0;
     public float AITimer = 0;
+    //public float AITimer2 = 0;
     public void UpdateDirection(float i)
     {
         i = i >= 0 ? 1 : -1;
@@ -59,16 +61,30 @@ public class HumanKnight : Enemy
         RightLeg.transform.LerpLocalPosition(new Vector2(0.35f, -0.725f), p);
         RightLeg.transform.LerpLocalEulerZ(0, p);
     }
-    public void WindupAnimation(float p)
+    public void WindUpSword(float p)
     {
         p = Mathf.Clamp01(p);
+        WindUpUniversal(p);
         SwordArm.transform.LerpLocalPosition(new Vector2(-0.6f, p * -0.05f) + Utils.RandCircleEdge(0.02f * p), p * p);
+        ShieldArm.transform.LerpLocalEulerZ(0, p);
+        RightLeg.transform.LerpLocalPosition(new Vector2(0.35f, -0.725f), p);
+        LeftLeg.transform.LerpLocalPosition(new Vector2(-1.65f, -0.75f), p);
+    }
+    public void WindUpShield(float p)
+    {
+        p = Mathf.Clamp01(p);
+        WindUpUniversal(p);
+        SwordArm.transform.LerpLocalPosition(new Vector2(-0.4f, p * 0.04f), p * p);
+        RightLeg.transform.LerpLocalPosition(new Vector2(-0.15f, -0.8f), p);
+        LeftLeg.transform.LerpLocalPosition(new Vector2(-1.45f, -0.75f), p);
+    }
+    public void WindUpUniversal(float p)
+    {
+        p = Mathf.Clamp01(p);
         SwordArm.transform.LerpLocalEulerZ(-10, p);
         ShieldArm.transform.LerpLocalPosition(new Vector2(p * -0.4f, -0.4f + Mathf.Sin(Mathf.PI * p) * 0.7f), p);
-
         Body.transform.LerpLocalPosition(new Vector2(-0.3f, -0.25f), p);
         Body.transform.LerpLocalEulerZ(-15f * p, p);
-        LeftLeg.transform.LerpLocalPosition(new Vector2(-1.65f, -0.75f), p);
     }
     public void ChargeAnimation(float p)
     {
@@ -106,81 +122,175 @@ public class HumanKnight : Enemy
 
         SwordArm.transform.LerpLocalScale(Vector2.one * (Mathf.Sin(pSQR * Mathf.PI) * 0.5f + 0.95f), p);
     }
+    public void ShieldBashAnimation(Vector2 toPlayer, float p)
+    {
+        p = Mathf.Clamp01(p);
+        float pSQR = p * p;
+        toPlayer = toPlayer.normalized;
+        float baseY = toPlayer.y;
+        if (toPlayer.y > 0)
+            toPlayer.y *= 1.6f;
+        toPlayer.x *= -0.4f * Utils.SignNoZero(Visual.transform.localScale.x);
+        ShieldArm.transform.LerpLocalPosition(new Vector2(p * -0.1f, -0.3f) + toPlayer * 0.4f, p);
+        ShieldArm.transform.LerpLocalScale(Vector2.one * (Mathf.Sin(pSQR * Mathf.PI) * 0.05f + 1.0f), p);
+        ShieldArm.transform.LerpLocalEulerZ(-10f + baseY * 40, p);
+    }
     public override void AI()
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
+        float toPlayerMagnitude = toPlayer.magnitude;
         Vector2 moveDir = GetPathfindingToPlayerNorm();
 
-        if(toPlayer.magnitude < 10 || AITimer > 0)
+        if (AIState == 0) //Sword Swing
         {
-            AITimer++;
-            if(AITimer > 20)
+            if (toPlayerMagnitude < 10 || AITimer > 0)
             {
-                float windUpPercent = (AITimer - 20) / 40f;
-                float chargePercent = (AITimer - 60) / 50f;
-                float swingPercent = (AITimer - 110) / 60f;
-                SetAnimationDefaults(1);
-                WindupAnimation(windUpPercent);
-                ChargeAnimation(chargePercent);
-                SwingAnimation(swingPercent);
-                if (swingPercent > 0.0f && swingPercent < 1)
+                AITimer++;
+                if (AITimer > 20)
                 {
-                    RB.velocity += (MoveSpeed * Mathf.Sin(Mathf.PI * swingPercent) * 5f) * 1.5f * moveDir;
-                    if (SwordTrail == null && swingPercent < 0.5f && swingPercent > 0.2f)
+                    float windUpPercent = (AITimer - 20) / 40f;
+                    float chargePercent = (AITimer - 60) / 50f;
+                    float swingPercent = (AITimer - 110) / 60f;
+                    SetAnimationDefaults(1);
+                    WindUpSword(windUpPercent);
+                    ChargeAnimation(chargePercent);
+                    SwingAnimation(swingPercent);
+                    if (swingPercent > 0.0f && swingPercent < 1)
                     {
-                        AudioManager.PlaySound(SoundID.Teleport, transform.position, 0.5f, .5f); //Placeholder for sword swing sound
-                        SwordTrail = SpecialTrail.NewTrail(SwordTip, Color.red, .5f, .5f, 0.2f, true, orderInLayer: LayerHelper.Enemy - 1);
+                        RB.velocity += (MoveSpeed * Mathf.Sin(Mathf.PI * swingPercent) * 5f) * 1.5f * moveDir;
+                        if (SwordTrail == null && swingPercent < 0.5f && swingPercent > 0.2f)
+                        {
+                            AudioManager.PlaySound(SoundID.Teleport, transform.position, 0.5f, .5f); //Placeholder for sword swing sound
+                            SwordTrail = SpecialTrail.NewTrail(SwordTip, Color.red, .5f, .5f, 0.2f, true, orderInLayer: LayerHelper.Enemy - 1);
+                        }
+                        if (AITimer % 3 == 0 && swingPercent > 0.5f)
+                        {
+                            //AudioManager.PlaySound(SoundID.GolemShoot, SwordTip.transform.position, 1, 2);
+                            float dir = Utils.SignNoZero(Visual.transform.localScale.x);
+                            Vector2 away = new Vector2(-8 * dir, 0).RotatedBy(SwordArm.transform.localEulerAngles.z * Mathf.Deg2Rad * dir);
+                            Projectile.NewProjectile<Bullet>(SwordTip.transform.position, away, 1, this, 1, 1, 0, 0, 1, 2.1f * dir);
+                        }
                     }
-                    if(AITimer % 3 == 0 && swingPercent > 0.5f)
+                    else
+                        RB.velocity *= Inertia * 0.9f;
+                    if (swingPercent < 0.2f)
+                        UpdateDirection(RB.velocity.x);
+                    if (swingPercent > 1.1f)
                     {
-                        //AudioManager.PlaySound(SoundID.GolemShoot, SwordTip.transform.position, 1, 2);
-                        float dir = Utils.SignNoZero(Visual.transform.localScale.x);
-                        Vector2 away = new Vector2(-8 * dir, 0).RotatedBy(SwordArm.transform.localEulerAngles.z * Mathf.Deg2Rad * dir);
-                        Projectile.NewProjectile<Bullet>(SwordTip.transform.position, away, 1, this, 1, 1, 0, 0, 1, 2.1f * dir);
+                        AITimer = -100;
+                    }
+                    if (swingPercent > .95f && SwordTrail != null)
+                    {
+                        SwordTrail.FakeParent = null;
+                        SwordTrail = null;
+                    }
+                    else if (SwordTrail != null)
+                    {
+                        SwordTrail.AIUpdate();
+                        swingPercent = Mathf.Clamp01(swingPercent);
+                        Vector2 circular = new Vector2(0, -1).RotatedBy((-30f + 270 * swingPercent * swingPercent) * Mathf.Deg2Rad * Utils.SignNoZero(Visual.transform.localScale.x));
+                        for (int i = 0; i < 2; ++i)
+                        {
+                            float f = Utils.RandFloat(0.0f, 1);
+                            f *= f;
+                            Vector2 particlePosition = Vector2.Lerp(SwordTip.transform.position, SwordCollider.transform.position, f);
+                            ParticleManager.NewParticle(particlePosition, Mathf.Lerp(3.75f, 2.5f, f), circular * Utils.RandFloat(3, 9), 0.4f, Utils.RandFloat(0.5f, 0.6f), ParticleManager.ID.Pixel, Color.red.WithAlpha(swingPercent));
+                        }
                     }
                 }
                 else
-                    RB.velocity *= Inertia * 0.9f;
-                if(swingPercent < 0.2f)
-                    UpdateDirection(RB.velocity.x);
-                if (swingPercent > 1.1f)
                 {
-                    AITimer = -100;
-                }
-                if(swingPercent > .95f && SwordTrail != null)
-                {
-                    SwordTrail.FakeParent = null;
-                    SwordTrail = null;
-                }
-                else if (SwordTrail != null)
-                {
-                    SwordTrail.AIUpdate();
-                    swingPercent = Mathf.Clamp01(swingPercent);
-                    Vector2 circular = new Vector2(0, -1).RotatedBy((-30f + 270 * swingPercent * swingPercent) * Mathf.Deg2Rad * Utils.SignNoZero(Visual.transform.localScale.x));
-                    for (int i = 0; i < 2; ++i)
-                    {
-                        float f = Utils.RandFloat(0.0f, 1);
-                        f *= f;
-                        Vector2 particlePosition = Vector2.Lerp(SwordTip.transform.position, SwordCollider.transform.position, f);
-                        ParticleManager.NewParticle(particlePosition, Mathf.Lerp(3.75f, 2.5f, f), circular * Utils.RandFloat(3, 9), 0.4f, Utils.RandFloat(0.5f, 0.6f), ParticleManager.ID.Pixel, Color.red.WithAlpha(swingPercent));
-                    }
+                    SetAnimationDefaults(0.05f);
+                    DefaultMovement(moveDir);
                 }
             }
             else
             {
+                if (SwordTrail != null)
+                {
+                    SwordTrail.FakeParent = null;
+                    SwordTrail = null;
+                }
                 SetAnimationDefaults(0.05f);
                 DefaultMovement(moveDir);
+                DefenseStacks = 0;
+                if(toPlayerMagnitude > 12) //if my attack has not started and the player is far away, switch to shield bash state (to get closer to player)
+                {
+                    AITimer = -100;
+                    AIState = 1;
+                }
             }
         }
-        else
+        else if(AIState == 1)
         {
-            if (SwordTrail != null)
+            if (toPlayerMagnitude > 10 || AITimer > 0)
             {
-                SwordTrail.FakeParent = null;
-                SwordTrail = null;
+                if (AITimer > 20)
+                {
+                    float windUpPercent = (AITimer - 20) / 40f;
+                    float swingPercent = (AITimer - 70) / 40f;
+                    RB.velocity *= Inertia;
+                    if(swingPercent > 0)
+                    {
+                        RB.velocity += MoveSpeed * Mathf.Clamp01(swingPercent) * 3f * moveDir;
+                        //++AITimer2;
+                        //if (AITimer2 > 20 && AITimer2 % 10 == 0)
+                        //{
+                        //    float dir = Utils.SignNoZero(Visual.transform.localScale.x);
+                        //    Vector2 away = RB.velocity;
+                        //    Projectile.NewProjectile<Bullet>(ShieldArm.transform.position, away, 1, this, 1, 1, 0, 0, 1, 2.1f * dir);
+                        //}
+                    }
+                    //else
+                    //    AITimer2 = 0;
+                    if (swingPercent < 1)
+                    {
+                        DefenseStacks = 0;
+                        AITimer++;
+                    }
+                    else
+                        DefenseStacks = 2;
+                    UpdateDirection(RB.velocity.x);
+                    SetAnimationDefaults(1);
+                    WindUpShield(windUpPercent);
+                    ShieldBashAnimation(toPlayer, swingPercent);
+                    if (toPlayerMagnitude < 10)
+                    {
+                        AITimer++;
+                        if (swingPercent > 2f)
+                        {
+                            WindUpSword(1);
+                            AITimer = 60;
+                            AIState = 0;
+                            DefenseStacks = 0;
+                        }
+                        else if(swingPercent > 1)
+                        {
+                            WindUpSword(swingPercent - 1);
+                            DefenseStacks = 1;
+                        }
+                    }
+                }
+                else
+                {
+                    AITimer++;
+                    SetAnimationDefaults(0.05f);
+                    DefaultMovement(moveDir);
+                }
             }
-            SetAnimationDefaults(0.05f);
-            DefaultMovement(moveDir);
+            else
+            {
+                DefenseStacks = 0;
+                if (AITimer < 0)
+                    AITimer++;
+                SetAnimationDefaults(0.05f);
+                DefaultMovement(moveDir);
+                if (toPlayerMagnitude < 8) //if my attack has not started and the player is close, switch to sword state (already close to player, no bash needed)
+                {
+                    AITimer = -100;
+                    AIState = 0;
+                }
+            }
         }
     }
     public override void OnKill()
