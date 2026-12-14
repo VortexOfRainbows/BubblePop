@@ -24,22 +24,36 @@ public class EntKnight : Ent
     }
     public override float MoveSpeed => 0.5f;
     public override float Inertia => 0.9f;
-    public override void MoveUpdate()
+    public float AITimer = 0;
+    public float AITimer2 = 0;
+    public int AIState = 0;
+    public void DefaultMovement(Vector2 toTarget)
     {
-        float dir = Utils.SignNoZero(Visual.transform.localScale.x);
-        Vector2 toTarget = GetPathfindingToPlayerNorm();
         RB.velocity += toTarget * MoveSpeed;
         RB.velocity *= Inertia;
         if (Mathf.Abs(RB.velocity.x) > 0.1f)
             UpdateDirection(RB.velocity.x);
+    }
+    public override void AI()
+    {
+        Vector2 toPlayer = Target.Position - (Vector2)transform.position;
+        float toPlayerMagnitude = toPlayer.magnitude;
+        Vector2 moveDir = GetPathfindingToPlayerNorm();
+
+        if (AIState == 0) //Sword Swing
+        {
+            if (toPlayerMagnitude < 10 || AITimer > 0)
+            {
+
+            }
+        }
+        DefaultMovement(moveDir);
+
+        float dir = Utils.SignNoZero(Visual.transform.localScale.x);
         float tilt = Mathf.Sqrt(Mathf.Abs(RB.velocity.x)) * dir * -1f;
         tilt += RB.velocity.y * 1.0f * dir;
         Visual.transform.localEulerAngles = Vector3.forward * Mathf.LerpAngle(Visual.transform.localEulerAngles.z, tilt, 0.05f);
         Plume.transform.LerpLocalEulerZ(Mathf.Clamp(RB.velocity.x * -4f * Utils.SignNoZero(Visual.transform.localScale.x) + RB.velocity.y * 8f, -15, 15), 0.1f);
-    }
-    public override void AI()
-    {
-        MoveUpdate();
     }
     public override void OnKill()
     {
