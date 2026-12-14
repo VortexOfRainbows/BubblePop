@@ -29,6 +29,7 @@ public class HumanKnight : Enemy
     public Transform Body;
     public Transform ShieldArm;
     public Transform SwordArm;
+    public Transform Plume;
     public CircleCollider2D SwordCollider;
     public Transform SwordTip;
     public int AIState = 0;
@@ -173,7 +174,7 @@ public class HumanKnight : Enemy
                     }
                     else
                         RB.velocity *= Inertia * 0.9f;
-                    if (swingPercent < 0.2f)
+                    if (swingPercent < 0.1f)
                         UpdateDirection(RB.velocity.x);
                     if (swingPercent > 1.1f)
                     {
@@ -292,6 +293,7 @@ public class HumanKnight : Enemy
                 }
             }
         }
+        Plume.transform.LerpLocalEulerZ(Mathf.Clamp(RB.velocity.x * 10f * Utils.SignNoZero(Visual.transform.localScale.x) + RB.velocity.y * 10f, -20, 20), 0.1f);
     }
     public override void OnKill()
     {

@@ -31,7 +31,7 @@ public class Ent : Enemy
             OriginalScaler = Mathf.Abs(Visual.transform.localScale.x);
         Visual.transform.localScale = new Vector3(i * OriginalScaler, OriginalScaler, 1);
     }
-    public void MoveUpdate()
+    public virtual void MoveUpdate()
     {
         float dir = Utils.SignNoZero(Visual.transform.localScale.x);
         Vector2 toTarget = GetPathfindingToPlayerNorm();

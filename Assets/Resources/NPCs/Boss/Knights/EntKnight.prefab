@@ -246,7 +246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Parent: {fileID: 6408955518541343222}
-  SpeedMult: 2
+  SpeedMult: 1.2
   WalkCounter: 0
   AngleOffset: 0
   WalkSize: 0.15
@@ -328,7 +328,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.0734, y: 0.6497, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.9, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6684174924873766599}
@@ -598,6 +598,7 @@ MonoBehaviour:
   MyShadow: {fileID: 5302205185412049246}
   AlreadyDead: 0
   OriginalScaler: 1
+  Plume: {fileID: 5698081878312667842}
 --- !u!1 &2755167057598836446
 GameObject:
   m_ObjectHideFlags: 0
@@ -732,13 +733,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3047903066428325964}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.30070576, w: 0.953717}
+  m_LocalRotation: {x: 0, y: 0, z: -0.38268343, w: 0.92387956}
   m_LocalPosition: {x: 0.289, y: -0.362, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3019719074587353805}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 35}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -45}
 --- !u!212 &7821522194571675523
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -779,7 +780,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: -3
   m_Sprite: {fileID: -1037516600, guid: f215f954ee5c629449e71f14ccc13e50, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1301,7 +1302,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Parent: {fileID: 6408955518541343222}
-  SpeedMult: 2
+  SpeedMult: 1.2
   WalkCounter: 0
   AngleOffset: 180
   WalkSize: 0.15
@@ -1533,12 +1534,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Parent: {fileID: 6408955518541343222}
-  SpeedMult: 2
+  SpeedMult: 1.2
   WalkCounter: 0
   AngleOffset: 180
   WalkSize: 0
   WalkSizeXMult: 0
-  WalkTiltAngle: 25
+  WalkTiltAngle: 10
   SqrtSpeed: 1
   ResetRate: 0
   FlipWithDirection: 0
@@ -1699,12 +1700,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Parent: {fileID: 6408955518541343222}
-  SpeedMult: 2
+  SpeedMult: 1.2
   WalkCounter: 0
   AngleOffset: 180
   WalkSize: 0
   WalkSizeXMult: 0
-  WalkTiltAngle: 25
+  WalkTiltAngle: 10
   SqrtSpeed: 1
   ResetRate: 0
   FlipWithDirection: 0

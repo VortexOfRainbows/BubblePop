@@ -1,9 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EntKnight : Ent
 {
+    public Transform Plume;
     public override void ModifyInfectionShaderProperties(ref Color outlineColor, ref Color inlineColor, ref float inlineThreshold, ref float outlineSize, ref float additiveColorPower)
     {
         inlineThreshold = 0.02f;
@@ -22,5 +21,31 @@ public class EntKnight : Ent
         data.Cost = 10;
         data.WaveNumber = 10;
         data.Rarity = 6;
+    }
+    public override float MoveSpeed => 0.5f;
+    public override float Inertia => 0.9f;
+    public override void MoveUpdate()
+    {
+        float dir = Utils.SignNoZero(Visual.transform.localScale.x);
+        Vector2 toTarget = GetPathfindingToPlayerNorm();
+        RB.velocity += toTarget * MoveSpeed;
+        RB.velocity *= Inertia;
+        if (Mathf.Abs(RB.velocity.x) > 0.1f)
+            UpdateDirection(RB.velocity.x);
+        float tilt = Mathf.Sqrt(Mathf.Abs(RB.velocity.x)) * dir * -1f;
+        tilt += RB.velocity.y * 1.0f * dir;
+        Visual.transform.localEulerAngles = Vector3.forward * Mathf.LerpAngle(Visual.transform.localEulerAngles.z, tilt, 0.05f);
+        Plume.transform.LerpLocalEulerZ(Mathf.Clamp(RB.velocity.x * -4f * Utils.SignNoZero(Visual.transform.localScale.x) + RB.velocity.y * 8f, -15, 15), 0.1f);
+    }
+    public override void AI()
+    {
+        MoveUpdate();
+    }
+    public override void OnKill()
+    {
+        DeathParticles(20, 0.5f, new Color(.56f, .36f, .25f));
+        AudioManager.PlaySound(SoundID.BathBombBurst, transform.position, 0.5f, 0.9f);
+        for (int i = 0; i < 8; ++i)
+            Projectile.NewProjectile<Bullet>(transform.position, new Vector2(0, 7).RotatedBy(Mathf.PI * i / 4f), 1, this);
     }
 }
