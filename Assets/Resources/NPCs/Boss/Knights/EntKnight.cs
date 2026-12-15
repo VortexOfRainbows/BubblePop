@@ -44,10 +44,29 @@ public class EntKnight : Ent
         {
             if (toPlayerMagnitude < 10 || AITimer > 0)
             {
+                AITimer++;
+                if(AITimer > 50) //Hammer throw attack!
+                {
+                    float windUpPercent = (AITimer - 50) / 100f;
+                    if (windUpPercent > 1f)
+                    {
+                        //throw hammer
+                    }
 
+                    if(windUpPercent < 0.9f)
+                        UpdateDirection(toPlayer.x);
+                    RB.velocity *= Inertia;
+                }
+                else
+                {
+                    DefaultMovement(moveDir);
+                }
+            }
+            else
+            {
+                DefaultMovement(moveDir);
             }
         }
-        DefaultMovement(moveDir);
 
         float dir = Utils.SignNoZero(Visual.transform.localScale.x);
         float tilt = Mathf.Sqrt(Mathf.Abs(RB.velocity.x)) * dir * -1f;

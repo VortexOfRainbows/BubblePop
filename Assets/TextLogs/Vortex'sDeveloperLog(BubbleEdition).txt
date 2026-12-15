@@ -22,9 +22,8 @@ Need to do:
 2. Snow Regions:
 	1. Snow needs to be WAY less noisy. Majority of snow tiles should have minimal noise
 	2. Snow might need to be tinted darkish BLUE (color theory and softer on eyes?)
-	3. Projectiles need visibility changes, especially for SNOW
-	4. Way to convert meadow nodes into snow nodes (at least for now)
-	5. Ice and Stone tiles
+	3. Way to convert meadow nodes into snow nodes (at least for now)
+	4. Ice and Stone tiles
 3. MINIMAP
 4. Characters can spawn in your run and give specific items?
 5. Bubblemancer Farm area for the game to start in and character select to take place in
@@ -50,7 +49,7 @@ Sounds Needed:
 
 Done: 	
 
-11/23/26 to 11/26/26 and 12/2/26 to 12/3/26 and 12/12/26 to 12/13/26
+11/23/26 to 11/26/26 and 12/2/26 to 12/3/26 and 12/12/26 to 12/14/26
 1. WIP Fencing Fowl "boss" enemy?
 	1. Just imported sprites and assembled.
 	2. Added attack 1 (charge attack), with a projectile release effect and red feather projectiles
@@ -77,6 +76,8 @@ Done:
 9. Slightly deeper gachapon and king oil dialogue sounds
 10. Organizational adjustments to loading screen from David (mostly prefab changes)
 11. Worldgen step for resetting data structures now happens first, which should stop some race condition bugs that were causing stuff like interactables not to load before the list reset, causing them not to work
+12. Changed the visibility of projectiles to be more consistent
+	1. Now uses glowmask rather than additive shader, resulting in opaque textures more visible at day, night, and on low-contrast floor tiles
 
 11/14/26 to 11/18/26
 1. Fixed UI offsets for Flamingo and Leonard after hitbox changes adjusted them

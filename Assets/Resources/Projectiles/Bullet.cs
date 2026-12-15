@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Bullet : Projectile
@@ -5,16 +6,26 @@ public class Bullet : Projectile
     public float SizeMult => Data.Length > 0 ? Data[0] : 1f;
     public override void Init()
     {
-        //SpriteRendererGlow.color = new Color(245 / 255f, 191 / 255f, 7 / 255f);
-        SpriteRenderer.sprite = Main.TextureAssets.Shadow;
-        SpriteRendererGlow.transform.localScale *= 1.1f;
+        //Old projectile visibility
+        //  SpriteRendererGlow.color = new Color(245 / 255f, 191 / 255f, 7 / 255f); // This one may not have been part of the older visualization
+        //    SpriteRenderer.sprite = Main.TextureAssets.Shadow;
+        //    SpriteRenderer.material = Main.TextureAssets.AdditiveShader;
+        //    SpriteRendererGlow.material = Resources.Load<Material>("Particles/Bubble2");
+        //    SpriteRendererGlow.transform.localScale *= 1.1f;
+        SpriteRenderer.sprite = Main.TextureAssets.Bullet[1];
+        SpriteRendererGlow.sprite = Main.TextureAssets.Bullet[0];
+        SpriteRenderer.material = Main.TextureAssets.SpriteGlowmask;
+        SpriteRendererGlow.material = Main.TextureAssets.SpriteGlowmask;
+        SpriteRendererGlow.transform.localScale *= 0.55f;
         if (Data.Length > 3)
+        {
             SpriteRendererGlow.color = new Color(Data[1], Data[2], Data[3], Data.Length == 4 ? 1 : Data[4]); // new Color(0.2f, 0.3f, 1f, 1f);
+        }
         else
+        {
             SpriteRendererGlow.color = new Color(1, 0.1f, 0.1f, 1f);
-        SpriteRenderer.color = new Color(1, 1f, 1f, 5f);
-        SpriteRenderer.material = Resources.Load<Material>("Materials/Additive");
-        SpriteRendererGlow.material = Resources.Load<Material>("Particles/Bubble2");
+        }
+        SpriteRenderer.color = Color.white;
         cmp.c2D.radius *= 0.8f;
         transform.localScale *= 0.2f * SizeMult;
         Friendly = false;

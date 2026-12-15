@@ -6,6 +6,7 @@ public partial class Main : MonoBehaviour
 {
     public static class TextureAssets
     {
+        public static readonly Sprite[] Bullet = new Sprite[2];
         public static Texture2D Cursor1, Cursor2;
         public static Sprite MainUISquare, SecondaryUISquare;
 
@@ -127,6 +128,9 @@ public partial class Main : MonoBehaviour
             Lilypads = Resources.LoadAll<Sprite>("World/Decor/Nature/Sprites/Lilypads");
             Lotus = Resources.LoadAll<Sprite>("World/Decor/Nature/Sprites/Lotus");
             SpecialLilypad = Resources.Load<Sprite>("World/Decor/Nature/Sprites/BubbleLilypad");
+
+            Bullet[0] = Resources.Load<Sprite>("Projectiles/Bullet");
+            Bullet[1] = Resources.Load<Sprite>("Projectiles/BulletInner");
         }
     }
     public static class PrefabAssets
