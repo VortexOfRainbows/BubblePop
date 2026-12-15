@@ -34,6 +34,8 @@ public class HumanKnight : Enemy
     public Transform SwordTip;
     public int AIState = 0;
     public float AITimer = 0;
+    public bool HasPlayedChargeSound = false;
+    public BoxCollider2D ShieldHitbox;
     //public float AITimer2 = 0;
     public void UpdateDirection(float i)
     {
@@ -234,23 +236,31 @@ public class HumanKnight : Enemy
                     if(swingPercent > 0)
                     {
                         RB.velocity += MoveSpeed * Mathf.Clamp01(swingPercent) * 3f * moveDir;
-                        //++AITimer2;
-                        //if (AITimer2 > 20 && AITimer2 % 10 == 0)
-                        //{
-                        //    float dir = Utils.SignNoZero(Visual.transform.localScale.x);
-                        //    Vector2 away = RB.velocity;
-                        //    Projectile.NewProjectile<Bullet>(ShieldArm.transform.position, away, 1, this, 1, 1, 0, 0, 1, 2.1f * dir);
-                        //}
+                        //spawn particles while charging
+                        BoxCollider2D c2D = ShieldHitbox;
+                        Vector2 size = c2D.size;
+                        Vector2 offset = c2D.offset;
+
+                        Vector2 localPoint = offset + new Vector2(Utils.RandFloat(-size.x * 0.5f, size.x * 0.5f), Utils.RandFloat(-size.y * 0.5f, size.y * 0.5f));
+
+                        ParticleManager.NewParticle(c2D.transform.TransformPoint(localPoint), 2f, RB.velocity * 1.3f, 0.2f, Utils.RandFloat(1.4f, 1.6f), ParticleManager.ID.Pixel, Color.red.WithAlpha(0.5f));
                     }
                     //else
                     //    AITimer2 = 0;
+                    if (!HasPlayedChargeSound && windUpPercent > 1.3f)
+                    {
+                        HasPlayedChargeSound = true;
+                        AudioManager.PlaySound(SoundID.Infect, transform.position, 1.0f, 1.4f);
+                    }
                     if (swingPercent < 1)
                     {
                         DefenseStacks = 0;
                         AITimer++;
                     }
                     else
+                    {
                         DefenseStacks = 2;
+                    }
                     UpdateDirection(RB.velocity.x);
                     SetAnimationDefaults(1);
                     WindUpShield(windUpPercent);
@@ -274,6 +284,7 @@ public class HumanKnight : Enemy
                 }
                 else
                 {
+                    HasPlayedChargeSound = false;
                     AITimer++;
                     SetAnimationDefaults(0.05f);
                     DefaultMovement(moveDir);

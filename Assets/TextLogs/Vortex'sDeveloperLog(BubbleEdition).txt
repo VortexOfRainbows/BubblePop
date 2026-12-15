@@ -56,18 +56,19 @@ Done:
 	3. Added attack 2 (shotgun attack)
 2. WIP Human Knight boss
 	1. Animations (basic skeleton implementation) + compendium, add plume animations
-	2. Added Attack1: Big Sword Slash, NEEDS: Polish
-	3. Added Attack2: Shield bash, runs at you with shield and gains defense, NEEDS: Defense buff icon, polish, SFX
-3. TODO: Ent Knight Boss
+	2. Added Attack1: Big Sword Slash
+	3. Added Attack2: Shield bash, runs at you with shield and gains defense, NEEDS: Defense buff icon
+3. WIP Ent Knight Boss
 	1. Import assets and assemble for primitive animations, add plume animations
 	2. Attack1: Throws hammers
-	3. Attack2: Slams hammer into the ground to release waves of bullets similar to ent death projectile
+	3. Added Attack2: Slams hammer into the ground to release waves of bullets similar to ent death projectile, should be complete~!
+	4. Attack3: Explosion attack (only on death)
 4. TODO: Knight Bosses In General
 	1. Animation for assembling from pieces on the ground when boss is activated (maybe repurpose for death gore too). Maybe also red shaders to showcase their ghostliness? 
 	2. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
 	3. For example, bird knight charge attack could now chain into multiple or potentially also release projectiles
 	4. Also attacks could get faster as other knights die, and can heal hp.
-	5. Bird night maybe needs a vulnerability period when runs into walls?
+	5. Bird knight maybe needs a vulnerability period when runs into walls?
 	6. Animation for growing when other knights are killed (maybe grow in size and gain cool looking aura?)
 5. (FIX) Dialogue box is now visible in front of most other UI elements (specifically, powers)
 6. (FIX) Fix bug where looping was causing a buggy softlock

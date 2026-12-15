@@ -777,6 +777,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5226565126044518128}
   - component: {fileID: 9124509047688098177}
+  - component: {fileID: 3169431353882600025}
   m_Layer: 9
   m_Name: Shield
   m_TagString: Enemy
@@ -851,6 +852,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!61 &3169431353882600025
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3469294919509130451}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.5, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.4, y: 0.5}
+    oldSize: {x: 1.2019045, y: 1.9216665}
+    newSize: {x: 0.67, y: 0.53394514}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.4, y: 1.92}
+  m_EdgeRadius: 0
 --- !u!1 &4727720439058300105
 GameObject:
   m_ObjectHideFlags: 0
@@ -1932,6 +1978,8 @@ MonoBehaviour:
   SwordTip: {fileID: 532597977956515354}
   AIState: 0
   AITimer: 0
+  HasPlayedChargeSound: 0
+  ShieldHitbox: {fileID: 3169431353882600025}
 --- !u!1 &7719102059949016841
 GameObject:
   m_ObjectHideFlags: 0
