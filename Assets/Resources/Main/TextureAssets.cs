@@ -45,6 +45,7 @@ public partial class Main : MonoBehaviour
         public static Sprite Snowball;
         public static Sprite KingOilDiamond, KingOilBomb;
         public static Sprite CrosshairOuter, CrosshairInner, CrosshairFill, CrosshairEmblem;
+        public static Sprite EntHammer;
         public static void Load()
         {
             Portrait.LoadPortraitSprites();
@@ -131,6 +132,7 @@ public partial class Main : MonoBehaviour
 
             Bullet[0] = Resources.Load<Sprite>("Projectiles/Bullet");
             Bullet[1] = Resources.Load<Sprite>("Projectiles/BulletInner");
+            EntHammer = Resources.Load<Sprite>("Projectiles/EntHammer");
         }
     }
     public static class PrefabAssets

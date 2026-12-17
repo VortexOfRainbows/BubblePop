@@ -82,15 +82,11 @@ public class Bullet : Projectile
 }
 public class Snowball : Projectile
 {
-    public override bool OnInsideTile()
-    {
-        return false;
-    }
-    public override bool OnTileCollide(Collider2D collision)
-    {
-        return false;
-    }
     public Vector2 Destination = Vector2.zero;
+    public float TravelTime = 8.75f;
+    public float HeightMult = .3f;
+    public override bool OnInsideTile() => false;
+    public override bool OnTileCollide(Collider2D collision) => false;
     public override void Init()
     {
         //SpriteRendererGlow.color = new Color(245 / 255f, 191 / 255f, 7 / 255f);
@@ -99,8 +95,7 @@ public class Snowball : Projectile
         SpriteRendererGlow.color = new Color(0.5f, 0.9f, 1.0f, 1f);
         SpriteRendererGlow.material = Main.TextureAssets.AdditiveShader;
         SpriteRendererGlow.transform.localScale *= 0.8f;
-        Friendly = false;
-        Hostile = false;
+        Friendly = Hostile = false;
         if (Owner != null)
             startPos = Owner.transform.position;
         else
@@ -115,8 +110,6 @@ public class Snowball : Projectile
             transform.localScale *= 0.0f;
 
     }
-    public float TravelTime = 8.75f;
-    public float HeightMult = .3f;
     public override void AI()
     {
         float percent = timer2 / Data1;

@@ -114,7 +114,7 @@ public class EntKnight : Ent
         float toPlayerMagnitude = toPlayer.magnitude;
         Vector2 moveDir = GetPathfindingToPlayerNorm();
 
-        if (AIState == 0) //Sword Swing
+        if (AIState == 0) //Hammer Slam
         {
             if (toPlayerMagnitude < 8 || AITimer > 0)
             {
@@ -160,6 +160,7 @@ public class EntKnight : Ent
                         }
                         else
                         {
+                            AIState = 1;
                             AITimer2 = 0;
                             AITimer = -100;
                             shockWave = true;
@@ -202,12 +203,47 @@ public class EntKnight : Ent
                 DefaultMovement(moveDir);
             }
         }
+        else if(AIState == 1) //Hammer Throw
+        {
+            if (toPlayerMagnitude < 8 || AITimer > 0)
+            {
+                AITimer++;
+                if (AITimer > 20) //Hammer throw attack!
+                {
+                    float windUpPercent = (AITimer - 20) / 60f;
+                    RB.velocity *= Inertia;
 
-        if(toPlayerMagnitude < 10)
+                    if(windUpPercent > 2.0)
+                    {
+                        AIState = 1;
+                        AITimer = 20;
+                        AITimer2 = 0;
+                        //Throw hammer to test 
+                        Projectile.NewProjectile<HammerThrow>(Hammer.transform.position, toPlayer.normalized * 10, 1, this, Target.Position.x, Target.Position.y);
+                    }
+
+                    SetAnimationDefaults(1);
+                }
+                else
+                {
+                    HasPlayedChargeSound = false;
+                    SetAnimationDefaults(0.05f);
+                    DefaultMovement(moveDir);
+                }
+            }
+            else
+            {
+                AITimer = AITimer2 = 0;
+                SetAnimationDefaults(0.05f);
+                DefaultMovement(moveDir);
+            }
+        }
+
+        if (toPlayerMagnitude < 10)
         {
             AccelerationTimer -= 0.015f;
         }
-        else if(AITimer < 50)
+        else if (AITimer < 50)
         {
             AccelerationTimer += 0.005f;
         }
