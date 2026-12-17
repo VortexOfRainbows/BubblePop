@@ -66,10 +66,11 @@ Done:
 4. TODO: Knight Bosses In General
 	1. Animation for assembling from pieces on the ground when boss is activated (maybe repurpose for death gore too). Maybe also red shaders to showcase their ghostliness? 
 	2. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
-	3. For example, bird knight charge attack could now chain into multiple or potentially also release projectiles
-	4. Also attacks could get faster as other knights die, and can heal hp.
-	5. Bird knight maybe needs a vulnerability period when runs into walls?
-	6. Animation for growing when other knights are killed (maybe grow in size and gain cool looking aura?)
+		1. For example, bird knight charge attack could now chain into multiple or potentially also release projectiles
+		2. Also attacks could get faster as other knights die, and can heal hp.
+	3. Bird knight maybe needs a vulnerability period when runs into walls, or projectiles to not tilt spawn direction?
+	4. Animation for growing when other knights are killed (maybe grow in size?)
+	5. Cool red particle aura for them? Maybe use shader?
 5. (FIX) Dialogue box is now visible in front of most other UI elements (specifically, powers)
 6. (FIX) Fix bug where looping was causing a buggy softlock
 7. WIP Stone tile by David (different from existing stone-brick tile)
