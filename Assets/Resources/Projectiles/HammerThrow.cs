@@ -6,30 +6,31 @@ public class HammerThrow : Projectile
     public Vector2 Destination = Vector2.zero;
     public float TravelTime = 8.75f;
     public float HeightMult = .3f;
+    public int BounceNumber => (int)Data[4];
+    public int Dir => (int)Utils.SignNoZero(transform.localScale.x);
     public override bool OnInsideTile() => false;
     public override bool OnTileCollide(Collider2D collision) => false;
     public override void Init()
     {
         //SpriteRendererGlow.color = new Color(245 / 255f, 191 / 255f, 7 / 255f);
         SpriteRenderer.sprite = Main.TextureAssets.EntHammer;
-        SpriteRendererGlow.transform.localScale *= 1.1f;
-        SpriteRendererGlow.color = new Color(1f, 0.1f, 0.1f);
+        SpriteRendererGlow.transform.localScale = Vector3.one;
+        SpriteRendererGlow.color = Color.white;
         SpriteRendererGlow.material = Main.TextureAssets.AdditiveShader;
         SpriteRendererGlow.transform.localScale *= 0.8f;
         Friendly = Hostile = false;
         startPos = transform.position;
-        timer = -1;
-        transform.localScale *= 1.0f;
+        timer = 0;
+        transform.localScale = new Vector3(1.45f * Data[3], 1.45f, 1f); //This is the size of the ent multiplier rn?
+        transform.SetLocalEulerZ(Data[2]);
         Destination = new(Data1, Data2);
+        HeightMult = .4f + BounceNumber * 0.1f;
+        TravelTime = 8f;
+        AI();
     }
     public override void AI()
     {
-        if (Utils.RandFloat() < 0.5f)
-            ParticleManager.NewParticle((Vector2)transform.position, 0.6f, RB.velocity * Utils.RandFloat(-0.1f, 0.5f) + Utils.RandCircle(), 1f, 0.5f, ParticleManager.ID.Snow, Color.white.WithAlpha(0.5f));
-        else
-            ParticleManager.NewParticle((Vector2)transform.position + 0.4f * transform.localScale.x * Utils.RandCircle(), 0.3f, RB.velocity * -0.5f + Utils.RandCircle() * 3, 1f, 0.3f, ParticleManager.ID.Snow, Color.white.WithAlpha(0.5f));
-
-        transform.SetLocalEulerZ(transform.localEulerAngles.z + 0.5f * RB.velocity.x);
+        transform.SetLocalEulerZ(transform.localEulerAngles.z - 4 * Dir);
         if (timer > TravelTime)
             Kill();
 
@@ -68,16 +69,35 @@ public class HammerThrow : Projectile
     }
     public override void OnKill()
     {
-        for (int i = 0; i < 15; i++)
+        int count = 3 + BounceNumber;
+        if(BounceNumber > 0)
         {
-            Vector2 circular = new Vector2(Utils.RandFloat(3, 6), 0).RotatedBy(i / 15f * Utils.TwoPI);
-            ParticleManager.NewParticle((Vector2)transform.position, Utils.RandFloat(0.5f, 0.6f), circular + Vector2.up * 0.2f + Utils.RandCircle(0.4f), 1f, Utils.RandFloat(0.5f, 1.0f), ParticleManager.ID.Snow, Color.white);
+            Vector2 velocity = RB.velocity;
+            if (EnemyOwner != null && EnemyOwner.Target != null)
+            {
+                Player Target = EnemyOwner.Target;
+                Vector2 toTarget = (Vector2)(Target.transform.position - transform.position);
+                velocity = Vector2.Lerp(velocity, toTarget, 0.5f).normalized * velocity.magnitude;
+            }
+            Vector2 targetPos = (Vector2)transform.position + velocity;
+            NewProjectile<HammerThrow>(transform.position, velocity, 1, EnemyOwner, targetPos.x, targetPos.y, transform.localEulerAngles.z, Dir, BounceNumber - 1);
+
+            AudioManager.PlaySound(SoundID.BathBombBurst, transform.position, 0.5f, 0.9f - BounceNumber * 0.1f);
+            for (int i = 0; i < 20; ++i)
+            {
+                Vector2 circular = new Vector2(1, 0).RotatedBy(Utils.RandFloat(Mathf.PI * 2));
+                ParticleManager.NewParticle(transform.position, Utils.RandFloat(0.4f, 0.5f), circular * Utils.RandFloat(5, 6) + Vector2.up, 1, Utils.RandFloat(.4f, .5f), ParticleManager.ID.Trail, Color.red.WithAlpha(0.5f));
+            }
         }
-        AudioManager.PlaySound(SoundID.BathBombBurst, transform.position, 0.5f, 0.9f);
-        int count = 8;
+        else
+        {
+            AudioManager.PlaySound(SoundID.WoodBreak, transform.position, 0.5f, 1.6f);
+            for (int i = 0; i < 24; ++i)
+                ParticleManager.NewParticle((Vector2)transform.position + Utils.RandCircle(0.5f), Utils.RandFloat(0.5f, 0.7f), Vector2.up * 5, 4, Utils.RandFloat(.6f, .8f), ParticleManager.ID.Square, new Color(.56f, .36f, .25f));
+        }
         for (int i = 0; i < count; ++i)
         {
-            NewProjectile<Bullet>(transform.position, new Vector2(0, Utils.RandFloat(5, 6)).RotatedBy((float)i / count * Utils.TwoPI) + Utils.RandCircle(), 1, null);
+            NewProjectile<Bullet>(transform.position, RB.velocity.RotatedBy((float)i / count * Utils.TwoPI) + Utils.RandCircle(), 1, null);
         }
     }
 }

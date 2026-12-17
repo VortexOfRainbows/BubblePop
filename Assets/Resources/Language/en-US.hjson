@@ -1913,6 +1913,12 @@
       Description: ...
       Lore: Enemy.HumanKnight.Lore
     }
+    EntKnight:
+    {
+      Title: Enemy.EntKnight.Title
+      Description: Enemy.EntKnight.Description
+      Lore: Enemy.EntKnight.Lore
+    }
   }
   Dialogue:
   {

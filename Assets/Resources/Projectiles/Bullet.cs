@@ -100,7 +100,7 @@ public class Snowball : Projectile
             startPos = Owner.transform.position;
         else
             startPos = transform.position;
-            timer = -1;
+        timer = -1;
         if (Data.Length >= 2)
         {
             transform.localScale *= 0.5f + 1.0f * Data2;
@@ -108,7 +108,6 @@ public class Snowball : Projectile
         }
         else
             transform.localScale *= 0.0f;
-
     }
     public override void AI()
     {
