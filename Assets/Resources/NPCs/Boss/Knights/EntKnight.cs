@@ -10,8 +10,9 @@ public class EntKnight : Ent
     }
     public override void ModifyUIOffsets(ref Vector2 offset, ref float scale)
     {
-        offset.y += 0.15f;
-        scale *= 1.4f;
+        offset.y -= 0.25f;
+        offset.x -= 0.4f;
+        scale *= 0.9f;
     }
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
@@ -21,6 +22,7 @@ public class EntKnight : Ent
         data.Cost = 10;
         data.WaveNumber = 10;
         data.Rarity = 6;
+        data.BossEnemy = true;
     }
     public const float HammerThrowRecoveryTime = 60f;
     public override float MoveSpeed => 0.5f * (1 + AccelerationTimer);

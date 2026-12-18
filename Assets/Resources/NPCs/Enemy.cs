@@ -33,6 +33,7 @@ public static class EnemyID
         public float BaseMaxCoin { get; set; } = 1;
         public float BaseMinGem { get; set; } = 0;
         public float BaseMaxGem { get; set; } = 1;
+        public bool BossEnemy { get; set; } = false;
         public bool Unlocked => TimesKilled > 0;
         public EnemyDescription EnemyDescription { get; set; }
         public GameObject OriginalPrefab;

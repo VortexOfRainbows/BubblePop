@@ -18,6 +18,7 @@ public class BirdKnight : Enemy
         data.Cost = 10;
         data.WaveNumber = 10;
         data.Rarity = 6;
+        data.BossEnemy = true;
     }
     public override void ModifyUIOffsets(ref Vector2 offset, ref float scale)
     {

@@ -23,6 +23,7 @@ public class HumanKnight : Enemy
         data.Cost = 10;
         data.WaveNumber = 10;
         data.Rarity = 6;
+        data.BossEnemy = true;
     }
     public SpecialTrail SwordTrail { get; set; }
     public Transform LeftLeg, RightLeg;
