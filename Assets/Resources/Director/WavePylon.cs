@@ -189,7 +189,7 @@ public class WavePylon : PylonBase
             }
         }
     }
-    public void AddQuests()
+    public virtual void AddQuests()
     {
         if (WavesRequired == 1) //Right now, all final pylons have 1 wave (later different logic might be required)
         {

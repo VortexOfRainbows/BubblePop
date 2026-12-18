@@ -12,6 +12,7 @@ public class Quest : MonoBehaviour
         StabilizePylon,
         StartGame,
         Escape,
+        DefeatTheBoss,
     }
     public class QuestData
     {
@@ -91,6 +92,8 @@ public class Quest : MonoBehaviour
                         else
                             ProgressText = $"Distance: {(int)(dist + 0.9999f):#}".WithColor(ColorHelper.RarityColorHex[4]);
                     }
+                    break;
+                case QuestType.DefeatTheBoss:
                     break;
             }
             if(setComplete)
