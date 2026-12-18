@@ -309,7 +309,7 @@ public class HumanKnight : Enemy
     }
     public override void OnKill()
     {
-        DeathParticles(20, 0.5f, Color.white);
+        DeathParticles(50, 0.5f, ColorHelper.LesserGray);
         AudioManager.PlaySound(SoundID.DuckDeath, transform.position, 0.25f, 1.2f);
     }
 }

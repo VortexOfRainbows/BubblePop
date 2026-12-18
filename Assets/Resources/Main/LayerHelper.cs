@@ -58,6 +58,7 @@ public static class LayerHelper
     public const int TrailSortingOrder = -1;
     public const int ShopGachaponSortingOrder = -1;
     public const int Enemy = -1;
+    public const int EnemyGore = -1;
 
     public const int Player = 0;
     public const int SolidTileSortingOrder = 1;

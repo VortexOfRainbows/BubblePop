@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Stone
   m_EditorClassIdentifier: 
   TileTexture: {fileID: 2800000, guid: 97d75cb442186b74ba3cb7b0518d25c6, type: 3}
-  BonusTileTextures: []
+  BonusTileTextures:
+  - {fileID: 2800000, guid: 949194fa8d672bb45938799381f7104b, type: 3}
   BorderOnlyTileTextures: []
   BonusCenterTileTextures: []
   RealTileMapVariant: {fileID: 11400000, guid: d501d72f30c640e4285ae7ecabc17059, type: 2}

@@ -320,7 +320,7 @@ public class EntKnight : Ent
     }
     public override void OnKill()
     {
-        DeathParticles(20, 0.5f, new Color(.56f, .36f, .25f));
+        DeathParticles(50, 0.5f, ColorHelper.LesserGray);
         AudioManager.PlaySound(SoundID.BathBombBurst, transform.position, 0.5f, 0.9f);
         for(int j = 1; j <= 3; ++j)
         {

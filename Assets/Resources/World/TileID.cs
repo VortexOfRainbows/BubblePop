@@ -27,6 +27,7 @@ public static class TileID
     public static readonly DualGridTile DirtWall = LoadWall("DirtWall/DirtWall", Dirt);
     public static readonly DualGridTile SnowWall = LoadWall("SnowWall/SnowWall", Snow);
     public static readonly DualGridTile MushWall = LoadWall("MushroomWall/MushroomWall", Mushroom);
+    public static readonly DualGridTile NaturalStoneWall = LoadWall("NaturalStoneWall/NaturalStoneWall", Stone);
 
     public static readonly DualGridTile Water = LoadLiquid("Water/WaterTile", 50);
     public static bool[,] WallTileRelations { get; private set; } = LoadWallTileRelations();
@@ -66,7 +67,7 @@ public static class TileID
 
         TileTypes.Add(tile);
         TileToParentTile.Add(tile.FloorTileType, tile);
-        TileToParentTile.Add(tile.BorderTileType, tile);
+        //TileToParentTile.Add(tile.BorderTileType, tile);
         WallTileRelationQueue.Enqueue(new(partnerTile, tile));
         return tile;
     }

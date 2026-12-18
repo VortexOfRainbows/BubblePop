@@ -1,8 +1,8 @@
-using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 
 public class BirdKnight : Enemy
 {
+    public Transform[] GorePieces;
     public override void ModifyInfectionShaderProperties(ref Color outlineColor, ref Color inlineColor, ref float inlineThreshold, ref float outlineSize, ref float additiveColorPower)
     {
         inlineThreshold = 0.05f;
@@ -274,7 +274,19 @@ public class BirdKnight : Enemy
     }
     public override void OnKill()
     {
-        DeathParticles(20, 0.5f, Color.white);
+        if(GorePieces != null)
+        {
+            UpdateRendererColorToDefault(1);
+            foreach(var piece in GorePieces)
+            {
+                Vector2 fromCenter = piece.transform.position - transform.position;
+                float distanceFromShadow = piece.transform.position.y - MyShadow.transform.position.y;
+                if (distanceFromShadow < 0)
+                    distanceFromShadow = 0;
+                Gore.TransformIntoGore(piece.gameObject, RB.velocity * Utils.RandFloat(1) + fromCenter.normalized * Utils.RandFloat(0, 7) + Utils.RandCircle(2.4f), distanceFromShadow + 0.1f);
+            }
+        }
+        DeathParticles(50, 0.5f, ColorHelper.LesserGray);
         AudioManager.PlaySound(SoundID.DuckDeath, transform.position, 0.25f, 1.2f);
     }
 }

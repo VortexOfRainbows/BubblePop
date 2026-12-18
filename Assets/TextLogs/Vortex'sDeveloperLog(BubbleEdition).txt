@@ -80,6 +80,7 @@ Done:
 11. Worldgen step for resetting data structures now happens first, which should stop some race condition bugs that were causing stuff like interactables not to load before the list reset, causing them not to work
 12. Changed the visibility of projectiles to be more consistent
 	1. Now uses glowmask rather than additive shader, resulting in opaque textures more visible at day, night, and on low-contrast floor tiles
+13. Added a gore system for detaching enemy limbs
 
 11/14/26 to 11/18/26
 1. Fixed UI offsets for Flamingo and Leonard after hitbox changes adjusted them

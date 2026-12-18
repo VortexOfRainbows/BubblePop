@@ -109,12 +109,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 301364484251305133}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.575, y: 0.481, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.71999997, y: 0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1360601263459460046}
+  m_Father: {fileID: 8047874009997792288}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2285174155396361278
 SpriteRenderer:
@@ -768,8 +768,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8047874009997792288}
-  - {fileID: 1237481735427817465}
-  - {fileID: 6376948543497859314}
   m_Father: {fileID: 7553859955360790309}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!210 &152819627928514159
@@ -1014,7 +1012,9 @@ Transform:
   m_LocalPosition: {x: -0.145, y: 0.231, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1237481735427817465}
+  - {fileID: 6376948543497859314}
   m_Father: {fileID: 1360601263459460046}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4737130997714618046
@@ -1178,12 +1178,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6065668311853661888}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.173, y: 0.446, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.027999997, y: 0.215, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1360601263459460046}
+  m_Father: {fileID: 8047874009997792288}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4614493979841927276
 SpriteRenderer:
@@ -1816,6 +1816,15 @@ MonoBehaviour:
   MyWorldCollider: {fileID: 3267205055584373053}
   MyShadow: {fileID: 2844023478477796380}
   AlreadyDead: 0
+  GorePieces:
+  - {fileID: 1479923546729122292}
+  - {fileID: 8047874009997792288}
+  - {fileID: 4888316292443613751}
+  - {fileID: 1913595508627717148}
+  - {fileID: 3482365987611146362}
+  - {fileID: 1007178107987758328}
+  - {fileID: 3915008536925740970}
+  - {fileID: 4929748319251106743}
   Feather: {fileID: 3011185757553241494}
   LanceHand: {fileID: 3915008536925740970}
   ClawHand: {fileID: 4929748319251106743}
@@ -1825,6 +1834,7 @@ MonoBehaviour:
   FeathersThrown: 0
   HasPlayedChargeSound: 0
   CanFireFeathers: 0
+  LockedInMoveDirection: {x: 0, y: 0}
 --- !u!1 &8109777246101020421
 GameObject:
   m_ObjectHideFlags: 0
