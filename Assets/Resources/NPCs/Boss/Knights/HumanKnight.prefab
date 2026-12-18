@@ -1966,18 +1966,18 @@ MonoBehaviour:
   IndexInAllEnemyArray: -1
   MyCollider: {fileID: 7477060424341869273}
   MyWorldCollider: {fileID: 3267205055584373053}
-  MyShadow: {fileID: 0}
+  MyShadow: {fileID: 2844023478477796380}
   AlreadyDead: 0
   GorePieces:
   - {fileID: 1479923546729122292}
-  - {fileID: 8996407449220092270}
-  - {fileID: 414877724680260212}
   - {fileID: 5486832490784660276}
   - {fileID: 80021257202690636}
   - {fileID: 4888316292443613751}
   - {fileID: 1913595508627717148}
   - {fileID: 3915008536925740970}
   - {fileID: 4929748319251106743}
+  AssemblyTimer: -1
+  originalPosition: {x: 0, y: 0}
   LeftLeg: {fileID: 8607249544806444264}
   RightLeg: {fileID: 3525919419955731433}
   Body: {fileID: 80021257202690636}
@@ -2246,7 +2246,7 @@ SortingGroup:
   m_Enabled: 1
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_SortAtRoot: 0
 --- !u!1 &8595967426016571825
 GameObject:

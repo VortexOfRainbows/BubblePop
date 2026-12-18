@@ -485,10 +485,9 @@ public class Enemy : Entity, IImpactedByProjIFrames
             }
             AI();
             if(Amphibious)
-            {
                 WaterUpdate();
-            }
-            Animate();
+            if(this is not KnightBoss)
+                Animate();
             ActionCounter -= 1;
             actCount++;
             if (ForceRunOnce)

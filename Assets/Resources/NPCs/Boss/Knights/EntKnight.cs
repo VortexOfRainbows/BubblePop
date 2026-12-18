@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public class EntKnight : Ent
+public class EntKnight : KnightBoss
 {
-    public Transform[] GorePieces;
     public Transform Plume;
     public override void ModifyInfectionShaderProperties(ref Color outlineColor, ref Color inlineColor, ref float inlineThreshold, ref float outlineSize, ref float additiveColorPower)
     {
@@ -34,7 +33,7 @@ public class EntKnight : Ent
     public float FakeJumpTimer = 0;
     public int AIState = 0;
     public bool HasPlayedChargeSound = false;
-    public float HammerExpendedTimer = 0.0f;
+    public float HammerExpendedTimer = 1.0f;
     public Transform Helmet;
     public Transform HammerArm;
     public Transform OtherArm;
@@ -42,6 +41,11 @@ public class EntKnight : Ent
     public Transform HammerTop;
     public Transform HammerEdge;
     public Transform HammerRotationOrigin;
+    public void UpdateDirection(float i)
+    {
+        i = i >= 0 ? 1 : -1;
+        Visual.transform.localScale = new Vector3(i * 1.45f, 1.45f, 1);
+    }
     public void DefaultMovement(Vector2 toTarget)
     {
         RB.velocity += toTarget * MoveSpeed;
@@ -131,7 +135,7 @@ public class EntKnight : Ent
         Helmet.transform.LerpLocalEulerZ(-10, pSin);
     }
     public static readonly float HammerReboundHitSpeed = 50;
-    public override void AI()
+    public override void OnAI()
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         float toPlayerMagnitude = toPlayer.magnitude;
@@ -139,7 +143,7 @@ public class EntKnight : Ent
 
         if (AIState == 0) //Hammer Slam
         {
-            if (toPlayerMagnitude < 8 || AITimer > 0)
+            if ((toPlayerMagnitude < 8 || AITimer > 0) && HammerExpendedTimer >= 1)
             {
                 AccelerationTimer -= 0.015f;
                 AITimer++;

@@ -628,7 +628,6 @@ MonoBehaviour:
   MyWorldCollider: {fileID: 4880290658008798335}
   MyShadow: {fileID: 5302205185412049246}
   AlreadyDead: 0
-  OriginalScaler: 1
   GorePieces:
   - {fileID: 6365088137416176101}
   - {fileID: 2359240304551441935}
@@ -637,6 +636,8 @@ MonoBehaviour:
   - {fileID: 3066927709785484722}
   - {fileID: 5164013529502888923}
   - {fileID: 516514693410533855}
+  AssemblyTimer: -1
+  originalPosition: {x: 0, y: 0}
   Plume: {fileID: 5698081878312667842}
   AITimer: 0
   AITimer2: 0
@@ -1583,7 +1584,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.38268343, w: 0.92387956}
   m_LocalPosition: {x: 0.2625, y: -0.315, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2359240304551441935}

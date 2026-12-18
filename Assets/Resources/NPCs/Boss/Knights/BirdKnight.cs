@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public class BirdKnight : Enemy
+public class BirdKnight : KnightBoss
 {
-    public Transform[] GorePieces;
     public override void ModifyInfectionShaderProperties(ref Color outlineColor, ref Color inlineColor, ref float inlineThreshold, ref float outlineSize, ref float additiveColorPower)
     {
         inlineThreshold = 0.05f;
@@ -12,7 +11,7 @@ public class BirdKnight : Enemy
     public override float Inertia => 0.96f;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
-        data.BaseMaxLife = 100;
+        data.BaseMaxLife = 90;
         data.BaseMaxCoin = 25;
         data.BaseMinCoin = 25;
         data.Cost = 10;
@@ -120,7 +119,7 @@ public class BirdKnight : Enemy
         if (Mathf.Abs(RB.velocity.x) > 0.1f)
             UpdateDirection(RB.velocity.x);
     }
-    public override void AI()
+    public override void OnAI()
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         Vector2 moveDir = GetPathfindingToPlayerNorm();

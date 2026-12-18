@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.UI;
 
 /// <summary>
 /// When activated on a body part, converts it into temporary gore that falls to the ground

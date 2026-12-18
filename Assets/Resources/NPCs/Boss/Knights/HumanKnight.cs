@@ -1,9 +1,8 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class HumanKnight : Enemy
+public class HumanKnight : KnightBoss
 {
-    public Transform[] GorePieces;
     public override void ModifyInfectionShaderProperties(ref Color outlineColor, ref Color inlineColor, ref float inlineThreshold, ref float outlineSize, ref float additiveColorPower)
     {
         inlineThreshold = 0.05f;
@@ -19,7 +18,7 @@ public class HumanKnight : Enemy
     public override float Inertia => 0.95f;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
-        data.BaseMaxLife = 100;
+        data.BaseMaxLife = 110;
         data.BaseMaxCoin = 25;
         data.BaseMinCoin = 25;
         data.Cost = 10;
@@ -141,7 +140,7 @@ public class HumanKnight : Enemy
         ShieldArm.transform.LerpLocalScale(Vector2.one * (Mathf.Sin(pSQR * Mathf.PI) * 0.05f + 1.0f), p);
         ShieldArm.transform.LerpLocalEulerZ(-10f + baseY * 40, p);
     }
-    public override void AI()
+    public override void OnAI()
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         float toPlayerMagnitude = toPlayer.magnitude;
