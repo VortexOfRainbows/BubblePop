@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class EntKnight : Ent
 {
+    public Transform[] GorePieces;
     public Transform Plume;
     public override void ModifyInfectionShaderProperties(ref Color outlineColor, ref Color inlineColor, ref float inlineThreshold, ref float outlineSize, ref float additiveColorPower)
     {
@@ -320,8 +321,18 @@ public class EntKnight : Ent
     }
     public override void OnKill()
     {
+        if (GorePieces != null)
+        {
+            UpdateRendererColorToDefault(1);
+            foreach (var piece in GorePieces)
+            {
+                Vector2 fromCenter = piece.transform.position - transform.position;
+                Gore.TransformIntoGore(piece.gameObject, MyShadow, RB.velocity * Utils.RandFloat(1) + fromCenter.normalized * Utils.RandFloat(0, 7) + Utils.RandCircle(2.4f));
+            }
+        }
         DeathParticles(50, 0.5f, ColorHelper.LesserGray);
         AudioManager.PlaySound(SoundID.BathBombBurst, transform.position, 0.5f, 0.9f);
+        AudioManager.PlaySound(SoundID.GhostDeath, transform.position, 1.1f, 0.25f);
         for(int j = 1; j <= 3; ++j)
         {
             int count = j * 2 + 6;

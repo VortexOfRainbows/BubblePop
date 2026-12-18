@@ -280,13 +280,11 @@ public class BirdKnight : Enemy
             foreach(var piece in GorePieces)
             {
                 Vector2 fromCenter = piece.transform.position - transform.position;
-                float distanceFromShadow = piece.transform.position.y - MyShadow.transform.position.y;
-                if (distanceFromShadow < 0)
-                    distanceFromShadow = 0;
-                Gore.TransformIntoGore(piece.gameObject, RB.velocity * Utils.RandFloat(1) + fromCenter.normalized * Utils.RandFloat(0, 7) + Utils.RandCircle(2.4f), distanceFromShadow + 0.1f);
+                Gore.TransformIntoGore(piece.gameObject, MyShadow, RB.velocity * Utils.RandFloat(1) + fromCenter.normalized * Utils.RandFloat(0, 7) + Utils.RandCircle(2.4f));
             }
         }
         DeathParticles(50, 0.5f, ColorHelper.LesserGray);
-        AudioManager.PlaySound(SoundID.DuckDeath, transform.position, 0.25f, 1.2f);
+        AudioManager.PlaySound(SoundID.DuckDeath, transform.position, 0.2f, 0.3f);
+        AudioManager.PlaySound(SoundID.GhostDeath, transform.position, 1.1f, 0.25f);
     }
 }

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.UI;
 
 /// <summary>
 /// When activated on a body part, converts it into temporary gore that falls to the ground
@@ -19,6 +20,13 @@ public class Gore : MonoBehaviour
     public float AlphaCurve = 1;
     public float DespawnTime = 5.0f;
     public bool CanBounce = true;
+    public static Gore TransformIntoGore(GameObject obj, Transform shadow, Vector2 releaseVelocity)
+    {
+        float distanceFromShadow = obj.transform.position.y - shadow.position.y;
+        if (distanceFromShadow < 0)
+            distanceFromShadow = 0;
+        return TransformIntoGore(obj, releaseVelocity, distanceFromShadow + 0.1f);
+    }
     public static Gore TransformIntoGore(GameObject obj, Vector2 releaseVelocity, float HeightFromGround)
     {
         obj.transform.parent = Main.GenericSuperParent;

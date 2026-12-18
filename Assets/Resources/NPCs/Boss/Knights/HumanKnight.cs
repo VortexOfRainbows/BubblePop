@@ -1,7 +1,9 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class HumanKnight : Enemy
 {
+    public Transform[] GorePieces;
     public override void ModifyInfectionShaderProperties(ref Color outlineColor, ref Color inlineColor, ref float inlineThreshold, ref float outlineSize, ref float additiveColorPower)
     {
         inlineThreshold = 0.05f;
@@ -309,7 +311,20 @@ public class HumanKnight : Enemy
     }
     public override void OnKill()
     {
+        if (GorePieces != null)
+        {
+            UpdateRendererColorToDefault(1);
+            int i = 0;
+            foreach (var piece in GorePieces)
+            {
+                Vector2 fromCenter = piece.transform.position - transform.position;
+                Gore g = Gore.TransformIntoGore(piece.gameObject, MyShadow, RB.velocity * Utils.RandFloat(1) + fromCenter.normalized * Utils.RandFloat(0, 7) + Utils.RandCircle(2.4f));
+                if(i == 4) //body should go back a layer because otherwise it appears in front of helmet weird
+                    g.GetComponent<SortingGroup>().sortingOrder--;
+                ++i;
+            }
+        }
         DeathParticles(50, 0.5f, ColorHelper.LesserGray);
-        AudioManager.PlaySound(SoundID.DuckDeath, transform.position, 0.25f, 1.2f);
+        AudioManager.PlaySound(SoundID.GhostDeath, transform.position, 1.1f, 0.25f);
     }
 }

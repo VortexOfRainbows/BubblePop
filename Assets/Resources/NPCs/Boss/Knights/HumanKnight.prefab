@@ -72,7 +72,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: 0
   m_Sprite: {fileID: -714784777, guid: d33a2985bd456e644b97efccdf3df779, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -156,7 +156,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: -3
   m_Sprite: {fileID: 700994900, guid: d33a2985bd456e644b97efccdf3df779, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -241,7 +241,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -2
   m_Sprite: {fileID: 736425850, guid: d33a2985bd456e644b97efccdf3df779, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1349,7 +1349,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_Sprite: {fileID: 654818953, guid: d33a2985bd456e644b97efccdf3df779, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1487,7 +1487,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -896427416, guid: d33a2985bd456e644b97efccdf3df779, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1968,6 +1968,16 @@ MonoBehaviour:
   MyWorldCollider: {fileID: 3267205055584373053}
   MyShadow: {fileID: 0}
   AlreadyDead: 0
+  GorePieces:
+  - {fileID: 1479923546729122292}
+  - {fileID: 8996407449220092270}
+  - {fileID: 414877724680260212}
+  - {fileID: 5486832490784660276}
+  - {fileID: 80021257202690636}
+  - {fileID: 4888316292443613751}
+  - {fileID: 1913595508627717148}
+  - {fileID: 3915008536925740970}
+  - {fileID: 4929748319251106743}
   LeftLeg: {fileID: 8607249544806444264}
   RightLeg: {fileID: 3525919419955731433}
   Body: {fileID: 80021257202690636}

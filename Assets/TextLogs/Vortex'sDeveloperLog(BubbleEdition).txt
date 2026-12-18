@@ -65,7 +65,7 @@ Done:
 	3. Added Attack2: Slams hammer into the ground to release waves of bullets similar to ent death projectile, should be complete~!
 	4. Added Attack3: Explosion attack (only on death)
 4. TODO: Knight Bosses In General
-	1. Animation for assembling from pieces on the ground when boss is activated (maybe repurpose for death gore too). Maybe also red shaders to showcase their ghostliness? 
+	1. Animation for assembling from pieces on the ground when boss is activated. Maybe also red shaders to showcase their ghostliness? 
 	2. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
 		1. For example, bird knight charge attack could now chain into multiple or potentially also release projectiles
 		2. Also attacks could get faster as other knights die, and can heal hp.
@@ -74,6 +74,7 @@ Done:
 5. (FIX) Dialogue box is now visible in front of most other UI elements (specifically, powers)
 6. (FIX) Fix bug where looping was causing a buggy softlock
 7. WIP Stone tile by David (different from existing stone-brick tile)
+	1. Added some variants for testing
 8. Library icon added (Sam)
 9. Slightly deeper gachapon and king oil dialogue sounds
 10. Organizational adjustments to loading screen from David (mostly prefab changes)
@@ -81,6 +82,7 @@ Done:
 12. Changed the visibility of projectiles to be more consistent
 	1. Now uses glowmask rather than additive shader, resulting in opaque textures more visible at day, night, and on low-contrast floor tiles
 13. Added a gore system for detaching enemy limbs
+	1. Only used on the knight bosses for now
 
 11/14/26 to 11/18/26
 1. Fixed UI offsets for Flamingo and Leonard after hitbox changes adjusted them
