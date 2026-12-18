@@ -344,4 +344,8 @@ public class EntKnight : KnightBoss
                 Projectile.NewProjectile<Bullet>(transform.position, new Vector2(0, 6 + j * 1).RotatedBy(Utils.TwoPI * i / count), 1, this);
         }
     }
+    public override void UIAI()
+    {
+        Hammer.transform.localScale = Vector3.one;
+    }
 }

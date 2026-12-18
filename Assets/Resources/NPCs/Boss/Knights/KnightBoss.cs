@@ -9,21 +9,24 @@ public abstract class KnightBoss : Enemy
     public KnightPiece[] KnightPieces;
     public float AssemblyTimer = -1;
     public Vector2 originalPosition = Vector2.zero;
+    public bool LightningStrike = false;
     public override void OnSpawn()
     {
         base.OnSpawn();
-        if(GorePieces != null)
+        if(GorePieces != null && !IsDummy)
         {
             KnightPieces = new KnightPiece[GorePieces.Length];
             for (int i = 0; i < GorePieces.Length; i++)
             {
                 Transform piece = GorePieces[i];
-                Vector2 toCenter = transform.position - piece.position;
+                Vector2 toCenter = piece.position - transform.position;
                 Vector2 groundPosition = new(piece.position.x, MyShadow.position.y);
                 groundPosition += new Vector2(Utils.RandFloat(-2, 2), Utils.RandFloat(-0.05f, 0.05f));
-                Vector2 releaseVelo = toCenter * 2.0f + Utils.RandCircle(1);
-                releaseVelo.y = -Mathf.Abs(releaseVelo.y);
+                Vector2 releaseVelo = toCenter * 5.0f + Utils.RandCircle(3);
+                if (releaseVelo.y < 0)
+                    releaseVelo.y *= -0.5f;
                 KnightPieces[i] = new KnightPiece(piece.position, groundPosition, releaseVelo);
+                KnightPieces[i].OriginalRotation = piece.localEulerAngles.z;
                 piece.position = KnightPieces[i].FallenPosition;
             }
             originalPosition = transform.position;
@@ -32,43 +35,91 @@ public abstract class KnightBoss : Enemy
     public void UpdateArmorPositions(float t)
     {
         Vector2 toOriginalPosition = (Vector2)transform.position - originalPosition;
-        float finalAssemblyQuantity = t * t * t;
-        finalAssemblyQuantity = Mathf.Clamp(finalAssemblyQuantity, 0, 0.5f);
-        if (t > 0.7f)
-        {
-            float snapRemainder = (t - 0.7f) / 0.3f;
-            finalAssemblyQuantity += snapRemainder * snapRemainder * 0.5f;
-        }
-        float sin = Mathf.Sin(t * t * Mathf.PI);
+        //float finalAssemblyQuantity = t * t * t;
+        //finalAssemblyQuantity = Mathf.Clamp(finalAssemblyQuantity, 0, 0.5f);
+        //if (t > 0.7f)
+        //{
+        //    float snapRemainder = (t - 0.7f) / 0.3f;
+        //    finalAssemblyQuantity += snapRemainder * snapRemainder * 0.5f;
+        //}
+        float sin = Mathf.Sin(t * Mathf.PI);
+
         for (int i = 0; i < GorePieces.Length; i++)
         {
             Transform piece = GorePieces[i];
             KnightPiece p = KnightPieces[i];
+            if (t <= 0)
+            {
+                p.ActivePosition = p.FallenPosition;
+                p.Velocity = p.OriginalVelocity;
+            }
+            else
+            {
+                p.ActivePosition += p.Velocity * Time.fixedDeltaTime;
+                if (t < 0.2f)
+                {
+                    p.Velocity *= 0.995f;
+                    p.Velocity.y += 0.05f;
+                }
+                else if (t < 0.5f)
+                {
+                    p.Velocity *= 0.97f;
+                    p.Velocity += Utils.RandCircle(0.2f);
+                }
+                else if (t < 0.9f)
+                {
+                    Vector2 toFinalPosition = p.OriginalPosition - p.ActivePosition;
+                    p.Velocity += toFinalPosition * 1.2f;
+                    p.Velocity *= 0.95f - t * 0.1f;
+                }
+                else if(t < 1.0f)
+                {
+                    p.ActivePosition = Vector2.Lerp(p.ActivePosition, p.OriginalPosition, (t - 0.9f) * 10);
+                    p.Velocity *= 0.9f;
+                }
+                else if(t >= 1)
+                {
+                    p.ActivePosition = p.OriginalPosition;
+                    p.Velocity = Vector2.zero;
+                }
+                if(t < 1)
+                    p.ActivePosition += Utils.RandCircle(sin * 0.05f) * (1 - t);
+            }
+            piece.position = p.ActivePosition + toOriginalPosition;
+            piece.SetLocalEulerZ(p.OriginalRotation + p.Velocity.x * 3f);
 
-            Vector2 finalPosition = Vector2.Lerp(p.FallenPosition, p.OriginalPosition, finalAssemblyQuantity);
-            finalPosition -= (Vector2)(sin * sin * p.ReassembleVelocityThing);
-            finalPosition += Utils.RandCircle(sin * 0.05f);
-
-            piece.position = finalPosition + toOriginalPosition;
+            if (t > 0.1f && t < 0.9f && Utils.RandBool(9))
+            {
+                Vector2 circular = Utils.RandCircleEdge(1.5f * sin);
+                ParticleManager.NewParticle((Vector2)piece.position + circular, 2.0f, Vector2.zero, 2.5f, 0.5f, ParticleManager.ID.Pixel, Color.red);
+            }
         }
     }
     public sealed override void AI()
     {
-        //if(AssemblyTimer >= 1)
-        //{
-        //    UpdateArmorPositions(1);
-        //    AssemblyTimer = 0;
-        //    //OnAI();
-        //    //Animate();
-        //}
-        //else
+        if(AssemblyTimer >= 1.1f)
+        {
+            OnAI();
+            Animate();
+        }
+        else
         {
             if (Target.Distance(gameObject) < 10)
+            {
+                if(LightningStrike)
+                {
+                    AudioManager.PlaySound(SoundID.PylonStart, transform.position, 1f, 2, 0);
+                    ParticleManager.SummonLightningPylon((Vector2)MyShadow.position + new Vector2(0, 15), MyShadow.position, Color.red);
+                    LightningStrike = false;
+                }
                 AssemblyTimer += Time.fixedDeltaTime * 0.5f;
+            }
             else
-                AssemblyTimer = 0;
-            AssemblyTimer = Mathf.Clamp01(AssemblyTimer);
-            UpdateArmorPositions(AssemblyTimer);
+            {
+                LightningStrike = true;
+                AssemblyTimer = -0.1f;
+            }
+            UpdateArmorPositions(Mathf.Clamp01(AssemblyTimer));
         }
     }
     public virtual void OnAI()
@@ -78,14 +129,17 @@ public abstract class KnightBoss : Enemy
 }
 public class KnightPiece
 {
-    public Vector3 OriginalPosition;
-    public Vector3 FallenPosition;
-    public Vector3 ReassembleVelocityThing;
-    public KnightPiece(Vector3 originalPosition, Vector3 fallenPosition, Vector3 reassembleVelocityThing)
+    public float OriginalRotation;
+    public Vector2 OriginalPosition;
+    public Vector2 FallenPosition;
+    public Vector2 Velocity;
+    public Vector2 OriginalVelocity;
+    public Vector2 ActivePosition;
+    public KnightPiece(Vector2 originalPosition, Vector2 fallenPosition, Vector2 reassembleVelocityThing)
     {
         OriginalPosition = originalPosition;
-        FallenPosition = fallenPosition;
-        ReassembleVelocityThing = reassembleVelocityThing;
+        ActivePosition = FallenPosition = fallenPosition;
+        OriginalVelocity = Velocity = reassembleVelocityThing;
     }
 }
 

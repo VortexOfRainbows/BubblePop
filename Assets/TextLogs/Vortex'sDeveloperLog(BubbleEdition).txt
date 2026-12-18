@@ -66,6 +66,7 @@ Done:
 	4. Added Attack3: Explosion attack (only on death)
 4. WIP Knight Bosses In General
 	1. WIP Animation for assembling from pieces on the ground when boss is activated. Maybe also red shaders to showcase their ghostliness? 
+		1. This should include a boss-bar type thing and camera shifting near their requisite boss pylon
 	2. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
 		1. For example, bird knight charge attack could now chain into multiple or potentially also release projectiles
 		2. Also attacks could get faster as other knights die, and can heal hp.
@@ -74,7 +75,7 @@ Done:
 5. (FIX) Dialogue box is now visible in front of most other UI elements (specifically, powers)
 6. (FIX) Fix bug where looping was causing a buggy softlock
 7. WIP Stone tile by David (different from existing stone-brick tile)
-	1. Added some variants for testing
+	1. Added some variants for testing (more TBD later)
 8. Library icon added (Sam)
 9. Slightly deeper gachapon and king oil dialogue sounds
 10. Organizational adjustments to loading screen from David (mostly prefab changes)
