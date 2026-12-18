@@ -134,6 +134,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TownNPC (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 915643489916445705, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4538577929341665404, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
       propertyPath: Type
       value: 2
@@ -555,6 +559,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TownNPC (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 915643489916445705, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4538577929341665404, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
       propertyPath: Type
       value: 5
@@ -615,6 +623,10 @@ PrefabInstance:
     - target: {fileID: 1256371823627931884, guid: 020ea256667aa584aba0b669a80c3648, type: 3}
       propertyPath: m_Name
       value: GachaponTown
+      objectReference: {fileID: 0}
+    - target: {fileID: 1256371823627931884, guid: 020ea256667aa584aba0b669a80c3648, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2532931707597747353, guid: 020ea256667aa584aba0b669a80c3648, type: 3}
       propertyPath: Dialogue
@@ -680,6 +692,10 @@ PrefabInstance:
     - target: {fileID: 915643489916445705, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
       propertyPath: m_Name
       value: TownNPC (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 915643489916445705, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4538577929341665404, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
       propertyPath: Type
@@ -20041,6 +20057,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Shadypon
       objectReference: {fileID: 0}
+    - target: {fileID: 445244214166816051, guid: a9ce47bdc7a7e5f43a2490a5a516bfae, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3775304236594553158, guid: a9ce47bdc7a7e5f43a2490a5a516bfae, type: 3}
       propertyPath: AllowRepeatedDialogue
       value: 1
@@ -20101,6 +20121,10 @@ PrefabInstance:
     - target: {fileID: 915643489916445705, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
       propertyPath: m_Name
       value: TownNPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 915643489916445705, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4538577929341665404, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
       propertyPath: Type

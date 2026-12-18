@@ -1,3 +1,4 @@
+using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 
 public class BirdKnight : Enemy
@@ -38,6 +39,13 @@ public class BirdKnight : Enemy
     public int FeathersThrown = 0;
     public bool HasPlayedChargeSound = false;
     public bool CanFireFeathers = false;
+    public const float AttackDelay = 100;
+    public const float WindUpTime = 75;
+    public const float PrepareChargeTime = 25;
+    public const float ChargeTime = 50;
+    public const float FeatherThrowWindUpTime = 20;
+    public const float FeatherThrowRate = 35;
+    public Vector2 LockedInMoveDirection = Vector2.zero;
     public void SetAnimationDefaults(float p)
     {
         p = Mathf.Clamp01(p);
@@ -105,7 +113,7 @@ public class BirdKnight : Enemy
     }
     public void DefaultMovement(Vector2 moveDir)
     {
-        SetAnimationDefaults(0.1f + (AITimer / 100f) * (AITimer / 100f));
+        SetAnimationDefaults(0.1f + (AITimer / AttackDelay) * (AITimer / AttackDelay));
         RB.velocity += moveDir * MoveSpeed;
         RB.velocity *= Inertia;
         if (Mathf.Abs(RB.velocity.x) > 0.1f)
@@ -115,26 +123,19 @@ public class BirdKnight : Enemy
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         Vector2 moveDir = GetPathfindingToPlayerNorm();
-        int soundChance = Random.Range(1, 500);
-        if (soundChance == 1)
-        {
-            AudioManager.PlaySound(SoundID.DuckNoise, transform.position, 0.13f, 1.2f);
-        }
-        if(AITimer > 100 || AITimer < 0 || (HasLineOfSightWithTarget && toPlayer.magnitude < 24))
-        {
+        if(AITimer > AttackDelay || AITimer < 0 || (HasLineOfSightWithTarget && toPlayer.magnitude < 24))
             AITimer++;
-        }
         else
-        {
             AITimer = 0;
-        }
         if (AIState == 0) //ChargeAttack
         {
-            if (AITimer > 100) // Begin winding up attack
+            if (AITimer > AttackDelay) // Begin winding up attack
             {
-                float windUpPercent = (AITimer - 100) / 75f;
-                float preparePercent = (AITimer - 215) / 25f;
-                float chargePercent = (AITimer - 245) / 50f;
+                float prepDelay = AttackDelay + WindUpTime + 40;
+                float chargeDelay = prepDelay + PrepareChargeTime + 5;
+                float windUpPercent = (AITimer - AttackDelay) / WindUpTime;
+                float preparePercent = (AITimer - prepDelay) / PrepareChargeTime;
+                float chargePercent = (AITimer - chargeDelay) / ChargeTime;
 
                 SetAnimationDefaults(1);
                 WindupAnimation(windUpPercent);
@@ -154,16 +155,17 @@ public class BirdKnight : Enemy
                 else
                     HasPlayedChargeSound = false;
 
-                if (chargePercent >= 1f) //cycle for now
+                if (chargePercent >= 1f) 
                 {
                     AITimer = -110;
                     RB.velocity *= 0.5f;
-                    RB.velocity += 24 * moveDir;
+                    RB.velocity += 24 * toPlayer.normalized;
+                    LockedInMoveDirection = RB.velocity;
                     AudioManager.PlaySound(SoundID.GolemMultiShoot, transform.position, 1.5f, 1.5f);
                 }
                 else if (windUpPercent < 1.0f)
                 {
-                    RB.velocity += (0.05f * MoveSpeed) * moveDir;
+                    RB.velocity += 0.05f * MoveSpeed * moveDir;
                     UpdateDirection(RB.velocity.x);
                     RB.velocity *= Inertia;
                 }
@@ -176,22 +178,26 @@ public class BirdKnight : Enemy
             }
             else if (AITimer < 0)
             {
-                if (RB.velocity.magnitude > 1)
+                if (LockedInMoveDirection.magnitude > 1)
                 {
                     for (int i = 0; i < Utils.RandInt(1, 3); ++i)
-                        ParticleManager.NewParticle(LanceTip.bounds.center, Utils.RandFloat(2, 2.5f), RB.velocity * Utils.RandFloat(-0.2f, 0.8f), 1, Utils.RandFloat(0.5f, 1.4f), ParticleManager.ID.Pixel, Color.red);
+                        ParticleManager.NewParticle(LanceTip.bounds.center, Utils.RandFloat(2, 2.5f), LockedInMoveDirection * Utils.RandFloat(-0.2f, 0.8f), 1, Utils.RandFloat(0.5f, 1.4f), ParticleManager.ID.Pixel, Color.red);
                 }
                 if (AITimer % 10 == 0)
                 {
                     AudioManager.PlaySound(SoundID.GolemMultiShoot, transform.position, 1.5f, 2.5f);
                 }
                 if (AITimer % 20 == 0)
+                {
+                    Vector2 norm = LockedInMoveDirection.normalized;
                     for (int i = -1; i <= 1; i += 2)
-                        Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (RB.velocity.normalized * 2).RotatedBy(Mathf.PI * i / 2f), 1, this, 1);
+                        Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (norm * 2).RotatedBy(Mathf.PI * i / 2f), 1, this, 1);
+                }
                 if (AITimer == -1)
                 {
+                    Vector2 norm = LockedInMoveDirection.normalized;
                     for (int i = -1; i <= 1; ++i)
-                        Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (RB.velocity.normalized * 3).RotatedBy(Mathf.PI * i * 0.15f), 1, this, 1);
+                        Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (norm * 3).RotatedBy(Mathf.PI * i * 0.15f), 1, this, 1);
                     AITimer = 0;
                     AIState = 1;
                 }
@@ -202,13 +208,13 @@ public class BirdKnight : Enemy
         }
         else if(AIState == 1) //ShotgunAttack
         {
-            if(AITimer >= 100)
+            if(AITimer >= AttackDelay)
             {
                 UpdateDirection(toPlayer.x);
                 RB.velocity *= Inertia * 0.95f;
 
-                float windUpPercent = (AITimer - 100) / 20f;
-                float throwPercent = (AITimer - 120) / 35f;
+                float windUpPercent = (AITimer - AttackDelay) / FeatherThrowWindUpTime;
+                float throwPercent = (AITimer - AttackDelay - FeatherThrowWindUpTime) / FeatherThrowRate;
                 Vector2 ClawToPlayer = (Target.Position - (Vector2)ClawHand.transform.position).normalized;
                 if(throwPercent > 0.65f)
                 {
@@ -230,7 +236,7 @@ public class BirdKnight : Enemy
                 {
                     if(FeathersThrown < 3)
                     {
-                        AITimer = 130;
+                        AITimer = AttackDelay + FeatherThrowWindUpTime + 10;
                         CanFireFeathers = true;
                     }
                     else if(throwPercent > 1.5f)
