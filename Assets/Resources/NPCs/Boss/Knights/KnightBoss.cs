@@ -39,6 +39,7 @@ public abstract class KnightBoss : Enemy
             }
             originalPosition = transform.position;
         }
+        MyCollider.enabled = false;
     }
     public void UpdateArmorPositions(float t)
     {
@@ -103,15 +104,15 @@ public abstract class KnightBoss : Enemy
             }
         }
     }
-    public sealed override void AI()
+    public sealed override bool PreFixedUpdate()
     {
         if(AssemblyTimer >= 1.1f)
         {
-            OnAI();
-            Animate();
+            MyCollider.enabled = true;
+            return true;
         }
         else
-        { 
+        {
             if (AssemblyTimer > 0 || WaveDirector.BossWaveActive) //replace this with some other parameter for whether to play the spawn animation
             {
                 KnightBossesActiveWhenISpawnedIn = BossesTotal;
@@ -126,15 +127,12 @@ public abstract class KnightBoss : Enemy
             else
             {
                 LightningStrike = true;
-                if(AssemblyTimer == -1)
-                AssemblyTimer = -Utils.RandFloat(0.1f, 0.3f);
+                if (AssemblyTimer == -1)
+                    AssemblyTimer = -Utils.RandFloat(0.1f, 0.3f);
             }
             UpdateArmorPositions(Mathf.Clamp01(AssemblyTimer));
         }
-    }
-    public virtual void OnAI()
-    {
-
+        return false;
     }
 }
 public class KnightPiece

@@ -135,7 +135,7 @@ public class EntKnight : KnightBoss
         Helmet.transform.LerpLocalEulerZ(-10, pSin);
     }
     public static readonly float HammerReboundHitSpeed = 50;
-    public override void OnAI()
+    public override void AI()
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         float toPlayerMagnitude = toPlayer.magnitude;

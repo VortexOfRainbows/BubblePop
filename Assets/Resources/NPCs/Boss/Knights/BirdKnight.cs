@@ -119,7 +119,7 @@ public class BirdKnight : KnightBoss
         if (Mathf.Abs(RB.velocity.x) > 0.1f)
             UpdateDirection(RB.velocity.x);
     }
-    public override void OnAI()
+    public override void AI()
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         Vector2 moveDir = GetPathfindingToPlayerNorm();

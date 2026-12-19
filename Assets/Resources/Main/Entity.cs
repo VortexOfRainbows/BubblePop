@@ -63,10 +63,6 @@ public partial class Entity : MonoBehaviour
             Init();
             HasCalledInit = true;
         }
-        if (this is Enemy e)
-        {
-            EnemyHealthScaling(e);
-        }
         if (MaxLife < Life)
             MaxLife = Life;
         SpawnedIn = true;
@@ -74,14 +70,6 @@ public partial class Entity : MonoBehaviour
     public virtual void Init()
     {
 
-    }
-    public void EnemyHealthScaling(Enemy e)
-    {
-        Life = (int)(Life * WaveDirector.EnemyScalingFactor + 0.5f);
-        if (e.IsSkull)
-        {
-            Life *= 2;
-        }
     }
     public static readonly Color NearlyRed = Color.Lerp(Color.white, Color.red, 0.8f);
     public void Update()

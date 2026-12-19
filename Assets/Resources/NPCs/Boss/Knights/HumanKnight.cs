@@ -140,7 +140,7 @@ public class HumanKnight : KnightBoss
         ShieldArm.transform.LerpLocalScale(Vector2.one * (Mathf.Sin(pSQR * Mathf.PI) * 0.05f + 1.0f), p);
         ShieldArm.transform.LerpLocalEulerZ(-10f + baseY * 40, p);
     }
-    public override void OnAI()
+    public override void AI()
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         float toPlayerMagnitude = toPlayer.magnitude;

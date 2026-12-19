@@ -317,6 +317,12 @@ public class Enemy : Entity, IImpactedByProjIFrames
         MinCoins = StaticData.BaseMinCoin;
         MaxCoins = StaticData.BaseMaxCoin;
     }
+    public void ScaleHealth()
+    {
+        Life = (int)(Life * WaveDirector.EnemyScalingFactor + 0.5f);
+        if (IsSkull && !IsBoss) //Bosses dodge the health scaling for now to make the health in compendium more accurate
+            Life *= 2;
+    }
     public static Enemy Spawn(GameObject EnemyPrefab, Vector2 position, bool skull = false, bool isDummy = false, bool? spawnInfected = null)
     {
         Enemy e = Instantiate(EnemyPrefab, position, Quaternion.identity, Main.GenericSuperParent).GetComponent<Enemy>();
@@ -327,6 +333,7 @@ public class Enemy : Entity, IImpactedByProjIFrames
             e.Init();
             e.HasCalledInit = true;
         }
+        e.ScaleHealth();
         bool canSpawnInfected = e.CanBeRandomlyInfected() && !e.IsBoss;
         if (Player.AscensionModifiers.Pandemic && ((!spawnInfected.HasValue && canSpawnInfected) || (spawnInfected.HasValue && spawnInfected.Value)) && !e.IsDummy)
         {
@@ -414,28 +421,47 @@ public class Enemy : Entity, IImpactedByProjIFrames
         BuffDetonatedCounter -= Time.fixedDeltaTime;
         TarStacks = 0;
     }
+    /// <summary>
+    /// Ran before fixed update stuff in Enemy <br></br>
+    /// Return false to skip most normal enemy update behaviors <br></br>
+    /// Right now, only used for enemies with special spawn animations (Knight Bosses)
+    /// </summary>
+    /// <returns></returns>
+    public virtual bool PreFixedUpdate()
+    {
+        return true;
+    }
     public sealed override void OnFixedUpdate()
     {
-        if(IsDummy)
+        if (IsDummy)
         {
             UIAI();
             return;
         }
         else
+        {
+            if (!PreFixedUpdate())
+                return;
             ResolveDamageBuffer();
+        }
         if (JustSpawnedIn)
         {
-            if (IsSkull)
+            if (IsBoss)
+            {
+                BossHealthBar.Spawn(this);
+                WaveDirector.BossEnemiesActive += 1;
+                WaveDirector.SkullEnemiesActive += 1;
+                //Maybe it should be scaled? But right now bosses will not spawn in waves, so they will not be scaled separately.
+                //transform.localScale = new Vector3(1.14f, 1.14f, transform.localScale.z);
+            }
+            else if (IsSkull)
             {
                 MinCoins += 4;
                 MaxCoins += 4;
                 transform.localScale = new Vector3(1.14f, 1.14f, transform.localScale.z);
                 BossHealthBar.Spawn(this);
-                if (IsSkull)
-                    WaveDirector.SkullEnemiesActive += 1;
+                WaveDirector.SkullEnemiesActive += 1;
             }
-            if (IsBoss)
-                WaveDirector.BossEnemiesActive += 1;
             Enemies.Add(this);
             UpdateRendererColor(new Color(1, 0, 0, 0), 1);
             JustSpawnedIn = false;
@@ -489,8 +515,7 @@ public class Enemy : Entity, IImpactedByProjIFrames
             AI();
             if(Amphibious)
                 WaterUpdate();
-            if(this is not KnightBoss)
-                Animate();
+            Animate();
             ActionCounter -= 1;
             actCount++;
             if (ForceRunOnce)
