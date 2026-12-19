@@ -41,7 +41,7 @@ public class Coin : MonoBehaviour
         if (IsShield)
             return Player.Instance.GetShield() < Player.Instance.TotalMaxShield;
         if (IsKey)
-            return Main.WavesUnleashed;
+            return Main.FirstWaveStarted;
         return true;
     }
     public void TryCollecting()

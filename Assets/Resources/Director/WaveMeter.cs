@@ -44,9 +44,9 @@ public class WaveMeter : MonoBehaviour
         float targetPosition = -50 + Mathf.Sin(AnimationTimer * Mathf.Deg2Rad * 40) * 5;
         float defaultPosition = 125;
         float lerpFactor = Utils.DeltaTimeLerpFactor(0.02f);
-        Utils.LerpSnap(transform, new Vector2(transform.localPosition.x, Main.WavesUnleashed ? targetPosition : defaultPosition), lerpFactor, 0.1f);
-        Utils.LerpSnap(NonMeterStats.transform, new Vector2(NonMeterStats.transform.localPosition.x, Main.WavesUnleashed ? defaultPosition : targetPosition), lerpFactor, 0.1f);
-        if ((Main.WavesUnleashed && WaveDirector.WaveActive) || Main.DebugSettings.SkipWaves)
+        Utils.LerpSnap(transform, new Vector2(transform.localPosition.x, Main.FirstWaveStarted ? targetPosition : defaultPosition), lerpFactor, 0.1f);
+        Utils.LerpSnap(NonMeterStats.transform, new Vector2(NonMeterStats.transform.localPosition.x, Main.FirstWaveStarted ? defaultPosition : targetPosition), lerpFactor, 0.1f);
+        if ((Main.FirstWaveStarted && WaveDirector.WaveActive) || Main.DebugSettings.SkipWaves)
         {
             if (StartTimer > 0.5f)
             {
@@ -106,34 +106,27 @@ public class WaveMeter : MonoBehaviour
     }
     public void UpdateNextWaveButton()
     {
-        bool AwaitingNextCard = !WaveDirector.WaveActive && WaveDirector.WaitingForCardDraw && WaveDirector.SkullEnemiesActive <= 0;
+        bool AwaitingNextCard = (!WaveDirector.WaveActive && WaveDirector.WaitingForCardDraw && WaveDirector.SkullEnemiesActive <= 0) || !Main.FirstWaveStarted;
         Utils.LerpSnap(NextWaveButton, new Vector2(BarLeftPosition().x, BarLeftPosition().y + (AwaitingNextCard ? -130 : 150)), Utils.DeltaTimeLerpFactor(0.05f), 0.1f);
         Color targetColor = !Main.PlayerNearPylon ? new Color(0.9f, 0.5f, 0.5f, 1f) : Color.white;
         WavePylon UIPylon = Main.CurrentPylon == null ? Main.NextPylon : Main.CurrentPylon;
         bool nearPylon = Main.PlayerNearPylon && Player.Instance.ThisIsPlayerClosestInteractable(Main.CurrentPylon.gameObject);
         if ((!nearPylon || !AwaitingNextCard) && UIPylon != null)
             UIPylon.DisableUI();
-        if (nearPylon)
+        if (nearPylon && UIPylon != null && AwaitingNextCard)
         {
-            if(!Main.WavesUnleashed && UIPylon != null)
-                UIPylon.EnableUI();
-            if(AwaitingNextCard)
+            UIPylon.EnableUI();
+            bool press = Control.Interact;
+            if (Utils.IsMouseHoveringOverThis(true, NextWaveBG.rectTransform, 0, CardManager.Instance.MyCanvas))
             {
-                if(UIPylon != null && Main.WavesUnleashed)
-                    UIPylon.EnableUI();
-                bool press = Control.Interact;
-                if(Utils.IsMouseHoveringOverThis(true, NextWaveBG.rectTransform, 0, CardManager.Instance.MyCanvas))
-                {
-                    if (Control.LeftMouseClick)
-                        press = true;
-                    targetColor = Color.yellow;
-                }
-                if(press)
-                {
-                    if(UIPylon != null)
-                        UIPylon.DisableUI();
-                    CardManager.DrawCards();
-                }
+                if (Control.LeftMouseClick)
+                    press = true;
+                targetColor = Color.yellow;
+            }
+            if (press)
+            {
+                UIPylon.DisableUI();
+                UIPylon.OnActivation();
             }
         }
         else if(Utils.IsMouseHoveringOverThis(true, NextWaveBG.rectTransform, 0, CardManager.Instance.MyCanvas))

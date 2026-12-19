@@ -124,7 +124,7 @@ public class CharacterSelect : MonoBehaviour
             UpdateSelectedEquipmentBox(LastSelectedBody);
             InfoScreen.SetUIElement(Player.Instance.Body);
         }
-        if (!Main.WavesUnleashed)
+        if (!Main.FirstWaveStarted)
         {
             visual.SetActive(true);
         }

@@ -30,11 +30,11 @@ public class BossPylon : WavePylon
             Vector2 pos = transform.position;
             float rad = 120 * Mathf.Rad2Deg;
             Vector2 circularOffset = new Vector2(0, 6).RotatedBy(rad + Utils.RandFloat(Mathf.PI));
-            Enemy.Spawn(EnemyID.BirdKnightBoss, pos + circularOffset);
+            Enemy.Spawn(EnemyID.BirdKnightBoss, pos + circularOffset, true);
             circularOffset = circularOffset.RotatedBy(rad);
-            Enemy.Spawn(EnemyID.EntKnightBoss, pos + circularOffset);
+            Enemy.Spawn(EnemyID.EntKnightBoss, pos + circularOffset, true);
             circularOffset = circularOffset.RotatedBy(rad);
-            Enemy.Spawn(EnemyID.HumanKnightBoss, pos + circularOffset);
+            Enemy.Spawn(EnemyID.HumanKnightBoss, pos + circularOffset, true);
         }
     }
     public override void AddQuests()
@@ -43,5 +43,13 @@ public class BossPylon : WavePylon
             "Defeat the Boss", $"Remaining: {WaveDirector.BossEnemiesActive}", Quest.QuestType.DefeatTheBoss, new Quest.QuestData(
                 "Stabilize the Pylon,", "Distance: 0", Quest.QuestType.StabilizePylon, new Quest.QuestData(
                     "Activate the next Pylon,", "Distance: 0", Quest.QuestType.ActivatePylon))));
+    }
+    public new void Enable()
+    {
+        base.Enable(); //Set WaveActive = true;
+    }
+    public override void OnActivation()
+    {
+        WaveDirector.StartBossWave();
     }
 }

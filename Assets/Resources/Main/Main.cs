@@ -35,7 +35,7 @@ public partial class Main : MonoBehaviour
         ++PylonProgressionNumber;
     }
     public static bool GamePaused => Time.timeScale == 0;
-    public static bool WavesUnleashed { get; set; } = false;
+    public static bool FirstWaveStarted { get; set; } = false;
     public GameObject DirectorCanvas;
     public GameObject PowerupCheatCanvas;
     public Transform SpritebatchSuperParent;
@@ -49,7 +49,7 @@ public partial class Main : MonoBehaviour
     public static readonly int PylonActivationDist = 11;
     public static void SetClosestPylon(WavePylon pylon)
     {
-        if ((WavesUnleashed && CurrentPylon != null) || pylon.Complete) //Might need to replace WavesUnleashed with something else
+        if ((FirstWaveStarted && CurrentPylon != null) || pylon.Complete) //Might need to replace WavesUnleashed with something else
             return;
         PrevPylon = CurrentPylon;
         if (CurrentPylon == null)
@@ -66,21 +66,14 @@ public partial class Main : MonoBehaviour
         transform.position = Vector3.zero;
         GameUpdateCount++;
         Projectile.StaticUpdate();
-        if (!WavesUnleashed && Player.AllPlayers.Count > 0 && Player.FindClosest(PylonPositon, out _, out float dist) != null && dist > PylonActivationDist)
+        if (!FirstWaveStarted && Player.AllPlayers.Count > 0 && Player.FindClosest(PylonPositon, out _, out float dist) != null && dist > PylonActivationDist)
             CurrentPylon = null;
         //if (DebugCheats && Input.GetKey(KeyCode.O) && Input.GetKey(KeyCode.RightShift))
         //    PlayerData.ResetAll();
     }
     public void OnGameOpen()
     {
-    }
-    public static void StartGame()
-    {
-        UnpauseGame();
-        //CoinManager.ModifySavings(-CoinManager.TotalEquipCost);
-        WavesUnleashed = true;
-        CardManager.DrawCards();
-        CanvasManager.StaticPlaySound();
+
     }
     public static void PauseGame()
     {
@@ -128,7 +121,7 @@ public partial class Main : MonoBehaviour
     public void Start()
     {
         ResetContainers();
-        Main.WavesUnleashed = false; //Basically this needs to run at the start of each scene. If/once main is made persistent, the way this is handled may have to be changed
+        Main.FirstWaveStarted = false; //Basically this needs to run at the start of each scene. If/once main is made persistent, the way this is handled may have to be changed
         Instance = this;
     }
     public void Update()
@@ -146,7 +139,7 @@ public partial class Main : MonoBehaviour
         }
         if (DebugCheats && Input.GetKeyDown(KeyCode.K) && Input.GetKey(KeyCode.RightShift))
         {
-            Main.WavesUnleashed = true;
+            Main.FirstWaveStarted = true;
             PylonProgressionNumber++;
         }
         if (DebugCheats && Input.GetKeyDown(KeyCode.H) && Input.GetKey(KeyCode.LeftControl))
@@ -155,7 +148,7 @@ public partial class Main : MonoBehaviour
         }
         if (CharacterSelect.Instance != null)
         {
-            if (DebugCheats && Input.GetKeyDown(KeyCode.R) && Input.GetKey(KeyCode.LeftControl) && !Main.WavesUnleashed)
+            if (DebugCheats && Input.GetKeyDown(KeyCode.R) && Input.GetKey(KeyCode.LeftControl) && !Main.FirstWaveStarted)
             {
                 CharacterSelect.Instance.SwapPlayerEquipment(Player.Instance, Main.GlobalEquipData.Characters[Utils.RandInt(Main.GlobalEquipData.Characters.Count)].GetComponent<Equipment>());
                 CharacterSelect.Instance.SwapPlayerEquipment(Player.Instance, Main.GlobalEquipData.Hats[Utils.RandInt(Main.GlobalEquipData.Hats.Count)].GetComponent<Equipment>());

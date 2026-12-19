@@ -14,24 +14,24 @@ public class UnleashWavesButton : MonoBehaviour
     public Image InteractVisual;
     public Canvas MyCanvas;
     public int LoadedAscLevel { get; private set; } = -1;
-    public bool CanUse => (PylonVisual == null || Main.PlayerNearPylon);
-    public void SimulatePress()
-    {
-        Main.StartGame();
-        Main.CanvasManager.StaticPlaySound();
-    }
+    //public bool CanUse => (PylonVisual == null || Main.PlayerNearPylon);
+    //public void SimulatePress()
+    //{
+    //    Main.StartGame();
+    //    Main.CanvasManager.StaticPlaySound();
+    //}
     public void Update()
     {
-        bool canStartWave = CanUse && Player.Instance.ThisIsPlayerClosestInteractable(Main.CurrentPylon.gameObject);
+        //bool canStartWave = CanUse && Player.Instance.ThisIsPlayerClosestInteractable(Main.CurrentPylon.gameObject);
         //StartButton.interactable = CanAfford && CanUse;
-        if (canStartWave) // (StartButton.interactable)
-        {
-            StartButtonImage.color = new Color(1, 1, 1, 0.8f);
-            InteractVisual.color = ColorHelper.UI.White;
-            Text.color = Color.white;
-            if (Control.Interact)
-                SimulatePress();
-        }
+        //if (canStartWave) // (StartButton.interactable)
+        //{
+        //    StartButtonImage.color = new Color(1, 1, 1, 0.8f);
+        //    InteractVisual.color = ColorHelper.UI.White;
+        //    Text.color = Color.white;
+        //    if (Control.Interact)
+        //        SimulatePress();
+        //}
         //else
         //{
         //    InteractVisual.color = Color.Lerp(new Color(1, 1, 1, 0.4f), new Color(0.9f, 0.0f, 0.0f, 0.25f), 0.5f);
@@ -50,7 +50,7 @@ public class UnleashWavesButton : MonoBehaviour
         //    Player.Instance.Control.BlockAttack = true;
         //}
         UpdateAscensionDisplay();
-        PylonUpdate();
+        //PylonUpdate();
         //StartButtonCoinVisual.SetActive(CoinManager.TotalEquipCost > 0);
         //Text.text = $"${CoinManager.TotalEquipCost}";
     }
@@ -66,13 +66,13 @@ public class UnleashWavesButton : MonoBehaviour
         if (Utils.IsMouseHoveringOverThis(true, AscensionText.transform.parent.GetComponent<RectTransform>(), 0, MyCanvas))
             Player.Instance.Control.BlockAttack = true;
     }
-    public void PylonUpdate()
-    {
-        if (PylonVisual == null)
-            return;
-        if(Main.PlayerNearPylon)
-            PylonVisual.color = Color.white;
-        else
-            PylonVisual.color = new Color(0.75f, 0.75f, 0.75f, 0.75f);
-    }
+    //public void PylonUpdate()
+    //{
+    //    if (PylonVisual == null)
+    //        return;
+    //    if(Main.PlayerNearPylon)
+    //        PylonVisual.color = Color.white;
+    //    else
+    //        PylonVisual.color = new Color(0.75f, 0.75f, 0.75f, 0.75f);
+    //}
 }

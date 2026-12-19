@@ -51,7 +51,7 @@ public static class WaveDirector
     public static float WaveProgressPercent { get; set; } = 0f;
     public static void Update()
     {
-        if (!Main.WavesUnleashed)
+        if (!Main.FirstWaveStarted)
             return;
     }
     public const int MaxCards = 5;
@@ -101,7 +101,7 @@ public static class WaveDirector
     {
         if ((SkullEnemiesActive > 0 || WaveActive) && WaveNum >= 15)
             AudioManager.SetMusic(AudioManager.BattleTheme, 1);
-        if (!Main.WavesUnleashed)
+        if (!Main.FirstWaveStarted)
         {
             Reset();
             return;
@@ -112,33 +112,40 @@ public static class WaveDirector
             if (!WaveActive)
                 return;
         }
-        float creditsNeededToPassWave = ((20 + WaveNum * 0.2f) * (0.5f * WaveMult + 0.5f * TemporaryModifiers.CreditGatherScaling)) + TemporaryModifiers.InitialAmbush * 0.5f;
-        float cardsPlayedPercent = Mathf.Min(1, CardsPlayed / 9f);
-        float creditsSpentPercent = Mathf.Min(1, CreditsSpent / creditsNeededToPassWave);
-        float percentWaveComplete = cardsPlayedPercent * 0.2f + 0.8f * cardsPlayedPercent * creditsSpentPercent;
-        if (Main.DebugSettings.SkipWaves)
-            percentWaveComplete = 2;
-        WaveProgressPercent = Mathf.Min(1, percentWaveComplete);
-        bool waveComplete = percentWaveComplete >= 1;
-        if (!waveComplete)
+        if(!BossWaveActive)
         {
-            DrawNewCards();
-            UpdateMulligans();
-            if (Utils.RandBool(1000)) //roughly 10 seconds to mulligan a random card
-                MulliganRandomCard();
-            if (PlayRecoil <= 0)
-                TryPlayingAssociatedWaveCards(WaveProgressPercent);
-            if (PlayRecoil <= 0)
-                TryPlayingCard();
-            GatherCredits();
+            float creditsNeededToPassWave = ((20 + WaveNum * 0.2f) * (0.5f * WaveMult + 0.5f * TemporaryModifiers.CreditGatherScaling)) + TemporaryModifiers.InitialAmbush * 0.5f;
+            float cardsPlayedPercent = Mathf.Min(1, CardsPlayed / 9f);
+            float creditsSpentPercent = Mathf.Min(1, CreditsSpent / creditsNeededToPassWave);
+            float percentWaveComplete = cardsPlayedPercent * 0.2f + 0.8f * cardsPlayedPercent * creditsSpentPercent;
+            if (Main.DebugSettings.SkipWaves)
+                percentWaveComplete = 2;
+            WaveProgressPercent = Mathf.Min(1, percentWaveComplete);
+            bool waveComplete = percentWaveComplete >= 1;
+            if (!waveComplete)
+            {
+                DrawNewCards();
+                UpdateMulligans();
+                if (Utils.RandBool(1000)) //roughly 10 seconds to mulligan a random card
+                    MulliganRandomCard();
+                if (PlayRecoil <= 0)
+                    TryPlayingAssociatedWaveCards(WaveProgressPercent);
+                if (PlayRecoil <= 0)
+                    TryPlayingCard();
+                GatherCredits();
+            }
+            else if (Board.Count <= 0 || Main.DebugSettings.SkipWaves) //All played cards have finish processing
+            {
+                EndWave();
+            }
+            ProcessPlayedCards();
+            if (PlayRecoil > 0)
+                PlayRecoil -= Time.fixedDeltaTime * WaveMult;
         }
-        else if(Board.Count <= 0 || Main.DebugSettings.SkipWaves) //All played cards have finish processing
+        else //Boss waves don't play cards, so they should have different progress conditions
         {
-            EndWave();
+
         }
-        ProcessPlayedCards();
-        if (PlayRecoil > 0)
-            PlayRecoil -= Time.fixedDeltaTime * WaveMult;
     }
     public static void StartWave()
     {
@@ -163,8 +170,6 @@ public static class WaveDirector
 
         if (Main.CurrentPylon != null)
             Main.CurrentPylon.AddQuests();
-        if(Main.CurrentPylon is BossPylon)
-            BossWaveActive = true;
     }
     public static bool WaveWasGatligator { get; private set; } = false;
     public static bool WaveWasInfector { get; private set; } = false;
@@ -281,5 +286,29 @@ public static class WaveDirector
                 Board.RemoveAt(i);
             }
         }
+    }
+    private static void WaveStartSetup()
+    {
+        if (!Main.CurrentPylon.WaveActive)
+            Main.CurrentPylon.Enable();
+        WaitingForCardDraw = false;
+        Main.FirstWaveStarted = true;
+        //Hide all topbar menus
+        ChoicePowerMenu.Hide = PowerUpCheatUI.CrucibleInstance.Hide = PowerUpCheatUI.ShardInstance.Hide = true;
+    }
+    public static void StartCardWave()
+    {
+        WaveStartSetup();
+        if (PlayerData.PauseDuringCardSelect)
+            Main.PauseGame();
+        CardManager.DrawCards();
+        //Start wave is not called as it awaits card pick to start
+        //StartWave()
+    }
+    public static void StartBossWave()
+    {
+        WaveStartSetup();
+        WaveDirector.BossWaveActive = true;
+        StartWave();
     }
 }

@@ -112,10 +112,10 @@ public abstract class KnightBoss : Enemy
         }
         else
         { 
-            if (Target.Distance(gameObject) < 10) //replace this with some other parameter for whether to play the spawn animation
+            if (AssemblyTimer > 0 || WaveDirector.BossWaveActive) //replace this with some other parameter for whether to play the spawn animation
             {
                 KnightBossesActiveWhenISpawnedIn = BossesTotal;
-                if (LightningStrike)
+                if (LightningStrike && AssemblyTimer >= 0)
                 {
                     AudioManager.PlaySound(SoundID.PylonStart, transform.position, 1f, 2, 0);
                     ParticleManager.SummonLightningPylon((Vector2)MyShadow.position + new Vector2(0, 15), MyShadow.position, Color.red);
@@ -126,7 +126,8 @@ public abstract class KnightBoss : Enemy
             else
             {
                 LightningStrike = true;
-                AssemblyTimer = -0.1f;
+                if(AssemblyTimer == -1)
+                AssemblyTimer = -Utils.RandFloat(0.1f, 0.3f);
             }
             UpdateArmorPositions(Mathf.Clamp01(AssemblyTimer));
         }

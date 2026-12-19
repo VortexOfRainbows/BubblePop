@@ -113,18 +113,9 @@ public class CardManager : MonoBehaviour
     }
     public static void DrawCards()
     {
-        if(!Main.CurrentPylon.WaveActive)
-            Main.CurrentPylon.Enable();
-        DespawnTimer = 20.0f; 
+        DespawnTimer = 20.0f;
         Instance.DespawnCards();
-        if (PlayerData.PauseDuringCardSelect)
-            Main.PauseGame();
-        WaveDirector.WaitingForCardDraw = false;
         Instance.Visual.SetActive(true);
-
-        //Hide all topbar menus
-        ChoicePowerMenu.Hide = PowerUpCheatUI.CrucibleInstance.Hide = PowerUpCheatUI.ShardInstance.Hide = true;
-
         GenerateNewCards();
     }
     public static void ChooseCard(int i)

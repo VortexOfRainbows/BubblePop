@@ -68,7 +68,7 @@ public class PlayerStatUI : MonoBehaviour
     }
     public void Update()
     {
-        if(Main.WavesUnleashed)
+        if(Main.FirstWaveStarted)
         {
             CurrencyParent.gameObject.SetActive(true);
             moneyText.text = $"${CoinManager.CurrentCoins}";

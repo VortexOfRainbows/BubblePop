@@ -29,7 +29,7 @@ public class StandardButton : Button
         Resume = 3,
         ReturnToMenu = 4,
         Restart = 5,
-        UnleashWave = 6,
+        //UnleashWave = 6,
         Settings = 7,
         Quit = 8,
         DebugMenu = 9,
@@ -63,7 +63,7 @@ public class StandardButton : Button
         ButtonToActionDict[ButtonDestinationType.Resume] = Main.CanvasManager.Resume;
         ButtonToActionDict[ButtonDestinationType.ReturnToMenu] = Main.CanvasManager.MainMenu;
         ButtonToActionDict[ButtonDestinationType.Restart] = Main.CanvasManager.Restart;
-        ButtonToActionDict[ButtonDestinationType.UnleashWave] = Main.StartGame;
+        //ButtonToActionDict[ButtonDestinationType.UnleashWave] = Main.StartGame;
         ButtonToActionDict[ButtonDestinationType.Settings] = Main.CanvasManager.ToggleSettings;
         ButtonToActionDict[ButtonDestinationType.Quit] = Main.CanvasManager.QuitGame;
         ButtonToActionDict[ButtonDestinationType.DebugMenu] = Main.CanvasManager.ToggleDebugMenu;

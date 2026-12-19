@@ -34,4 +34,8 @@ public class PylonBase : InteractableWorldObject
 
         SpriteBatch.Draw(Crystal.sprite, position, Vector2.one * 0.45f, 0, Color.white.WithAlpha(Mathf.Max(PointerAlpha * 0.75f, 0)), 21, Main.TextureAssets.SpriteGlowmask);
     }
+    public virtual void OnActivation()
+    {
+
+    }
 }

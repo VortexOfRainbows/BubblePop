@@ -225,4 +225,8 @@ public class WavePylon : PylonBase
     {
         WaveActive = true;
     }
+    public override void OnActivation()
+    {
+        WaveDirector.StartCardWave();
+    }
 }

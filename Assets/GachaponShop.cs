@@ -56,7 +56,7 @@ public class GachaponShop : GemUtility
     }
     public void FixedUpdate()
     {
-        if (Main.WavesUnleashed && ProgressionNumber <= Main.PylonProgressionNumber)
+        if (Main.FirstWaveStarted && ProgressionNumber <= Main.PylonProgressionNumber)
         {
             FillStockTimer += Time.fixedDeltaTime;
             if(Stock == null)

@@ -625,7 +625,7 @@ public partial class Player : Entity
 
 
         Body.Player = Accessory.Player = Weapon.Player = Hat.Player = this; //There's probably a better way to do this
-        if (!HasRunStartingGear && Main.WavesUnleashed)
+        if (!HasRunStartingGear && Main.FirstWaveStarted)
         {
             foreach (Equipment e in Equips)
             {

@@ -57,7 +57,7 @@ public class ForgeCapsule : InteractableWorldObject
     {
         if (MyHammer == null)
             return;
-        if (Main.WavesUnleashed && MyHammer.ProgressionNumber <= Main.PylonProgressionNumber && !HasSelectedPower)
+        if (Main.FirstWaveStarted && MyHammer.ProgressionNumber <= Main.PylonProgressionNumber && !HasSelectedPower)
             InitPower();
         if(HasSelectedPower)
             AnimatePower();

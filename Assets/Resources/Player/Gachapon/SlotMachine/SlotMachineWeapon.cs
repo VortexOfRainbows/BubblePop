@@ -382,7 +382,7 @@ public class SlotMachineWeapon : Weapon
     {
         if (AttackLeft <= 0 && AttackGamble <= 0 && AttackRight < 0 && !alternate)
         {
-            bool hasMoney = CoinManager.CurrentCoins >= Player.SlotMachineCoinCost || !Main.WavesUnleashed || CoinManager.CurrentTokens > 0;
+            bool hasMoney = CoinManager.CurrentCoins >= Player.SlotMachineCoinCost || !Main.FirstWaveStarted || CoinManager.CurrentTokens > 0;
             if(!hasMoney)
             {
                 AudioManager.PlaySound(SoundID.SoapDie, transform.position, 1.5f, 1.0f, 1);
@@ -391,7 +391,7 @@ public class SlotMachineWeapon : Weapon
             }
             else
             {
-                if (Main.WavesUnleashed)
+                if (Main.FirstWaveStarted)
                 {
                     if (CoinManager.CurrentTokens > 0)
                         CoinManager.ModifyTokens(-1);

@@ -1,6 +1,4 @@
-using System.Linq;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class WarpPylon : PylonBase
 {
@@ -40,7 +38,7 @@ public class WarpPylon : PylonBase
     }
     public void Update()
     {
-        bool nextPylon = Main.WavesUnleashed && World.Pylons.Count <= Main.PylonProgressionNumber;
+        bool nextPylon = Main.FirstWaveStarted && World.Pylons.Count <= Main.PylonProgressionNumber;
         if (nextPylon)
             CreatePointers();
         if (!WarpUI.IsCurrentlyOpen && PlayersNearby && Player.Instance.ThisIsPlayerClosestInteractable(gameObject))
@@ -49,7 +47,7 @@ public class WarpPylon : PylonBase
             if (Control.Interact)
             {
                 DisableUI();
-                WarpUI.Open();
+                OnActivation();
             }
         }
     }
@@ -59,5 +57,9 @@ public class WarpPylon : PylonBase
         float lerp = 0.045f;
         Crystal.transform.localPosition = Crystal.transform.localPosition.Lerp(new Vector3(0, 1, 1), lerp);
         Crystal.transform.localScale = Crystal.transform.localScale.Lerp(Vector3.one * 0.6f, lerp);
+    }
+    public override void OnActivation()
+    {
+        WarpUI.Open();
     }
 }
