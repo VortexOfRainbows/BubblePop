@@ -619,6 +619,7 @@ public partial class Player : Entity
         Animator.PostFixedUpdate();
     }
     private float AttackUpdateTimer = 0;
+    public static CameraManager.CameraFollowData PlayerCameraFollower = new(Vector2.zero, 15, 0.1f, 0.3f, 0);
     public override void OnFixedUpdate()
     {
         //Debug.Log(World.GetTileData(World.RealTileMap.Map.WorldToCell(transform.position)).testID);
@@ -755,14 +756,23 @@ public partial class Player : Entity
                     biggestDistToCenter = Mathf.Max(biggestDistToCenter, Mathf.Max(Mathf.Abs(p.Position.x - average.x), Mathf.Abs(p.Position.y - average.y)));
                 size = Mathf.Max(size, Mathf.Min(30, biggestDistToCenter * 1.16f + 6));
             }
-            CameraManager.LerpCameraOrthographicSize(size, 0.03f);
-            CameraManager.LerpCameraPosition(new Vector2(average.x, average.y), 0.1f);
+            if(dead)
+            {
+                if (DeathKillTimer > 100)
+                    size = 8;
+                else
+                    size = 16;
+            }
+            PlayerCameraFollower.Set(average, size, 0.1f, 0.03f, 0);
         }
         ImmuneFlashing();
         //if(!dead)
         //{
         //    Roadblock.DoRoadblockVisual(ref RoadblockCounter, transform.position, Main.PylonProgressionNumber + 1, 1);
         //}
+
+        CameraManager.EnqueueCameraFollower(PlayerCameraFollower);
+        CameraManager.UpdateCameraPosition(); //Might be better to move this somewhere else in the future
     }
     public GameObject RoadblockBarrier;
     public void CreateRoadblockBarriers()
@@ -985,13 +995,6 @@ public partial class Player : Entity
     {
         TimesHitThisLifeThisWave = 0;
         //Time.timeScale = 0.5f + 0.5f * Mathf.Sqrt(Mathf.Max(0, 1 - DeathKillTimer / 200f));
-        if (InstanceID == 0)
-        {
-            if (DeathKillTimer > 100)
-                CameraManager.LerpCameraOrthographicSize(6, 0.03f);
-            else
-                CameraManager.LerpCameraOrthographicSize(17, 0.03f);
-        }
         RB.velocity *= 0.9f;
         Body.DeadUpdate();
         Hat.DeadUpdate();

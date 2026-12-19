@@ -11,15 +11,27 @@ public class BossPylon : WavePylon
     }
     public BossSpawnType BossType = BossSpawnType.RandomMeadows;
     public bool HasSpawnedBoss { get; set; } = false;
+    public override float ActivationDist => base.ActivationDist * 2;
     public new void FixedUpdate()
     {
         base.FixedUpdate();
-        if(!HasSpawnedBoss && (Main.CurrentPylon == this || Main.NextPylon == this))
+        if (Main.CurrentPylon == this || Main.NextPylon == this)
         {
-            InitBoss();
-            HasSpawnedBoss = true;
+            if (!HasSpawnedBoss)
+            {
+                InitBoss();
+                HasSpawnedBoss = true;
+            }
+            if(PlayersNearby && !WaveDirector.BossWaveActive)
+            {
+                if(CameraFollowData != null)
+                {
+                    CameraManager.EnqueueCameraFollower(CameraFollowData);
+                }
+            }
         }
     }
+    public CameraManager.CameraFollowData CameraFollowData { get; private set; }
     public void InitBoss()
     {
         if(BossType == BossSpawnType.RandomMeadows) 
@@ -36,6 +48,7 @@ public class BossPylon : WavePylon
             circularOffset = circularOffset.RotatedBy(rad);
             Enemy.Spawn(EnemyID.HumanKnightBoss, pos + circularOffset, true);
         }
+        CameraFollowData = new CameraManager.CameraFollowData(transform.position, 20, 0.04f, 0.04f, 1);
     }
     public override void AddQuests()
     {

@@ -14,12 +14,13 @@ public class WavePylon : PylonBase
     public bool Purified { get; private set; } = false;
     public bool PlayersNearby { get; private set; } = false;
     public Player ClosestPlayer => Player.FindClosest(transform.position, out _, out _);
+    public virtual float ActivationDist => Main.PylonActivationDist;
     public void FixedUpdate()
     {
         if (!World.FinishedLoadingWorld) return; // Necessary as world now doesn't all load at once so it must wait for completion
         PlayersNearby = true;
         foreach(Player p in Player.AllPlayers)
-            if(p.Distance(gameObject) > Main.PylonActivationDist)
+            if(p.Distance(gameObject) > ActivationDist)
                 PlayersNearby = false;
         if (PlayersNearby)
             if (!SoundActive)

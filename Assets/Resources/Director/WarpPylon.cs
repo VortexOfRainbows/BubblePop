@@ -47,7 +47,7 @@ public class WarpPylon : PylonBase
             if (Control.Interact)
             {
                 DisableUI();
-                OnActivation();
+                Activate();
             }
         }
     }

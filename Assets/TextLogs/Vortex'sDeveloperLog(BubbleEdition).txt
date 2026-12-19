@@ -42,6 +42,7 @@ Bug Watchlist:
 1. (This should've been fixed with the wave card rework, but keep an eye out for this) With pause on card select off, enemies appear strangely offset from their cards (seemingly only minez can replicate this)
 2. Soup sometimes causes power numbers to spazz out
 3. Secret rooms can sometimes attach to water making them currently inaccessible
+4. Load screen can be paused and overall needs a lot of work
 
 Sounds Needed:
 1. Debuff detonation (fire)
@@ -85,6 +86,8 @@ Done:
 	1. Now uses glowmask rather than additive shader, resulting in opaque textures more visible at day, night, and on low-contrast floor tiles
 12. Added a gore system for detaching enemy limbs
 	1. Only used on the knight bosses for now
+13. Add system for multiple camera focal points
+	1. Also fixed bug where zoom on death was only half the intended value (though some adjustments have been made to preserve some of previous behavior)
 
 11/14/26 to 11/18/26
 1. Fixed UI offsets for Flamingo and Leonard after hitbox changes adjusted them

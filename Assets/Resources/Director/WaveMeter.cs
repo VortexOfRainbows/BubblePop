@@ -137,7 +137,7 @@ public class WaveMeter : MonoBehaviour
             if (press)
             {
                 UIPylon.DisableUI();
-                UIPylon.OnActivation();
+                UIPylon.Activate();
             }
         }
         else if(Utils.IsMouseHoveringOverThis(true, NextWaveBG.rectTransform, 0, CardManager.Instance.MyCanvas))

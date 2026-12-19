@@ -1,3 +1,6 @@
+using Steamworks;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -27,15 +30,15 @@ public static class CameraManager
         TopSolidCamera.orthographicSize = SolidTileCamera.orthographicSize;
         TopOcclusionCamera.orthographicSize = OcclusionTileCamera.orthographicSize;
     }
-    public static void LerpCameraOrthographicSize(float target, float t)
+    private static void LerpCameraOrthographicSize(float target, float t)
     {
         SetCameraOrthographicSize(Mathf.Lerp(MainCamera.orthographicSize, target, t));
     }
-    public static void SetCameraPosition(Vector2 pos)
+    private static void SetCameraPosition(Vector2 pos)
     {
         MainCamera.transform.position = new Vector3(pos.x, pos.y, MainCamera.transform.position.z);
     }
-    public static void LerpCameraPosition(Vector2 vector3, float t)
+    private static void LerpCameraPosition(Vector2 vector3, float t)
     {
         SetCameraPosition(Vector3.Lerp(MainCamera.transform.position, vector3, t));
     }
@@ -48,6 +51,60 @@ public static class CameraManager
         OcclusionTileCamera.transform.localPosition = scaledPosition; // - new Vector2(Utils.SignNoZero(sunlightVector.x), Utils.SignNoZero(sunlightVector.y));
         TopOcclusionCamera.transform.localPosition = scaledPosition * 2;
     }
+
+    public class CameraFollowData
+    {
+        public Vector2 Position;
+        public float OrthographicSize;
+        public float LerpSpeed;
+        public float OrthoLerpSpeed;
+        public int Priority;
+        public CameraFollowData(Vector2 pos, float size, float posLerp, float orthoLerp, int prior)
+        {
+            Position = pos;
+            OrthographicSize = size;
+            LerpSpeed = posLerp;
+            OrthoLerpSpeed = orthoLerp;
+            Priority = prior;
+        }
+        public void Set(Vector2 pos, float size, float posLerp, float orthoLerp, int prior)
+        {
+            Position = pos;
+            OrthographicSize = size;
+            LerpSpeed = posLerp;
+            OrthoLerpSpeed = orthoLerp;
+            Priority = prior;
+        }
+    }
+
+    public static void EnqueueCameraFollower(CameraFollowData data) => CameraFollowQueue.Add(data);
+    private static readonly List<CameraFollowData> CameraFollowQueue = new ();
+    public static void UpdateCameraPosition()
+    {
+        if(CameraFollowQueue.Count > 0)
+        {
+            CameraFollowData dataWithHighestPrior = null;
+            int highestPriority = int.MinValue; // Use float.NegativeInfinity if Priority is a float
+
+            foreach (var item in CameraFollowQueue)
+            {
+                if (item.Priority > highestPriority)
+                {
+                    highestPriority = item.Priority;
+                    dataWithHighestPrior = item;
+                }
+            }
+
+            if (dataWithHighestPrior != null)
+            {
+                CameraFollowData best = dataWithHighestPrior;
+                LerpCameraOrthographicSize(best.OrthographicSize, best.OrthoLerpSpeed);
+                LerpCameraPosition(best.Position, best.LerpSpeed);
+            }
+            CameraFollowQueue.Clear();
+        }
+    }
+
 
     public static RenderTexture ExportTexture => Resources.Load<RenderTexture>("UI/Compendium/ExportTexture");
     private static UniversalAdditionalCameraData MainCameraData;
