@@ -451,6 +451,8 @@ public class Enemy : Entity, IImpactedByProjIFrames
                 BossHealthBar.Spawn(this);
                 WaveDirector.BossEnemiesActive += 1;
                 WaveDirector.SkullEnemiesActive += 1;
+                WaveDirector.BossHealthMax += MaxLife;
+                WaveDirector.BossHealthTotal += Life;
                 //Maybe it should be scaled? But right now bosses will not spawn in waves, so they will not be scaled separately.
                 //transform.localScale = new Vector3(1.14f, 1.14f, transform.localScale.z);
             }
@@ -467,7 +469,13 @@ public class Enemy : Entity, IImpactedByProjIFrames
             JustSpawnedIn = false;
         }
         else
+        {
+            if(IsBoss)
+            {
+                WaveDirector.BossHealthTotal += Life;
+            }
             ++FramesAlive;
+        }
         if (FramesAlive % 5 == 0)
             TargetAcquisitionUpdate();
         ResetBuffStats();

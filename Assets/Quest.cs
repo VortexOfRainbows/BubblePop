@@ -31,14 +31,14 @@ public class Quest : MonoBehaviour
         internal bool CheckForCompletion()
         {
             bool setComplete = false;
-            switch(Type)
+            switch (Type)
             {
                 case QuestType.SurviveAgainstInvaders:
                     if (Main.CurrentPylon == null)
                         setComplete = true;
-                    else if(Main.CurrentPylon.EndlessPylon)
+                    else if (Main.CurrentPylon.EndlessPylon)
                         ProgressText = "Endless";
-                    else if(WaveDirector.SkullEnemiesActive <= 0 && !WaveDirector.WaveActive)
+                    else if (WaveDirector.SkullEnemiesActive <= 0 && !WaveDirector.WaveActive)
                     {
                         if (Main.CurrentPylon.Complete)
                             setComplete = true;
@@ -72,7 +72,7 @@ public class Quest : MonoBehaviour
                     {
                         Player.FindFarthest(Main.NextPylon.transform.position, out _, out float dist);
                         dist -= Main.PylonActivationDist * 1.0f;
-                        if(dist <= 0)
+                        if (dist <= 0)
                             ProgressText = "Ready".WithColor(Color.green.ToHexString());
                         else
                             ProgressText = $"Distance: {(int)(dist + 0.9999f):#}".WithColor(ColorHelper.RarityColorHex[4]);
@@ -94,12 +94,10 @@ public class Quest : MonoBehaviour
                     }
                     break;
                 case QuestType.DefeatTheBoss:
-                    if (Main.CurrentPylon == null)
+                    if (Main.CurrentPylon == null || Main.CurrentPylon.Complete)
                         setComplete = true;
                     else
-                    {
-                        ProgressText = $"Remaining: {WaveDirector.BossEnemiesActive}";
-                    }
+                        ProgressText = $"Remaining: {WaveDirector.BossEnemiesActive}".WithColor(ColorHelper.RarityColorHex[5]);
                     break;
             }
             if(setComplete)

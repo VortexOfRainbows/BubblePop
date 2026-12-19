@@ -69,6 +69,8 @@ public static class WaveDirector
     public static int SkullEnemiesActive { get; set; } = 0;
     public static int BossEnemiesActive { get; set; } = 0;
     public static bool BossWaveActive { get; set; } = false;
+    public static float BossHealthTotal { get; set; } = 0;
+    public static float BossHealthMax { get; set; } = 0;
     public static float ElapsedTime { get; private set; } = 0;
     public static void Reset()
     {
@@ -87,6 +89,7 @@ public static class WaveDirector
         WaveActive = WaitingForCardDraw = BossWaveActive = false;
         SkullEnemiesActive = BossEnemiesActive = 0;
         ElapsedTime = 0;
+        BossHealthMax = 0;
         Main.UIManager.DeadHighscoreText.text = "";
     }
     public static void UpdateSpeedrunDisplay()
@@ -144,7 +147,20 @@ public static class WaveDirector
         }
         else //Boss waves don't play cards, so they should have different progress conditions
         {
+            if(BossHealthMax > 0)
+            {
+                float waveProgress = 1 - Mathf.Clamp01(BossHealthTotal / BossHealthMax);
+                BossHealthTotal = 0;
+                WaveProgressPercent = waveProgress;
+            }
+            else //Might be worth adding a fallback condition that ends the wave if enough time passes without a boss health bar appearing
+            {
 
+            }
+            if (WaveProgressPercent >= 1)
+            {
+                EndWave();
+            }
         }
     }
     public static void StartWave()

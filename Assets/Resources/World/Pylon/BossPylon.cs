@@ -42,7 +42,7 @@ public class BossPylon : WavePylon
         WaveMeter.Instance.AddQuest(new Quest.QuestData(
             "Defeat the Boss", $"Remaining: {WaveDirector.BossEnemiesActive}", Quest.QuestType.DefeatTheBoss, new Quest.QuestData(
                 "Stabilize the Pylon,", "Distance: 0", Quest.QuestType.StabilizePylon, new Quest.QuestData(
-                    "Activate the next Pylon,", "Distance: 0", Quest.QuestType.ActivatePylon))));
+                        "Travel to the next Destination,", "Distance: 0", Quest.QuestType.Escape))));
     }
     public new void Enable()
     {
