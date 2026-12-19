@@ -7,8 +7,8 @@ public class BirdKnight : KnightBoss
         inlineThreshold = 0.05f;
         outlineSize *= 0.5f;
     }
-    public override float MoveSpeed => 0.1f;
-    public override float Inertia => 0.96f;
+    public override float MoveSpeed => 0.125f;
+    public override float Inertia => 0.9625f;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
         data.BaseMaxLife = 90;

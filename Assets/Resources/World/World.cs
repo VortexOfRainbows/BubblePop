@@ -161,9 +161,9 @@ public partial class World : MonoBehaviour
         //UnityEngine.Random.InitState(1337);
         //Utils.rand.InitState(1337);
 
-        for (int s = 0; s < WorldLoader.totalSteps; ++s)
+        for (int s = 0; s <= WorldLoader.totalSteps; ++s)
         {
-            switch (WorldLoader.currentStep++)
+            switch (WorldLoader.currentStep = s)
             {
                 case 0:
                     //Commenting this outm, as the async seems to cause race conditions here

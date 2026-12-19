@@ -19,6 +19,7 @@ public class WorldGenLoader : MonoBehaviour
 
     public void WorldLoader(int maxSteps)
     {
+        currentStep = 0;
         totalSteps = maxSteps;
         LoadingScreen.SetActive(true);
     }

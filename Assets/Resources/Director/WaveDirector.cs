@@ -179,9 +179,11 @@ public static class WaveDirector
         Credits = TemporaryModifiers.InitialAmbush;
         Credits += WaveNum;
         CreditsSpent = 0;
+        WaveProgressPercent = 0;
         if(WaveNum != 1)
             MulliganAllCards();
-        CurrentAssociatedWaveCardNumber = SkullEnemiesActive = BossEnemiesActive = 0;
+        CurrentAssociatedWaveCardNumber = SkullEnemiesActive = 0;
+        BossHealthMax = BossHealthTotal = BossEnemiesActive = 0;
         UnlockCondition.CheckAllUnlocksForCompletion();
 
         if (Main.CurrentPylon != null)
@@ -191,7 +193,9 @@ public static class WaveDirector
     public static bool WaveWasInfector { get; private set; } = false;
     public static void EndWave()
     {
-        WaveActive = false;
+        WaveActive = BossWaveActive = false;
+        BossHealthMax = BossHealthTotal = BossEnemiesActive = 0;
+        WaveProgressPercent = 0;
         WaveMult += 0.1f;
         WaveWasGatligator = TemporaryModifiers.WaveSpecialBonusEnemy == EnemyID.Gatligator || PermanentModifiers.WaveSpecialBonusEnemy == EnemyID.Gatligator || TemporaryModifiers.WaveSecondaryBonusEnemy == EnemyID.Gatligator || PermanentModifiers.WaveSecondaryBonusEnemy == EnemyID.Gatligator;
         WaveWasInfector = TemporaryModifiers.WaveSpecialBonusEnemy == EnemyID.Infector || PermanentModifiers.WaveSpecialBonusEnemy == EnemyID.Infector || TemporaryModifiers.WaveSecondaryBonusEnemy == EnemyID.Infector || PermanentModifiers.WaveSecondaryBonusEnemy == EnemyID.Infector;

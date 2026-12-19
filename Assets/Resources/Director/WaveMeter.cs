@@ -38,6 +38,12 @@ public class WaveMeter : MonoBehaviour
         q.transform.localPosition = new Vector3(q.transform.localPosition.x, -80 * i - 170, q.transform.localPosition.z);
         Quests.Add(q);
     }
+    public void UpdateMeterSize()
+    {
+        float iFill = 1 - FillAmt;
+        float defaultSize = 400;
+        Meter.sizeDelta = new Vector2(defaultSize * iFill + 20, Meter.sizeDelta.y);
+    }
     public void AnimationUpdate()
     {
         //float defaultQuestHeight = -35;//35 is half the height of the wave meter base rect transform
@@ -53,18 +59,23 @@ public class WaveMeter : MonoBehaviour
                 if (WaveDirector.WaveNum >= 1)
                     WaveNumber.text = WaveDirector.WaveNum.ToString();
                 FillAmt = Mathf.Lerp(FillAmt, WaveDirector.WaveProgressPercent, Utils.DeltaTimeLerpFactor(0.025f));
-                float iFill = 1 - FillAmt;
-                float defaultSize = 400;
-                Meter.sizeDelta = new Vector2(defaultSize * iFill + 20, Meter.sizeDelta.y);
+                UpdateMeterSize();
             }
-            else
+            else if(!WaveDirector.BossWaveActive || WaveDirector.BossEnemiesActive > 0)
                 StartTimer += Time.deltaTime;
             //QuestAnchor.LerpLocalPosition(new Vector2(QuestAnchor.transform.localPosition.x, defaultQuestHeight), lerpFactor); 
         }
         else
         {
-            if(WaveDirector.WaveNum > 1)
+            if(FillAmt < 1)
+            {
+                FillAmt = Mathf.Lerp(FillAmt, 1, Utils.DeltaTimeLerpFactor(0.025f));
+                UpdateMeterSize();
+            }
+            if (WaveDirector.WaveNum > 1)
+            {
                 WaveNumber.text = WaveDirector.WaveNum.ToString();
+            }
             else
             {
                 WaveNumber.text = "1";
