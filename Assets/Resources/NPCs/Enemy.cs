@@ -327,7 +327,8 @@ public class Enemy : Entity, IImpactedByProjIFrames
             e.Init();
             e.HasCalledInit = true;
         }
-        if (Player.AscensionModifiers.Pandemic && ((!spawnInfected.HasValue && e.CanBeRandomlyInfected()) || (spawnInfected.HasValue && spawnInfected.Value)) && !e.IsDummy)
+        bool canSpawnInfected = e.CanBeRandomlyInfected() && !e.IsBoss;
+        if (Player.AscensionModifiers.Pandemic && ((!spawnInfected.HasValue && canSpawnInfected) || (spawnInfected.HasValue && spawnInfected.Value)) && !e.IsDummy)
         {
             float championChance = Math.Min(0.25f, 0.05f + 0.01f * WaveDirector.WaveNum);
             if (Utils.RollWithLuck(championChance) || (spawnInfected.HasValue && spawnInfected.Value))
@@ -433,6 +434,8 @@ public class Enemy : Entity, IImpactedByProjIFrames
                 if (IsSkull)
                     WaveDirector.SkullEnemiesActive += 1;
             }
+            if (IsBoss)
+                WaveDirector.BossEnemiesActive += 1;
             Enemies.Add(this);
             UpdateRendererColor(new Color(1, 0, 0, 0), 1);
             JustSpawnedIn = false;
@@ -710,6 +713,10 @@ public class Enemy : Entity, IImpactedByProjIFrames
     {
         SetDead();
         ResolveDamageBuffer(true);
+        if(IsBoss)
+        {
+            WaveDirector.BossEnemiesActive -= 1;
+        }
         if (IsSkull)
         {
             //Vector2 lootDropLocation = MyCollider == null ? transform.position : MyCollider.bounds.center;
@@ -816,6 +823,7 @@ public class Enemy : Entity, IImpactedByProjIFrames
         Enemies.Remove(this);
     }
     public bool IsSkull { get; private set; } = false;
+    public bool IsBoss => IsSkull && StaticData.BossEnemy;
     public void SetSkullEnemy(bool value = true)
     {
         IsSkull = value;

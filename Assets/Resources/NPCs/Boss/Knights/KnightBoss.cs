@@ -1,15 +1,21 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public abstract class KnightBoss : Enemy
 {
+    public int BossesTotal => WaveDirector.BossEnemiesActive;
+    public int KnightBossesActiveWhenISpawnedIn { get; private set; } = 1;
+    /// <summary>
+    /// Number 1, 2, or 3 based on how hard the boss is supposed to be given the amount of currently alive knights/bosses.
+    /// </summary>
+    public int DifficultyLevel => HasScalingTeammateEffect ? 
+        Mathf.Clamp(4 - BossesTotal, 1, Mathf.Min(3, KnightBossesActiveWhenISpawnedIn)) :
+        1; //Potentially make this influences by skull enemy status in the future?
     public Transform[] GorePieces;
     public KnightPiece[] KnightPieces;
     public float AssemblyTimer = -1;
     public Vector2 originalPosition = Vector2.zero;
     public bool LightningStrike = false;
+    public bool HasScalingTeammateEffect = true;
     public override void OnSpawn()
     {
         base.OnSpawn();
@@ -25,8 +31,10 @@ public abstract class KnightBoss : Enemy
                 Vector2 releaseVelo = toCenter * 5.0f + Utils.RandCircle(3);
                 if (releaseVelo.y < 0)
                     releaseVelo.y *= -0.5f;
-                KnightPieces[i] = new KnightPiece(piece.position, groundPosition, releaseVelo);
-                KnightPieces[i].OriginalRotation = piece.localEulerAngles.z;
+                KnightPieces[i] = new KnightPiece(piece.position, groundPosition, releaseVelo)
+                {
+                    OriginalRotation = piece.localEulerAngles.z
+                };
                 piece.position = KnightPieces[i].FallenPosition;
             }
             originalPosition = transform.position;
@@ -103,10 +111,11 @@ public abstract class KnightBoss : Enemy
             Animate();
         }
         else
-        {
-            if (Target.Distance(gameObject) < 10)
+        { 
+            if (Target.Distance(gameObject) < 10) //replace this with some other parameter for whether to play the spawn animation
             {
-                if(LightningStrike)
+                KnightBossesActiveWhenISpawnedIn = BossesTotal;
+                if (LightningStrike)
                 {
                     AudioManager.PlaySound(SoundID.PylonStart, transform.position, 1f, 2, 0);
                     ParticleManager.SummonLightningPylon((Vector2)MyShadow.position + new Vector2(0, 15), MyShadow.position, Color.red);

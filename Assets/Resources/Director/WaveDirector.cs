@@ -67,6 +67,8 @@ public static class WaveDirector
     public static bool WaveActive { get; set; } = false;
     public static bool WaitingForCardDraw { get; set; } = false;
     public static int SkullEnemiesActive { get; set; } = 0;
+    public static int BossEnemiesActive { get; set; } = 0;
+    public static bool BossWaveActive { get; set; } = false;
     public static float ElapsedTime { get; private set; } = 0;
     public static void Reset()
     {
@@ -82,8 +84,8 @@ public static class WaveDirector
         EnemyPool.Clear();
         PermanentModifiers.Reset();
         TemporaryModifiers.CloneValues(PermanentModifiers);
-        WaveActive = WaitingForCardDraw =false;
-        SkullEnemiesActive = 0;
+        WaveActive = WaitingForCardDraw = BossWaveActive = false;
+        SkullEnemiesActive = BossEnemiesActive = 0;
         ElapsedTime = 0;
         Main.UIManager.DeadHighscoreText.text = "";
     }
@@ -156,11 +158,13 @@ public static class WaveDirector
         CreditsSpent = 0;
         if(WaveNum != 1)
             MulliganAllCards();
-        CurrentAssociatedWaveCardNumber = SkullEnemiesActive = 0;
+        CurrentAssociatedWaveCardNumber = SkullEnemiesActive = BossEnemiesActive = 0;
         UnlockCondition.CheckAllUnlocksForCompletion();
 
         if (Main.CurrentPylon != null)
             Main.CurrentPylon.AddQuests();
+        if(Main.CurrentPylon is BossPylon)
+            BossWaveActive = true;
     }
     public static bool WaveWasGatligator { get; private set; } = false;
     public static bool WaveWasInfector { get; private set; } = false;

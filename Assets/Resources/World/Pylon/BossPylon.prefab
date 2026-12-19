@@ -50,10 +50,67 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7876601760641958136, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
       propertyPath: m_Name
-      value: Pylon
+      value: BossPylon
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5398425598139988922, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7876601760641958136, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6764894642106651905}
   m_SourcePrefab: {fileID: 100100000, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
+--- !u!1 &3450874349224855157 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7876601760641958136, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
+  m_PrefabInstance: {fileID: 4804417755317651085}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6764894642106651905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3450874349224855157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7d92be980c99d04f8242e9192260101, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PopupUI: {fileID: 5825956077780623574}
+  Crystal: {fileID: 8574212291919753867}
+  Glow: {fileID: 8184961282580576515}
+  Base: {fileID: 6398532060367187186}
+  PointerAlpha: -3
+  Portal: {fileID: 5073240737405581928}
+  sound: {fileID: 0}
+  WavesRequired: 2
+  EndlessPylon: 0
+  animCounter: 0
+  CompleteAnimCounter: 0
+--- !u!1 &5073240737405581928 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 345508249380879589, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
+  m_PrefabInstance: {fileID: 4804417755317651085}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5825956077780623574 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1330053176395408987, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
+  m_PrefabInstance: {fileID: 4804417755317651085}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &6398532060367187186 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1900694399091452543, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
+  m_PrefabInstance: {fileID: 4804417755317651085}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &8184961282580576515 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3691380036772020110, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
+  m_PrefabInstance: {fileID: 4804417755317651085}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &8574212291919753867 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 3769795293397382150, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
+  m_PrefabInstance: {fileID: 4804417755317651085}
+  m_PrefabAsset: {fileID: 0}

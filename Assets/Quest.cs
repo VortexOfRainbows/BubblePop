@@ -94,6 +94,12 @@ public class Quest : MonoBehaviour
                     }
                     break;
                 case QuestType.DefeatTheBoss:
+                    if (Main.CurrentPylon == null)
+                        setComplete = true;
+                    else
+                    {
+                        ProgressText = $"Remaining: {WaveDirector.BossEnemiesActive}";
+                    }
                     break;
             }
             if(setComplete)
