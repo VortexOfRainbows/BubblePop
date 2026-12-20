@@ -216,6 +216,7 @@ public partial class World : MonoBehaviour
                         pylon.name = $"Pylon:{i}";
                         pylon.ProgressionNumber = (byte)i++;
                         Pylons.Add(pylon);
+                        Player.ObjectsConsideredForUIInteraction.Add(pylon.gameObject);
                     }
                     foreach (Roadblock rb in RoadblockParent.GetComponentsInChildren<Roadblock>())
                     {

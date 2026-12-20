@@ -1226,7 +1226,7 @@ public partial class Player : Entity
         for (int i = 0; i < ObjectsConsideredForUIInteraction.Count; ++i)
         {
             var obj = ObjectsConsideredForUIInteraction[i];
-            if (obj == null)
+            if (obj == null || !obj.activeSelf)
                 ObjectsConsideredForUIInteraction.RemoveAt(i--);
             Vector2 toPlayer = Position - (Vector2)obj.transform.position;
             float sqrMag = toPlayer.sqrMagnitude;

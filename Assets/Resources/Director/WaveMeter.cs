@@ -121,20 +121,17 @@ public class WaveMeter : MonoBehaviour
         Utils.LerpSnap(NextWaveButton, new Vector2(BarLeftPosition().x, BarLeftPosition().y + (AwaitingNextCard ? -130 : 150)), Utils.DeltaTimeLerpFactor(0.05f), 0.1f);
         Color targetColor = !Main.PlayerNearPylon ? new Color(0.9f, 0.5f, 0.5f, 1f) : Color.white;
         WavePylon UIPylon = Main.CurrentPylon == null ? Main.NextPylon : Main.CurrentPylon;
-        bool nearPylon = Main.PlayerNearPylon && Player.Instance.ThisIsPlayerClosestInteractable(Main.CurrentPylon.gameObject);
+        bool nearPylon = Main.PlayerNearPylon && Player.Instance.ThisIsPlayerClosestInteractable(UIPylon.gameObject);
+        Debug.Log(UIPylon.gameObject);
+        Debug.Log(Player.Instance.ClosestInteractable.gameObject);
+        foreach(GameObject obj in Player.ObjectsConsideredForUIInteraction)
+            Debug.Log(obj);
         if ((!nearPylon || !AwaitingNextCard) && UIPylon != null)
             UIPylon.DisableUI();
         if (nearPylon && UIPylon != null && AwaitingNextCard)
         {
             UIPylon.EnableUI();
-            bool press = Control.Interact;
-            if (Utils.IsMouseHoveringOverThis(true, NextWaveBG.rectTransform, 0, CardManager.Instance.MyCanvas))
-            {
-                if (Control.LeftMouseClick)
-                    press = true;
-                targetColor = Color.yellow;
-            }
-            if (press)
+            if (Control.Interact)
             {
                 UIPylon.DisableUI();
                 UIPylon.Activate();
