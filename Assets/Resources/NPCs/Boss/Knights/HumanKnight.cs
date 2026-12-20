@@ -34,8 +34,6 @@ public class HumanKnight : KnightBoss
     public Transform Plume;
     public CircleCollider2D SwordCollider;
     public Transform SwordTip;
-    public int AIState = 0;
-    public float AITimer = 0;
     public bool HasPlayedChargeSound = false;
     public BoxCollider2D ShieldHitbox;
     //public float AITimer2 = 0;

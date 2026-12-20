@@ -112,7 +112,7 @@ public class WavePylon : PylonBase
         animCounter++;
         float sin = Mathf.Sin(animCounter * Mathf.Deg2Rad * 1.4f);
         float lerp = 0.02f;
-        if(CompleteAnimCounter >= 1 || ClosestPlayer.Distance(gameObject) < Main.PylonActivationDist * 0.9f)
+        if(CompleteAnimCounter >= 1 || ClosestPlayer.Distance(gameObject) < ActivationDist)
         {
             if(CompleteAnimCounter == 0)
                 AudioManager.PlaySound(SoundID.ChestSpawn, transform.position, 0.5f, 0.2f, 0);

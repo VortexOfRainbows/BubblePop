@@ -55,14 +55,17 @@ public class Quest : MonoBehaviour
                     else
                     {
                         Player.FindFarthest(Main.CurrentPylon.transform.position, out _, out float dist);
-                        dist -= Main.PylonActivationDist * 0.9f;
+                        if (Main.NextPylon != null)
+                            dist -= Main.NextPylon.ActivationDist * 1.0f; //Boss pylons use non-standard distance
+                        else
+                            dist -= Main.PylonActivationDist * 1.0f;
                         if (dist <= 0 || Main.CurrentPylon.CompleteAnimCounter > 0)
                         {
                             setComplete = Main.CurrentPylon.Purified;
                             ProgressText = "In Progress".WithColor(Color.green.ToHexString());
                         }
                         else
-                            ProgressText = $"Distance: {(int)(dist + 0.9999f):#}";
+                            ProgressText = $"Distance: {(int)(dist + 0.9999f):#}".WithColor(ColorHelper.RarityColorHex[4]);
                     }
                     break;
                 case QuestType.ActivatePylon:
@@ -71,7 +74,10 @@ public class Quest : MonoBehaviour
                     else
                     {
                         Player.FindFarthest(Main.NextPylon.transform.position, out _, out float dist);
-                        dist -= Main.PylonActivationDist * 1.0f;
+                        if(Main.NextPylon != null)
+                            dist -= Main.NextPylon.ActivationDist * 1.0f; //Boss pylons use non-standard distance
+                        else
+                            dist -= Main.PylonActivationDist * 1.0f;
                         if (dist <= 0)
                             ProgressText = "Ready".WithColor(Color.green.ToHexString());
                         else

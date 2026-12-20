@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 public abstract class KnightBoss : Enemy
 {
@@ -12,10 +13,13 @@ public abstract class KnightBoss : Enemy
         1; //Potentially make this influences by skull enemy status in the future?
     public Transform[] GorePieces;
     public KnightPiece[] KnightPieces;
-    public float AssemblyTimer = -1;
+    public float AssemblyTimer = -2.5f;
+    public float WaitingTime { get; set; } = 0;
     public Vector2 originalPosition = Vector2.zero;
     public bool LightningStrike = false;
     public bool HasScalingTeammateEffect = true;
+    public int AIState = 0;
+    public float AITimer = 0;
     public override void OnSpawn()
     {
         base.OnSpawn();
@@ -108,7 +112,19 @@ public abstract class KnightBoss : Enemy
     {
         if(AssemblyTimer >= 1.1f)
         {
-            MyCollider.enabled = true;
+            if (MyCollider.enabled)
+                return true;
+            if (WaveDirector.BossEnemiesActive >= 3 || !IsBoss)
+            {
+                AssemblyTimer += Time.fixedDeltaTime;
+                if (AssemblyTimer > 2.0f)
+                {
+                    WaveDirector.BossesFinishedSpawnAnimations = true;
+                    MyCollider.enabled = true;
+                }
+            }
+            else
+                AITimer = -1;
             return true;
         }
         else
@@ -119,21 +135,38 @@ public abstract class KnightBoss : Enemy
                 if (LightningStrike && AssemblyTimer >= 0)
                 {
                     AudioManager.PlaySound(SoundID.PylonStart, transform.position, 1f, 2, 0);
-                    ParticleManager.SummonLightningPylon((Vector2)MyShadow.position + new Vector2(0, 15), MyShadow.position, Color.red);
+                    Vector2 pos = MyShadow.position;
+                    Vector2 startPos = Main.CurrentPylon.Crystal.transform.position;
+                    ParticleManager.SummonLightningPylon(startPos, pos, Color.red, ParticleManager.ID.Line);
+                    for (int i = 0; i < 5; ++i)
+                    {
+                        Vector2 pos2 = pos + new Vector2(0, 3.25f).RotatedBy(i * Utils.TwoPI / 3f) + Utils.RandCircle(1);
+                        ParticleManager.SummonLightningPylon2(pos, pos2, Color.red, Utils.RandFloat(1.0f, 1.25f), scaleX: 1.5f, scaleY: 0.25f, particleColor: Color.red);
+                    }
                     LightningStrike = false;
                 }
                 AssemblyTimer += Time.fixedDeltaTime * 0.5f;
+                if (AssemblyTimer > 0.4f && WaitingTime > 0)
+                {
+                    WaitingTime -= Time.fixedDeltaTime * 0.5f;
+                    AssemblyTimer = 0.4f;
+                }
+                else if (AssemblyTimer > 0.5f && WaitingTime != -2)
+                {
+                    WaitingTime = -2;
+                    AudioManager.PlaySound(SoundID.Infect, transform.position, 1.5f, 0.5f);
+                }
             }
             else
             {
                 LightningStrike = true;
-                if (AssemblyTimer == -1)
-                    AssemblyTimer = -Utils.RandFloat(0.1f, 0.3f);
             }
             UpdateArmorPositions(Mathf.Clamp01(AssemblyTimer));
         }
         return false;
     }
+    public override float HealthBarOffset => base.HealthBarOffset - 0.1f;
+    public override float HealthBarSizeModifier => base.HealthBarSizeModifier * 1.1f;
 }
 public class KnightPiece
 {

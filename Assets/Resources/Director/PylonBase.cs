@@ -36,7 +36,7 @@ public class PylonBase : InteractableWorldObject
         if (HasBeenActivated)
             return;
         OnActivation();
-        HasBeenActivated = false;
+        HasBeenActivated = true;
     }
     public virtual void OnActivation()
     {

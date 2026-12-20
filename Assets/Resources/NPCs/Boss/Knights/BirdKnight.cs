@@ -7,8 +7,8 @@ public class BirdKnight : KnightBoss
         inlineThreshold = 0.05f;
         outlineSize *= 0.5f;
     }
-    public override float MoveSpeed => 0.125f;
-    public override float Inertia => 0.9625f;
+    public override float MoveSpeed => 0.13f;
+    public override float Inertia => 0.97f;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
         data.BaseMaxLife = 90;
@@ -34,8 +34,6 @@ public class BirdKnight : KnightBoss
     public Transform LanceHand;
     public Transform ClawHand;
     public CircleCollider2D LanceTip;
-    public int AIState = 0;
-    public float AITimer = 0;
     public int FeathersThrown = 0;
     public bool HasPlayedChargeSound = false;
     public bool CanFireFeathers = false;

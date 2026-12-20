@@ -1,3 +1,4 @@
+using Steamworks;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -69,6 +70,7 @@ public static class WaveDirector
     public static int SkullEnemiesActive { get; set; } = 0;
     public static int BossEnemiesActive { get; set; } = 0;
     public static bool BossWaveActive { get; set; } = false;
+    public static bool BossesFinishedSpawnAnimations { get; set; } = false;
     public static float BossHealthTotal { get; set; } = 0;
     public static float BossHealthMax { get; set; } = 0;
     public static float ElapsedTime { get; private set; } = 0;
@@ -86,7 +88,7 @@ public static class WaveDirector
         EnemyPool.Clear();
         PermanentModifiers.Reset();
         TemporaryModifiers.CloneValues(PermanentModifiers);
-        WaveActive = WaitingForCardDraw = BossWaveActive = false;
+        WaveActive = WaitingForCardDraw = BossWaveActive = BossesFinishedSpawnAnimations = false;
         SkullEnemiesActive = BossEnemiesActive = 0;
         ElapsedTime = 0;
         BossHealthMax = 0;
@@ -173,6 +175,7 @@ public static class WaveDirector
         }
         foreach(Player p in Player.AllPlayers)
             p.OnWaveStart(WaveNum);
+        BossesFinishedSpawnAnimations = false;
         WaveActive = true;
         CardManager.ApplyChosenCard(); //Applies permanent modifiers, updates temp modifiers, spawns loot
         CardsPlayed = 0;
@@ -193,7 +196,7 @@ public static class WaveDirector
     public static bool WaveWasInfector { get; private set; } = false;
     public static void EndWave()
     {
-        WaveActive = BossWaveActive = false;
+        WaveActive = BossWaveActive = BossesFinishedSpawnAnimations = false;
         BossHealthMax = BossHealthTotal = BossEnemiesActive = 0;
         WaveProgressPercent = 0;
         WaveMult += 0.1f;

@@ -575,6 +575,8 @@ public class Enemy : Entity, IImpactedByProjIFrames
         {
             Player projOwner = proj.PlayerOwner;
             bool InstantKill = projOwner.RemoveBuff<LightningBottle>(1);
+            if (IsBoss)
+                InstantKill = false;
             if (InstantKill)
             {
                 if(IsSkull)

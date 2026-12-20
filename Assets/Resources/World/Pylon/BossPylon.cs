@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using static CameraManager;
 
 public class BossPylon : WavePylon
 {
@@ -11,44 +10,69 @@ public class BossPylon : WavePylon
     }
     public BossSpawnType BossType = BossSpawnType.RandomMeadows;
     public bool HasSpawnedBoss { get; set; } = false;
+    public bool CanAutomaticallyActivate = true;
+    public float AutoActivateTimer { get; set; } = 0;
+    public float TimeToAutoActivate { get; private set; } = 2.0f;
     public override float ActivationDist => base.ActivationDist * 2;
     public new void FixedUpdate()
     {
         base.FixedUpdate();
-        if (Main.CurrentPylon == this || Main.NextPylon == this)
+        if (Main.CurrentPylon == this || Main.NextPylon == this || Purified)
         {
             if (!HasSpawnedBoss)
             {
                 InitBoss();
                 HasSpawnedBoss = true;
             }
-            if(PlayersNearby && !WaveDirector.BossWaveActive)
+            bool cameraShouldFollowMe = !WaveDirector.BossWaveActive || !WaveDirector.BossesFinishedSpawnAnimations;
+            if (Purified)
+            {
+                if(AutoActivateTimer > TimeToAutoActivate)
+                    AutoActivateTimer = TimeToAutoActivate;
+                AutoActivateTimer -= Time.fixedDeltaTime;
+            }
+            if ((PlayersNearby || ((HasBeenActivated || AutoActivateTimer > 0) && !Complete)) && cameraShouldFollowMe && (!Purified || AutoActivateTimer > 0))
             {
                 if(CameraFollowData != null)
-                {
                     CameraManager.EnqueueCameraFollower(CameraFollowData);
+                if(!Purified)
+                    AutoActivateTimer += Time.fixedDeltaTime;
+                if(AutoActivateTimer >= TimeToAutoActivate)
+                {
+                    Activate();
                 }
             }
         }
     }
-    public CameraManager.CameraFollowData CameraFollowData { get; private set; }
+    public CameraFollowData CameraFollowData { get; private set; }
     public void InitBoss()
     {
         if(BossType == BossSpawnType.RandomMeadows) 
             BossType = BossSpawnType.Knights;
 
-        if(BossType == BossSpawnType.Knights)
+        if (BossType == BossSpawnType.Knights)
         {
             Vector2 pos = transform.position;
-            float rad = 120 * Mathf.Rad2Deg;
-            Vector2 circularOffset = new Vector2(0, 6).RotatedBy(rad + Utils.RandFloat(Mathf.PI));
-            Enemy.Spawn(EnemyID.BirdKnightBoss, pos + circularOffset, true);
-            circularOffset = circularOffset.RotatedBy(rad);
-            Enemy.Spawn(EnemyID.EntKnightBoss, pos + circularOffset, true);
-            circularOffset = circularOffset.RotatedBy(rad);
-            Enemy.Spawn(EnemyID.HumanKnightBoss, pos + circularOffset, true);
+            pos.y += 2;
+            float rad = 120 * Mathf.Deg2Rad;
+            Vector2 circularOffset = new Vector2(0, -7.5f).RotatedBy(-rad);
+            int order = Utils.RandInt(2);
+            int[] spawnDelay = { 0, 2, 1 };
+            GameObject[] Bosses;
+            if (order == 0)
+                Bosses = new GameObject[3] { EnemyID.BirdKnightBoss, EnemyID.HumanKnightBoss, EnemyID.EntKnightBoss };
+            else
+                Bosses = new GameObject[3] { EnemyID.EntKnightBoss, EnemyID.HumanKnightBoss, EnemyID.BirdKnightBoss };
+            for (int i = 0; i < Bosses.Length; i++)
+            {
+                KnightBoss boss = Enemy.Spawn(Bosses[i], pos + circularOffset, true) as KnightBoss;
+                int j = spawnDelay[i];
+                boss.AssemblyTimer = -0.4f + -0.4f * j;
+                boss.WaitingTime = 1.2f + -0.3f * j;
+                circularOffset = circularOffset.RotatedBy(rad);
+            }
         }
-        CameraFollowData = new CameraManager.CameraFollowData(transform.position, 20, 0.04f, 0.04f, 1);
+        CameraFollowData = new CameraFollowData(transform.position, 20, 0.04f, 0.04f, 1);
     }
     public override void AddQuests()
     {

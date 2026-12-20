@@ -112,7 +112,7 @@ public class WaveMeter : MonoBehaviour
     public void UpdateSkullsRemaining()
     {
         SkullEnemiesActive = WaveDirector.SkullEnemiesActive > 0;
-        Utils.LerpSnap(SkullEnemyRemaining, new Vector2(BarLeftPosition().x, BarLeftPosition().y + (SkullEnemiesActive ? (Mathf.Sin(AnimationTimer * Mathf.Deg2Rad * 60) * 4 -200) : 0)), Utils.DeltaTimeLerpFactor(0.05f), 0.1f);
+        Utils.LerpSnap(SkullEnemyRemaining, new Vector2(BarLeftPosition().x, BarLeftPosition().y + (SkullEnemiesActive ? (Mathf.Sin(AnimationTimer * Mathf.Deg2Rad * 60) * 4 -200) : 0)), Utils.DeltaTimeLerpFactor(0.1f), 0.1f);
         SkullEnemyRemainingText.text = WaveDirector.SkullEnemiesActive.ToString();
     }
     public void UpdateNextWaveButton()
@@ -122,10 +122,8 @@ public class WaveMeter : MonoBehaviour
         Color targetColor = !Main.PlayerNearPylon ? new Color(0.9f, 0.5f, 0.5f, 1f) : Color.white;
         WavePylon UIPylon = Main.CurrentPylon == null ? Main.NextPylon : Main.CurrentPylon;
         bool nearPylon = Main.PlayerNearPylon && Player.Instance.ThisIsPlayerClosestInteractable(UIPylon.gameObject);
-        Debug.Log(UIPylon.gameObject);
-        Debug.Log(Player.Instance.ClosestInteractable.gameObject);
-        foreach(GameObject obj in Player.ObjectsConsideredForUIInteraction)
-            Debug.Log(obj);
+        if (UIPylon is BossPylon bPylon && bPylon.CanAutomaticallyActivate)
+            nearPylon = false; //Don't create UI for auto-activating pylons
         if ((!nearPylon || !AwaitingNextCard) && UIPylon != null)
             UIPylon.DisableUI();
         if (nearPylon && UIPylon != null && AwaitingNextCard)

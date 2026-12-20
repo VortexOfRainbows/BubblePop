@@ -226,6 +226,7 @@ public partial class World : MonoBehaviour
                     if (Pylons.Count > 0)
                         Pylons.Last().WavesRequired = 1;
                     FinalPylon = PylonParent.GetChild(PylonParent.childCount - 1).GetComponent<WarpPylon>();
+                    Player.ObjectsConsideredForUIInteraction.Add(FinalPylon.gameObject);
                     NodeID.ResetNodePositions();
                     Debug.Log($"({watch.ElapsedMilliseconds} ms) Finished Step 2 Reset".WithColor("#AA55FF"));
                     break;

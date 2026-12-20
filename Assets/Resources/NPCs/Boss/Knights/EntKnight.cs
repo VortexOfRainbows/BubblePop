@@ -27,11 +27,9 @@ public class EntKnight : KnightBoss
     public const float HammerThrowRecoveryTime = 60f;
     public override float MoveSpeed => 0.5f * (1 + AccelerationTimer);
     public override float Inertia => 0.9f;
-    public float AITimer = 0;
     public float AITimer2 = 0;
     public float AccelerationTimer = 0;
     public float FakeJumpTimer = 0;
-    public int AIState = 0;
     public bool HasPlayedChargeSound = false;
     public float HammerExpendedTimer = 1.0f;
     public Transform Helmet;

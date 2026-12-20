@@ -83,7 +83,7 @@ public class ParticleManager : MonoBehaviour
             float r = -toPrev.ToRotation() * Mathf.Rad2Deg;
             NewParticle(pos, new Vector2(mag * 1.0f, .5f * scaleMult), Vector2.zero, 0, lifeMult, ID.LineForeground, c, r);
             NewParticle(pos, new Vector2(mag * 1.0f, .3f * scaleMult), Vector2.zero, 0, lifeMult, ID.LineForeground, Color.white * whiteMult, r);
-            NewParticle(Vector2.Lerp(pos, prev, Utils.RandFloat(1)), Utils.RandFloat(2, 3), Vector2.zero, 5, lifeMult, 3, Color.white * whiteMult);
+            NewParticle(Vector2.Lerp(pos, prev, Utils.RandFloat(1)), Utils.RandFloat(2, 3), Vector2.zero, 5, lifeMult, 3, c * whiteMult);
             prev = pos;
         }
     }
@@ -160,13 +160,15 @@ public class ParticleManager : MonoBehaviour
             prev = pos;
         }
     }
-    public static void SummonLightningPylon2(Vector2 start, Vector2 end, Color c, float lifeMult = 0.6f, float whiteMult = 1.0f, float scaleX = 1.0f, float scaleY = 0.5f)
+    public static void SummonLightningPylon2(Vector2 start, Vector2 end, Color c, float lifeMult = 0.6f, float whiteMult = 1.0f, float scaleX = 1.0f, float scaleY = 0.5f, Color particleColor = default)
     {
         float dist = Vector2.Distance(start, end);
         float distRounded = (int)(dist * 2.25f);
         Vector2 prev = start;
         if (distRounded <= 0)
             return;
+        if(particleColor == default)
+            particleColor = Color.white;
         for (int i = 0; i <= distRounded; i++)
         {
             float perc = i / distRounded;
@@ -177,7 +179,7 @@ public class ParticleManager : MonoBehaviour
             float r = -toPrev.ToRotation() * Mathf.Rad2Deg;
             ParticleManager.NewParticle(pos, new Vector2(mag * 1.0f, .5f * scaleMult), Vector2.zero, 0, lifeMult, 4, c, r);
             ParticleManager.NewParticle(pos, new Vector2(mag * 1.0f, .3f * scaleMult), Vector2.zero, 0, lifeMult, 4, Color.white * whiteMult, r);
-            ParticleManager.NewParticle(Vector2.Lerp(pos, prev, Utils.RandFloat(1)), Utils.RandFloat(2, 3), Vector2.zero, 5, lifeMult, 3, Color.white * whiteMult);
+            ParticleManager.NewParticle(Vector2.Lerp(pos, prev, Utils.RandFloat(1)), Utils.RandFloat(2, 3), Vector2.zero, 5, lifeMult, 3, particleColor * whiteMult);
             prev = pos;
         }
     }
