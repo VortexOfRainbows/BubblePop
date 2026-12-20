@@ -147,6 +147,7 @@ public partial class Main : MonoBehaviour
         public static GameObject QuestPrefab = Resources.Load<GameObject>("UI/Quest");
         public static GameObject Roadblocker = Resources.Load<GameObject>("Player/PlayerRoadblockColliderSimulator");
         public static GameObject Roadblock { get; private set; }
+        public static GameObject BossAura { get; private set; }
         public static readonly List<GameObject> Trees = new();
         public static readonly List<GameObject> Stumps = new();
         public static void Load()
@@ -163,6 +164,8 @@ public partial class Main : MonoBehaviour
             Stumps.Add(Resources.Load<GameObject>("World/Decor/Nature/PlainStumpMoss"));
             Stumps.Add(Resources.Load<GameObject>("World/Decor/Nature/StumpWBranch"));
             Stumps.Add(Resources.Load<GameObject>("World/Decor/Nature/StumpWBranchMoss"));
+
+            BossAura = Resources.Load<GameObject>("NPCs/Boss/BossAura");
         }
     }
 }

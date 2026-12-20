@@ -68,12 +68,13 @@ Done:
 4. WIP Knight Bosses In General
 	1. Added an Animation for assembling from pieces on the ground when boss is activated.
 		1. This include a boss-bar type thing and camera shifting near their requisite boss pylon
-	2. Maybe also red shaders to showcase their ghostliness? 
-	3. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
+	2. Added a (kinda) cool red particle aura for them, called "Boss Aura"
+TODO:
+	3. Maybe also red shaders to showcase their ghostliness? 
+	4. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
 		1. For example, bird knight charge attack could now chain into multiple or potentially also release projectiles
 		2. Also attacks could get faster as other knights die, and can heal hp.
-	4. Animation for growing when other knights are killed (maybe grow in size?)
-	5. Cool red particle aura for them? Maybe use shader?
+	5. Animation for growing when other knights are killed (maybe grow in size?)
 5. (FIX) Dialogue box is now visible in front of most other UI elements (specifically, powers)
 6. (FIX) Fix bug where looping was causing a buggy softlock
 7. WIP Stone tile by David (different from existing stone-brick tile)
@@ -92,6 +93,7 @@ Done:
 14. Quests should now accurately convey boss pylon information
 15. Pylons can now be purified from the normal pylon activation distance instead of 90% of the activation distance, which was somewhat arbitrary.
 	1. Pylon purify quest progress now displays in gold like other progress text rather than white
+16. Make some optimizations to particle spawning that should reduce lag overall
 
 11/14/26 to 11/18/26
 1. Fixed UI offsets for Flamingo and Leonard after hitbox changes adjusted them

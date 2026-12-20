@@ -121,7 +121,8 @@ public class BirdKnight : KnightBoss
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         Vector2 moveDir = GetPathfindingToPlayerNorm();
-        if(AITimer > AttackDelay || AITimer < 0 || (HasLineOfSightWithTarget && toPlayer.magnitude < 24))
+        float distanceBeforeAttackInitiates = AIState == 0 ? 24 : 20;
+        if(AITimer > AttackDelay || AITimer < 0 || (HasLineOfSightWithTarget && toPlayer.magnitude < distanceBeforeAttackInitiates))
             AITimer++;
         else
             AITimer = 0;

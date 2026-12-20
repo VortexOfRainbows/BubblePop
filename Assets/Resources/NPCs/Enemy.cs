@@ -298,8 +298,16 @@ public class Enemy : Entity, IImpactedByProjIFrames
             MyShadowDefaultColor = MyShadowRenderer.color;
             if(MyShadow.childCount > 2)
             {
-                MyAmphibiousShadowRenderer = MyShadow.GetChild(2).GetComponent<SpriteRenderer>();
-                MyAmphibiousShadowRenderer.color = MyAmphibiousShadowRenderer.color.WithAlpha(0);
+                if(!StaticData.BossEnemy || Amphibious) //Currently boss aura sits below the main shadow, so it is the 2nd child in this situation
+                {
+                    MyAmphibiousShadowRenderer = MyShadow.GetChild(2).GetComponent<SpriteRenderer>();
+                    MyAmphibiousShadowRenderer.color = MyAmphibiousShadowRenderer.color.WithAlpha(0);
+                }
+                else //Boss aura
+                {
+                    if(IsDummy)
+                        MyShadow.GetChild(2).gameObject.SetActive(false);
+                }
             }
         }
     }

@@ -1,5 +1,6 @@
 using JetBrains.Annotations;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 //Fast reload hates this script for some reason
@@ -22,15 +23,23 @@ public class ParticleManager : MonoBehaviour
     public static readonly Color DefaultColor = new(0.89f, 0.8078f, 0.9412f, 0.5f);
     public static ParticleManager Instance;
     public Transform ParticleSuperParent;
-    public List<ParticleSystem> ParticleSystems { get; private set; }
+    private static List<ParticleSystem> ParticleSystems { get; set; }
+    private static List<float> SizeCache { get; set; }
     public List<ParticleSystem> FetchMySystems()
     {
         List<ParticleSystem> list = new();
+        SizeCache = new();
         int childCount = ParticleSuperParent.childCount;
         for (int i = 0; i < childCount; i++)
-            list.Add(ParticleSuperParent.GetChild(i).GetComponent<ParticleSystem>());
+        {
+            ParticleSystem p = ParticleSuperParent.GetChild(i).GetComponent<ParticleSystem>();
+            list.Add(p);
+            SizeCache.Add(p.main.startSizeMultiplier);
+        }
         return list;
     }
+    // Reusable struct to avoid repeated zero-initialization
+    private static ParticleSystem.EmitParams SameScaleEmit = new();
     public static void NewParticle(Vector2 pos, float size, Vector2 velo = default, float randomizeFactor = 0, float lifeTime = 0.5f, int type = 0, Color color = default)
     {
         if (Instance == null)
@@ -38,33 +47,35 @@ public class ParticleManager : MonoBehaviour
         float rotation = type == ID.Fire ? 0 : Utils.RandFloat(360);
         if (color == default)
             color = type == ID.Bubble ? DefaultColor : Color.white;
-        ParticleSystem.EmitParams style = new()
+        SameScaleEmit = new()
         {
             position = pos,
             rotation = rotation,
             startColor = color,
             velocity = new Vector2(Utils.RandFloat(-1f, 1f), Utils.RandFloat(-1f, 1f)) * randomizeFactor + velo,
             startLifetime = lifeTime,
-            startSize = Instance.ParticleSystems[type].main.startSizeMultiplier * size * Utils.RandFloat(0.9f, 1.1f),
+            startSize = SizeCache[type] * size * Utils.RandFloat(0.9f, 1.1f),
         };
-        Instance.ParticleSystems[type].Emit(style, 1);
+        ParticleSystems[type].Emit(SameScaleEmit, 1);
     }
+    // Reusable struct, but different as this one modifies 3D size
+    private static ParticleSystem.EmitParams SeparateScaleEmit = new();
     public static void NewParticle(Vector2 pos, Vector2 size, Vector2 velo = default, float randomizeFactor = 0, float lifeTime = 0.5f, int type = 0, Color color = default, float rotation = 0)
     {
         if (Instance == null)
             return;
         if (color == default)
             color = type == ID.Bubble ? DefaultColor : Color.white;
-        ParticleSystem.EmitParams style = new()
+        SeparateScaleEmit = new()
         {
             position = pos,
             rotation = rotation,
             startColor = color,
             velocity = new Vector2(Utils.RandFloat(-1f, 1f), Utils.RandFloat(-1f, 1f)) * randomizeFactor + velo,
             startLifetime = lifeTime,
-            startSize3D = Instance.ParticleSystems[type].main.startSizeMultiplier * new Vector3(size.x, size.y, 1)
+            startSize3D = SizeCache[type] * new Vector3(size.x, size.y, 1)
         };
-        Instance.ParticleSystems[type].Emit(style, 1);
+        ParticleSystems[type].Emit(SeparateScaleEmit, 1);
     }
     public static void ForegroundLightning(Vector2 start, Vector2 end, Color c, float lifeMult = 0.6f, float whiteMult = 1.0f, float scaleX = 1.0f, float scaleY = 0.5f)
     {

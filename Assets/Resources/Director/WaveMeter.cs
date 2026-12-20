@@ -112,7 +112,8 @@ public class WaveMeter : MonoBehaviour
     public void UpdateSkullsRemaining()
     {
         SkullEnemiesActive = WaveDirector.SkullEnemiesActive > 0;
-        Utils.LerpSnap(SkullEnemyRemaining, new Vector2(BarLeftPosition().x, BarLeftPosition().y + (SkullEnemiesActive ? (Mathf.Sin(AnimationTimer * Mathf.Deg2Rad * 60) * 4 -200) : 0)), Utils.DeltaTimeLerpFactor(0.1f), 0.1f);
+        Utils.LerpSnap(SkullEnemyRemaining, new Vector2(BarLeftPosition().x, BarLeftPosition().y + (SkullEnemiesActive ? (Mathf.Sin(AnimationTimer * Mathf.Deg2Rad * 60) * 4 -200) : 0)), 
+            Utils.DeltaTimeLerpFactor(SkullEnemiesActive ? 0.1f : 0.05f), 0.1f);
         SkullEnemyRemainingText.text = WaveDirector.SkullEnemiesActive.ToString();
     }
     public void UpdateNextWaveButton()
