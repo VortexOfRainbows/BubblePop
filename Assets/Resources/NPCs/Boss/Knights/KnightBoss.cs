@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 public abstract class KnightBoss : Enemy
 {
+    public override float InfectionSpeedMultiplier() => 0.2f;
     public KnightBoss Partner1 { get; set; }
     public KnightBoss Partner2 { get; set; }
     public BossAura BossAura;
@@ -203,8 +203,17 @@ public abstract class KnightBoss : Enemy
             Second.transform.localScale = Parent.transform.localScale;
         }
     }
+    public virtual float AddedSpeedMultiplier()
+    {
+        if (DifficultyLevel == 3)
+            return 0.5f;
+        if (DifficultyLevel == 2)
+            return 0.1f;
+        return 0;
+    }
     public sealed override bool PreFixedUpdate()
     {
+        OtherSpeedBonus = AddedSpeedMultiplier();
         UpdateGhostOutlines(Border1, 0);
         UpdateGhostOutlines(Border2, 120);
         UpdateGhostOutlines(Border3, 240);

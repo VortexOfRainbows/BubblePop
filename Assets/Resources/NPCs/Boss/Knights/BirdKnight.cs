@@ -2,6 +2,14 @@ using UnityEngine;
 
 public class BirdKnight : KnightBoss
 {
+    public override float AddedSpeedMultiplier()
+    {
+        if (DifficultyLevel == 3)
+            return 0.5f;
+        if (DifficultyLevel == 2)
+            return 0.1f;
+        return 0;
+    }
     public override void ModifyInfectionShaderProperties(ref Color outlineColor, ref Color inlineColor, ref float inlineThreshold, ref float outlineSize, ref float additiveColorPower)
     {
         inlineThreshold = 0.05f;
