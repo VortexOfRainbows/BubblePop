@@ -63,6 +63,7 @@ public class BossPylon : WavePylon
                 Bosses = new GameObject[3] { EnemyID.BirdKnightBoss, EnemyID.HumanKnightBoss, EnemyID.EntKnightBoss };
             else
                 Bosses = new GameObject[3] { EnemyID.EntKnightBoss, EnemyID.HumanKnightBoss, EnemyID.BirdKnightBoss };
+            KnightBoss[] spawnedBosses = new KnightBoss[3];
             for (int i = 0; i < Bosses.Length; i++)
             {
                 KnightBoss boss = Enemy.Spawn(Bosses[i], pos + circularOffset, true) as KnightBoss;
@@ -70,7 +71,14 @@ public class BossPylon : WavePylon
                 boss.AssemblyTimer = -0.4f + -0.4f * j;
                 boss.WaitingTime = 1.2f + -0.3f * j;
                 circularOffset = circularOffset.RotatedBy(rad);
+                spawnedBosses[i] = boss;
             }
+            spawnedBosses[0].Partner1 = spawnedBosses[1];
+            spawnedBosses[0].Partner2 = spawnedBosses[2];
+            spawnedBosses[1].Partner1 = spawnedBosses[0];
+            spawnedBosses[1].Partner2 = spawnedBosses[2];
+            spawnedBosses[2].Partner1 = spawnedBosses[0];
+            spawnedBosses[2].Partner2 = spawnedBosses[1];
         }
         CameraFollowData = new CameraFollowData(transform.position, 20, 0.04f, 0.04f, 1);
     }

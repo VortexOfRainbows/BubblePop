@@ -50,7 +50,7 @@ Sounds Needed:
 
 Done: 	
 
-11/23/26 to 11/26/26 and 12/2/26 to 12/3/26 and 12/12/26 to 12/20/26
+11/23/26 to 11/26/26 and 12/2/26 to 12/3/26 and 12/12/26 to 12/21/26
 1. WIP Fencing Fowl boss
 	1. Just imported sprites and assembled.
 	2. Added attack 1 (charge attack), with a projectile release effect and red feather projectiles
@@ -70,11 +70,11 @@ Done:
 		1. This include a boss-bar type thing (pylon meter acts as boss health bar for now) and camera shifting near their requisite boss pylon
 	2. Added a (kinda) cool red particle aura for them, called "Boss Aura"
 	3. Added a ghostliness outline (not a shader)
+	4. Added an Animation for growing when other knights are killed: re-assembles and grows in size
 TODO:
-	4. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
+	5. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
 		1. For example, bird knight charge attack could now chain into multiple or potentially also release projectiles
 		2. Also attacks could get faster as other knights die, and can heal hp.
-	5. WIP Animation for growing when other knights are killed (maybe grow in size?)
 5. (FIX) Dialogue box is now visible in front of most other UI elements (specifically, powers)
 6. (FIX) Fix bug where looping was causing a buggy softlock
 7. WIP Stone tile by David (different from existing stone-brick tile)

@@ -49,6 +49,7 @@ MonoBehaviour:
   MySystem: {fileID: 991521221998641127}
   MyShadow: {fileID: 2967154288987756404}
   Size: {x: 3, y: 1}
+  ParticleScaler: {x: 0.1, y: 1}
 --- !u!1 &7132586608576372070
 GameObject:
   m_ObjectHideFlags: 0
@@ -4943,7 +4944,7 @@ ParticleSystemRenderer:
   m_NormalDirection: 1
   m_ShadowBias: 0
   m_RenderAlignment: 0
-  m_Pivot: {x: 0.5, y: -1, z: 0}
+  m_Pivot: {x: 0, y: -1, z: 0}
   m_Flip: {x: 0, y: 0, z: 0}
   m_EnableGPUInstancing: 1
   m_ApplyActiveColorSpace: 1

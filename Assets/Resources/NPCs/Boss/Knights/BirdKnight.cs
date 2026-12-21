@@ -34,7 +34,6 @@ public class BirdKnight : KnightBoss
     public Transform LanceHand;
     public Transform ClawHand;
     public CircleCollider2D LanceTip;
-    public int FeathersThrown = 0;
     public bool HasPlayedChargeSound = false;
     public bool CanFireFeathers = false;
     public const float AttackDelay = 100;
@@ -219,21 +218,21 @@ public class BirdKnight : KnightBoss
                 {
                     if(CanFireFeathers)
                     {
-                        int count = FeathersThrown + 2;
+                        int count = (int)AITimer2 + 2;
                         for (int i = 0; i < count; ++i)
                         {
                             Vector2 circular = ClawToPlayer.RotatedBy(Mathf.Lerp(-1, 1, (i + 0.5f) / count) * (10 + count * 10f) * Mathf.Deg2Rad);
-                            Projectile.NewProjectile<RedFeather>((Vector2)ClawHand.transform.position + circular * 0.75f, circular * (3f - FeathersThrown), 1, this, 1);
+                            Projectile.NewProjectile<RedFeather>((Vector2)ClawHand.transform.position + circular * 0.75f, circular * (3f - AITimer2), 1, this, 1);
                         }
                         AudioManager.PlaySound(SoundID.GolemShoot, ClawHand.transform.position, 1.5f, 1.5f);
                         CanFireFeathers = false;
                         RB.velocity += -toPlayer * (0.05f * count);
-                        ++FeathersThrown;
+                        ++AITimer2;
                     }
                 }
                 if (throwPercent > 1)
                 {
-                    if(FeathersThrown < 3)
+                    if(AITimer2 < 3)
                     {
                         AITimer = AttackDelay + FeatherThrowWindUpTime + 10;
                         CanFireFeathers = true;
@@ -258,7 +257,7 @@ public class BirdKnight : KnightBoss
             }
             else
             {
-                FeathersThrown = 0;
+                AITimer2 = 0;
                 CanFireFeathers = true;
                 DefaultMovement(moveDir);
             }
@@ -272,6 +271,7 @@ public class BirdKnight : KnightBoss
     }
     public override void OnKill()
     {
+        base.OnKill();
         if(GorePieces != null)
         {
             UpdateRendererColorToDefault(1);

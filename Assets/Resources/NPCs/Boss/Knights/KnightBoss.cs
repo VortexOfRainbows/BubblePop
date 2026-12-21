@@ -1,8 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 public abstract class KnightBoss : Enemy
 {
+    public KnightBoss Partner1 { get; set; }
+    public KnightBoss Partner2 { get; set; }
     public BossAura BossAura;
     public GameObject RedPartTemplate;
     public int BossesTotal => WaveDirector.BossEnemiesActive;
@@ -23,14 +26,24 @@ public abstract class KnightBoss : Enemy
     public bool HasScalingTeammateEffect { get; set; } = true;
     public int AIState = 0;
     public float AITimer = 0;
+    public float AITimer2 = 0;
+    public bool AwaitingGrowth { get; private set; } = false;
+    public const float HealthGrowth = 1.5f;
+    public const float HealthRestored = 0.75f;
+    public const float GrowSize = 1.175f;
+    public const float TimeToGrow = 0.75f;
+    public float LifeBeforeGrowth { get; private set; } = -1;
+    public float LifeAfterGrowth { get; private set; } = -1;
     public List<SpriteRenderer> Border1 { get; private set; } = new();
     public List<SpriteRenderer> Border2 { get; private set; } = new();
     public List<SpriteRenderer> Border3 { get; private set; } = new();
+    public float OriginalSizeMultiplier { get; private set; } = 1.25f;
     public override void OnSpawn()
     {
         base.OnSpawn();
         if(GorePieces != null && !IsDummy)
         {
+            OriginalSizeMultiplier = Mathf.Abs(Visual.transform.localScale.x);
             KnightPieces = new KnightPiece[GorePieces.Length];
             for (int i = 0; i < GorePieces.Length; i++)
             {
@@ -43,7 +56,8 @@ public abstract class KnightBoss : Enemy
                     releaseVelo.y *= -0.5f;
                 KnightPieces[i] = new KnightPiece(piece.position, groundPosition, releaseVelo)
                 {
-                    OriginalRotation = piece.localEulerAngles.z
+                    OriginalRotation = piece.localEulerAngles.z,
+                    OriginalLocalPosition = piece.localPosition
                 };
                 piece.position = KnightPieces[i].FallenPosition;
             }
@@ -54,6 +68,26 @@ public abstract class KnightBoss : Enemy
         InitializeSecondarySpriteArray(visualChildren, Border1);
         InitializeSecondarySpriteArray(visualChildren, Border2);
         InitializeSecondarySpriteArray(visualChildren, Border3);
+    }
+    public void ResetAssemblePositions()
+    {
+        KnightPieces = new KnightPiece[GorePieces.Length];
+        for (int i = 0; i < GorePieces.Length; i++)
+        {
+            Transform piece = GorePieces[i];
+            Vector2 toCenter = piece.position - transform.position;
+            Vector2 groundPosition = piece.transform.position;
+            Vector2 releaseVelo = toCenter * 4.0f + Utils.RandCircle(3);
+            if (releaseVelo.y < 0)
+                releaseVelo.y *= -0.5f;
+            KnightPieces[i] = new KnightPiece(piece.position, groundPosition, releaseVelo)
+            {
+                OriginalRotation = piece.localEulerAngles.z,
+                OriginalLocalPosition = piece.localPosition
+            };
+            piece.position = KnightPieces[i].FallenPosition;
+        }
+        originalPosition = transform.position;
     }
     public void InitializeSecondarySpriteArray(SpriteRenderer[] visualChildren, List<SpriteRenderer> theList)
     {
@@ -145,11 +179,20 @@ public abstract class KnightBoss : Enemy
             }
         }
     }
+    public void MovePieceToLocalPosition(float t)
+    {
+        for (int i = 0; i < GorePieces.Length; i++)
+        {
+            Transform piece = GorePieces[i];
+            KnightPiece p = KnightPieces[i];
+            piece.LerpLocalPosition(p.OriginalLocalPosition, t);
+        }
+    }
     public void UpdateGhostOutlines(List<SpriteRenderer> theList, float degreeOffset)
     {
         SpriteRenderer[] visualChildren = GetChildRenderers();
-        float lerpFactor = 0.1f - 0.01f * DifficultyLevel; //.09, .08, .07
-        Vector3 circular = new Vector2(0.1f * DifficultyLevel, 0).RotatedBy((World.GlobalTimeElapsedCounter * 180 + degreeOffset) * Mathf.Deg2Rad) - 4 * Time.fixedDeltaTime * RB.velocity;
+        float lerpFactor = 0.08f + 0.01f * DifficultyLevel; //.09, .1, .11
+        Vector3 circular = new Vector2(0.15f * DifficultyLevel, 0).RotatedBy((World.GlobalTimeElapsedCounter * 180 + degreeOffset) * Mathf.Deg2Rad) - 4 * Time.fixedDeltaTime * RB.velocity;
         for (int i = 0; i < visualChildren.Length; i++)
         {
             SpriteRenderer Parent = visualChildren[i];
@@ -165,9 +208,11 @@ public abstract class KnightBoss : Enemy
         UpdateGhostOutlines(Border1, 0);
         UpdateGhostOutlines(Border2, 120);
         UpdateGhostOutlines(Border3, 240);
-        if (AssemblyTimer >= 1.1f)
+        float StartAttackingAfter = AwaitingGrowth ? 1.02f : 1.1f;
+        if (AssemblyTimer >= StartAttackingAfter)
         {
-            //Debug.Log($"Boss: {gameObject.name}, Difficulty: {DifficultyLevel}".WithColor("#FF0045"));
+            if(AwaitingGrowth)
+                MyCollider.enabled = true;
             if (MyCollider.enabled)
             {
                 if(KnightBossesActiveWhenISpawnedIn == -1)
@@ -194,14 +239,20 @@ public abstract class KnightBoss : Enemy
         }
         else
         {
+            MyCollider.enabled = false;
             if (AssemblyTimer > 0 || WaveDirector.BossWaveActive) //replace this with some other parameter for whether to play the spawn animation
             {
                 if (LightningStrike && AssemblyTimer >= 0)
                 {
                     AudioManager.PlaySound(SoundID.PylonStart, transform.position, 1f, 2, 0);
                     Vector2 pos = MyShadow.position;
-                    Vector2 startPos = Main.CurrentPylon.Crystal.transform.position;
-                    ParticleManager.SummonLightningPylon(startPos, pos, Color.red, ParticleManager.ID.Line);
+                    if (!AwaitingGrowth)
+                    {
+                        Vector2 startPos = Main.CurrentPylon.Crystal.transform.position;
+                        ParticleManager.SummonLightningPylon(startPos, pos, Color.red, ParticleManager.ID.Line);
+                    }
+                    else
+                        pos = transform.position;
                     for (int i = 0; i < 5; ++i)
                     {
                         Vector2 pos2 = pos + new Vector2(0, 3.25f).RotatedBy(i * Utils.TwoPI / 3f) + Utils.RandCircle(1);
@@ -214,9 +265,23 @@ public abstract class KnightBoss : Enemy
                 {
                     WaitingTime -= Time.fixedDeltaTime * 0.5f;
                     AssemblyTimer = 0.4f;
+                    if(AwaitingGrowth)
+                    {
+                        float percent = 1 - WaitingTime / TimeToGrow;
+                        Vector2 original = new(OriginalSizeMultiplier * Utils.SignNoZero(Visual.transform.localScale.x), OriginalSizeMultiplier);
+                        Visual.transform.localScale = Vector2.Lerp(original, original * GrowSize, percent);
+                        Life = Mathf.Lerp(LifeBeforeGrowth, LifeAfterGrowth, percent);
+                    }
                 }
                 else if (AssemblyTimer > 0.5f && WaitingTime != -2)
                 {
+                    if (AwaitingGrowth)
+                    {
+                        Life = LifeAfterGrowth;
+                        OriginalSizeMultiplier *= GrowSize;
+                        Vector2 original = new(OriginalSizeMultiplier * Utils.SignNoZero(Visual.transform.localScale.x), OriginalSizeMultiplier);
+                        Visual.transform.localScale = original;
+                    }
                     WaitingTime = -2;
                     AudioManager.PlaySound(SoundID.Infect, transform.position, 1.5f, 0.5f);
                 }
@@ -226,23 +291,66 @@ public abstract class KnightBoss : Enemy
                 LightningStrike = true;
             }
             UpdateArmorPositions(Mathf.Clamp01(AssemblyTimer));
+
+            if(AwaitingGrowth) 
+            {
+                WaveDirector.BossHealthTotal += Life; //Normally this call is skipped if re-assembling, so we have to make sure it happens when re-animating
+                RB.velocity *= Inertia;
+                float finalizePiecePositionTime = 0.8f;
+                if(AssemblyTimer > finalizePiecePositionTime)
+                {
+                    float t2 = (AssemblyTimer - finalizePiecePositionTime) / (1 - finalizePiecePositionTime);
+                    MovePieceToLocalPosition(Mathf.Clamp01(t2));
+                }
+            }
         }
         return false;
     }
-    public override float HealthBarOffset => base.HealthBarOffset - 0.1f;
-    public override float HealthBarSizeModifier => base.HealthBarSizeModifier * 1.1f;
+    public override float HealthBarOffset => base.HealthBarOffset - 0.2f;
+    public override float HealthBarSizeModifier => base.HealthBarSizeModifier * 1.2f;
     public void OnPartnerDeath()
     {
-        Visual.transform.localScale *= 1.4f;
-        BossAura.ParticleScaler.x *= 3;
+        AssemblyTimer = 0f;
+        AITimer = 0;
+        AITimer2 = 0;
+        LightningStrike = true;
+        AwaitingGrowth = true;
+        WaitingTime = TimeToGrow;
+        RB.velocity *= 0.5f;
+        MaxLife *= HealthGrowth; 
+        LifeBeforeGrowth = Life;
+        LifeAfterGrowth = Mathf.Lerp(Life, MaxLife, HealthRestored);
+        ResetAssemblePositions();
+        UpdateArmorPositions(0);
+
+        BossAura.ParticleScaler.x *= 2f;
+        BossAura.Size *= GrowSize * 1.1f;
         BossAura.ForceUpdate();
 
-        Debug.Log($"Boss: {gameObject.name}, Grew!".WithColor("#FF0045"));
+        //Debug.Log($"Boss: {gameObject.name}, Grew!".WithColor("#FF0045"));
+    }
+    public override void OnKill()
+    {
+        if (Partner1 != null)
+            ParticleManager.SummonLightningPylon(transform.position, Partner1.transform.position, Color.red, ParticleManager.ID.Line);
+        if (Partner2 != null)
+            ParticleManager.SummonLightningPylon(transform.position, Partner2.transform.position, Color.red, ParticleManager.ID.Line);
+        Vector2 pos = transform.position;
+        float sizeMult = (1 + 0.1f * DifficultyLevel);
+        float size = 3f * sizeMult;
+        for (int i = 0; i < 5; ++i)
+        {
+            Vector2 pos2 = pos + new Vector2(0, size).RotatedBy(i * Utils.TwoPI / 3f) + Utils.RandCircle(1);
+            ParticleManager.SummonLightningPylon2(transform.position, pos2, Color.red, Utils.RandFloat(1.0f, 1.25f), scaleX: 1.5f, scaleY: 0.25f, particleColor: Color.red);
+        }
+        for (int i = 0; i < 20; ++i)
+            ParticleManager.NewParticle(pos + Utils.RandCircle(0.2f), 0.8f * sizeMult, Utils.RandCircle(3, 9) * sizeMult, 0.1f, Utils.RandFloat(1.1f, 1.7f), ParticleManager.ID.Trail, Color.red);
     }
 }
 public class KnightPiece
 {
     public float OriginalRotation;
+    public Vector2 OriginalLocalPosition;
     public Vector2 OriginalPosition;
     public Vector2 FallenPosition;
     public Vector2 Velocity;

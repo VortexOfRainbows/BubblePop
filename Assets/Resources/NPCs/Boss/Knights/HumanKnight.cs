@@ -163,7 +163,7 @@ public class HumanKnight : KnightBoss
                         RB.velocity += (MoveSpeed * Mathf.Sin(Mathf.PI * swingPercent) * 5f) * 1.5f * moveDir;
                         if (SwordTrail == null && swingPercent < 0.5f && swingPercent > 0.2f)
                         {
-                            AudioManager.PlaySound(SoundID.Teleport, transform.position, 0.5f, .5f); //Placeholder for sword swing sound
+                            AudioManager.PlaySound(SoundID.Teleport, transform.position, 1.5f, .5f); //Placeholder for sword swing sound
                             SwordTrail = SpecialTrail.NewTrail(SwordTip, Color.red, .5f, .5f, 0.2f, true, orderInLayer: LayerHelper.Enemy - 1);
                         }
                         if (AITimer % 3 == 0 && swingPercent > 0.5f)
@@ -308,6 +308,7 @@ public class HumanKnight : KnightBoss
     }
     public override void OnKill()
     {
+        base.OnKill();
         if (GorePieces != null)
         {
             UpdateRendererColorToDefault(1);
