@@ -56,6 +56,10 @@ Done:
 	2. Added attack 1 (charge attack), with a projectile release effect and red feather projectiles
 	3. Added attack 2 (shotgun attack)
 	4. Projectiles release direction remains the same when momentum is changed by outside forces or walls
+	5. Difficulty Modifiers:
+		1. Chains multiple lance attacks as teammates die 1 -> 2 -> 3
+		2. Releases more feathers from charge AOE, final 3 -> 5 -> 14
+		3. Feather Throw does additional bursts with more feathers per burst 3 -> 5 -> 7 (feather count is burst + 2)
 2. WIP Human Knight boss
 	1. Animations (basic skeleton implementation) + compendium, add plume animations
 	2. Added Attack1: Big Sword Slash

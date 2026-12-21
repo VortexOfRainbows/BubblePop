@@ -155,6 +155,8 @@ public class BirdKnight : KnightBoss
 
                 if (chargePercent >= 1f) 
                 {
+                    if(AITimer2 >= 0)
+                        AITimer2 = -DifficultyLevel;
                     AITimer = -110;
                     RB.velocity *= 0.5f;
                     RB.velocity += 24 * toPlayer.normalized;
@@ -194,10 +196,29 @@ public class BirdKnight : KnightBoss
                 if (AITimer == -1)
                 {
                     Vector2 norm = LockedInMoveDirection.normalized;
-                    for (int i = -1; i <= 1; ++i)
-                        Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (norm * 3).RotatedBy(Mathf.PI * i * 0.15f), 1, this, 1);
-                    AITimer = 0;
-                    AIState = 1;
+                    if(DifficultyLevel != 3)
+                    {
+                        int count = DifficultyLevel == 1 ? 1 : 2;
+                        for (int i = -count; i <= count; ++i)
+                            Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (norm * 3).RotatedBy(Mathf.PI * i * 0.15f), 1, this, 1);
+                    }
+                    else
+                    {
+                        int count = 14;
+                        for (int i = 0; i < count; ++i)
+                            Projectile.NewProjectile<RedFeather>(LanceTip.bounds.center, (norm * 3).RotatedBy(Utils.TwoPI * i / count), 1, this, 1);
+                    }
+                    if (AITimer2 < -1) //Do additional charge at higher difficulty level
+                    {
+                        AITimer = AttackDelay + 1;
+                        AITimer2++;
+                    }
+                    else //Go to alternate attack
+                    {
+                        AITimer = 0;
+                        AITimer2 = 0;
+                        AIState = 1;
+                    }
                 }
                 UpdateDirection(RB.velocity.x);
             }
@@ -218,11 +239,12 @@ public class BirdKnight : KnightBoss
                 {
                     if(CanFireFeathers)
                     {
+                        float speed = DifficultyLevel * 2 + 1;
                         int count = (int)AITimer2 + 2;
                         for (int i = 0; i < count; ++i)
                         {
                             Vector2 circular = ClawToPlayer.RotatedBy(Mathf.Lerp(-1, 1, (i + 0.5f) / count) * (10 + count * 10f) * Mathf.Deg2Rad);
-                            Projectile.NewProjectile<RedFeather>((Vector2)ClawHand.transform.position + circular * 0.75f, circular * (3f - AITimer2), 1, this, 1);
+                            Projectile.NewProjectile<RedFeather>((Vector2)ClawHand.transform.position + circular * 0.75f, circular * (speed - AITimer2), 1, this, 1);
                         }
                         AudioManager.PlaySound(SoundID.GolemShoot, ClawHand.transform.position, 1.5f, 1.5f);
                         CanFireFeathers = false;
@@ -232,7 +254,8 @@ public class BirdKnight : KnightBoss
                 }
                 if (throwPercent > 1)
                 {
-                    if(AITimer2 < 3)
+                    int totalFeathers = DifficultyLevel * 2 + 1;
+                    if(AITimer2 < totalFeathers)
                     {
                         AITimer = AttackDelay + FeatherThrowWindUpTime + 10;
                         CanFireFeathers = true;
@@ -240,6 +263,7 @@ public class BirdKnight : KnightBoss
                     else if(throwPercent > 1.5f)
                     {
                         AITimer = 0;
+                        AITimer2 = 0;
                         AIState = 0;
                         RB.velocity *= 0.1f;
                         RB.velocity += toPlayer * 0.1f;
