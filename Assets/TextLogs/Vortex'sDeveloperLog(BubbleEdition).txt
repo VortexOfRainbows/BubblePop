@@ -64,6 +64,12 @@ Done:
 	1. Animations (basic skeleton implementation) + compendium, add plume animations
 	2. Added Attack1: Big Sword Slash
 	3. Added Attack2: Shield bash, runs at you with shield and gains defense, NEEDS: Defense buff icon
+	4. Difficulty Modifier:
+		1. Speed 0.125 -> 0.175 -> 0.225
+		2. Bullet density ~15 -> ~20 -> ~30, Velocity 8 -> 10 -> 12
+		3. Shield Defense 1 -> 2 -> 3
+		4. Shield Bash Acceleration Rate .4 -> .8 -> 1.2, Acceleration max 0 -> 2 -> 4
+		5. When both teammates are dead, attack cooldown is further reduced
 3. WIP Ent Knight Boss
 	1. Import assets and assemble for primitive animations, add plume animations + compendium
 	2. Added Attack1: Throws hammers that bounce and release waves of bullets, similar to the snow golem snow balls

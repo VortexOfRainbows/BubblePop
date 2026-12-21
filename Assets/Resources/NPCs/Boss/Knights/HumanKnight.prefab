@@ -1970,12 +1970,11 @@ MonoBehaviour:
   - {fileID: 1913595508627717148}
   - {fileID: 3915008536925740970}
   - {fileID: 4929748319251106743}
-  AssemblyTimer: -1
   originalPosition: {x: 0, y: 0}
   LightningStrike: 0
-  HasScalingTeammateEffect: 1
   AIState: 0
   AITimer: 0
+  AITimer2: 0
   LeftLeg: {fileID: 8607249544806444264}
   RightLeg: {fileID: 3525919419955731433}
   Body: {fileID: 80021257202690636}
@@ -2256,6 +2255,7 @@ GameObject:
   - component: {fileID: 5254284663248465949}
   - component: {fileID: 4026761062448212329}
   - component: {fileID: 2548689050175472621}
+  - component: {fileID: 3338996134309500137}
   m_Layer: 9
   m_Name: SwordHitbox
   m_TagString: Enemy
@@ -2383,6 +2383,41 @@ CircleCollider2D:
   m_Offset: {x: -1.02, y: -0.5475}
   serializedVersion: 2
   m_Radius: 0.175
+--- !u!58 &3338996134309500137
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8595967426016571825}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.4, y: 0.2}
+  serializedVersion: 2
+  m_Radius: 0.5
 --- !u!1001 &417566542953024291
 PrefabInstance:
   m_ObjectHideFlags: 0

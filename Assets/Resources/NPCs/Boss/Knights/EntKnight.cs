@@ -356,7 +356,7 @@ public class EntKnight : KnightBoss
             for (int i = 0; i < count; ++i)
                 Projectile.NewProjectile<Bullet>(transform.position, new Vector2(0, 6 + j * 1).RotatedBy(Utils.TwoPI * i / count), 1, this);
         }
-        if(DifficultyLevel == 3)
+        if(Partner1 == null && Partner2 == null && DifficultyLevel == 3)
         {
             int count = 10;
             for (int i = 0; i < count; ++i)

@@ -14,7 +14,7 @@ public class HumanKnight : KnightBoss
         offset.x += 0.725f;
         offset.y -= 1.05f;
     }
-    public override float MoveSpeed => 0.125f;
+    public override float MoveSpeed => 0.075f + DifficultyLevel * 0.05f;
     public override float Inertia => 0.95f;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
@@ -36,7 +36,6 @@ public class HumanKnight : KnightBoss
     public Transform SwordTip;
     public bool HasPlayedChargeSound = false;
     public BoxCollider2D ShieldHitbox;
-    //public float AITimer2 = 0;
     public void UpdateDirection(float i)
     {
         i = i >= 0 ? 1 : -1;
@@ -166,11 +165,13 @@ public class HumanKnight : KnightBoss
                             AudioManager.PlaySound(SoundID.Teleport, transform.position, 1.5f, .5f); //Placeholder for sword swing sound
                             SwordTrail = SpecialTrail.NewTrail(SwordTip, Color.red, .5f, .5f, 0.2f, true, orderInLayer: LayerHelper.Enemy - 1);
                         }
-                        if (AITimer % 3 == 0 && swingPercent > 0.5f)
+                        int bulletInterval = 5 - DifficultyLevel;
+                        if (AITimer % bulletInterval == 0 && swingPercent > 0.5f)
                         {
                             //AudioManager.PlaySound(SoundID.GolemShoot, SwordTip.transform.position, 1, 2);
                             float dir = Utils.SignNoZero(Visual.transform.localScale.x);
-                            Vector2 away = new Vector2(-8 * dir, 0).RotatedBy(SwordArm.transform.localEulerAngles.z * Mathf.Deg2Rad * dir);
+                            float velocity = DifficultyLevel * 2 + 6;
+                            Vector2 away = new Vector2(-velocity * dir, 0).RotatedBy(SwordArm.transform.localEulerAngles.z * Mathf.Deg2Rad * dir);
                             Projectile.NewProjectile<Bullet>(SwordTip.transform.position, away, 1, this, 1, 1, 0, 0, 1, 2.1f * dir);
                         }
                     }
@@ -180,7 +181,10 @@ public class HumanKnight : KnightBoss
                         UpdateDirection(RB.velocity.x);
                     if (swingPercent > 1.1f)
                     {
-                        AITimer = -100;
+                        if (DifficultyLevel == 3)
+                            AITimer = -30;
+                        else
+                            AITimer = -100;
                     }
                     if (swingPercent > .95f && SwordTrail != null)
                     {
@@ -203,6 +207,7 @@ public class HumanKnight : KnightBoss
                 }
                 else
                 {
+                    AITimer2 = 0;
                     SetAnimationDefaults(0.05f);
                     DefaultMovement(moveDir);
                 }
@@ -220,14 +225,17 @@ public class HumanKnight : KnightBoss
                 if(toPlayerMagnitude > 12) //if my attack has not started and the player is far away, switch to shield bash state (to get closer to player)
                 {
                     AITimer = -100;
+                    AITimer2 = 0;
                     AIState = 1;
                 }
             }
         }
-        else if(AIState == 1)
+        else if(AIState == 1) //Shield Bash
         {
             if (toPlayerMagnitude > 10 || AITimer > 0)
             {
+                AITimer2 += 0.4f * DifficultyLevel * Time.fixedDeltaTime;
+                AITimer2 = Mathf.Clamp(AITimer2, 0, DifficultyLevel * 2 - 2);
                 if (AITimer > 20)
                 {
                     float windUpPercent = (AITimer - 20) / 40f;
@@ -235,7 +243,7 @@ public class HumanKnight : KnightBoss
                     RB.velocity *= Inertia;
                     if(swingPercent > 0)
                     {
-                        RB.velocity += MoveSpeed * Mathf.Clamp01(swingPercent) * 3f * moveDir;
+                        RB.velocity += MoveSpeed * Mathf.Clamp01(swingPercent) * (3f + AITimer2) * moveDir;
                         //spawn particles while charging
                         BoxCollider2D c2D = ShieldHitbox;
                         Vector2 size = c2D.size;
@@ -259,7 +267,7 @@ public class HumanKnight : KnightBoss
                     }
                     else
                     {
-                        DefenseStacks = 2;
+                        DefenseStacks = DifficultyLevel;
                     }
                     UpdateDirection(RB.velocity.x);
                     SetAnimationDefaults(1);
@@ -292,6 +300,7 @@ public class HumanKnight : KnightBoss
             }
             else
             {
+                AITimer2 = 0;
                 DefenseStacks = 0;
                 if (AITimer < 0)
                     AITimer++;
