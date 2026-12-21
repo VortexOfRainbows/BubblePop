@@ -87,6 +87,6 @@ public class BossPylon : WavePylon
     }
     public override void OnActivation()
     {
-        WaveDirector.StartBossWave();
+        WaveDirector.StartBossWave(this);
     }
 }

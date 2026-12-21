@@ -310,27 +310,28 @@ public static class WaveDirector
             }
         }
     }
-    private static void WaveStartSetup()
+    private static void WaveStartSetup(WavePylon currentPylon)
     {
-        if (!Main.CurrentPylon.WaveActive)
-            Main.CurrentPylon.Enable();
+        Main.SetClosestPylon(currentPylon);
+        if (!currentPylon.WaveActive)
+            currentPylon.Enable();
         WaitingForCardDraw = false;
         Main.FirstWaveStarted = true;
         //Hide all topbar menus
         ChoicePowerMenu.Hide = PowerUpCheatUI.CrucibleInstance.Hide = PowerUpCheatUI.ShardInstance.Hide = true;
     }
-    public static void StartCardWave()
+    public static void StartCardWave(WavePylon pylon)
     {
-        WaveStartSetup();
+        WaveStartSetup(pylon);
         if (PlayerData.PauseDuringCardSelect)
             Main.PauseGame();
         CardManager.DrawCards();
         //Start wave is not called as it awaits card pick to start
         //StartWave()
     }
-    public static void StartBossWave()
+    public static void StartBossWave(WavePylon pylon)
     {
-        WaveStartSetup();
+        WaveStartSetup(pylon);
         WaveDirector.BossWaveActive = true;
         StartWave();
     }

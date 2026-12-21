@@ -78,6 +78,7 @@ Transform:
   - {fileID: 7571371381197397344}
   - {fileID: 8350196309870451062}
   - {fileID: 5184012038674163143}
+  - {fileID: 5349494808648009578}
   m_Father: {fileID: 1313043421990552362}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!210 &3940406157783522169
@@ -331,6 +332,50 @@ SortingGroup:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -2
+  m_SortAtRoot: 0
+--- !u!1 &1294846014427206972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5349494808648009578}
+  - component: {fileID: 3515603368754543319}
+  m_Layer: 9
+  m_Name: RedGroup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5349494808648009578
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1294846014427206972}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5373002705455971164}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &3515603368754543319
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1294846014427206972}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -50
   m_SortAtRoot: 0
 --- !u!1 &1896102651120253251
 GameObject:
@@ -628,6 +673,7 @@ MonoBehaviour:
   MyWorldCollider: {fileID: 4880290658008798335}
   MyShadow: {fileID: 5302205185412049246}
   AlreadyDead: 0
+  RedPartTemplate: {fileID: 5948082202818804714, guid: 9ba4d592d2318414e8a22780ad04dd3b, type: 3}
   GorePieces:
   - {fileID: 6365088137416176101}
   - {fileID: 3019719074587353805}
@@ -641,6 +687,7 @@ MonoBehaviour:
   HasScalingTeammateEffect: 1
   AIState: 0
   AITimer: 0
+  SecondarySprites: []
   Plume: {fileID: 5698081878312667842}
   AITimer2: 0
   AccelerationTimer: 0

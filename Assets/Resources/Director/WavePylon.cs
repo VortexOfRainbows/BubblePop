@@ -27,7 +27,7 @@ public class WavePylon : PylonBase
                 sound = AudioManager.PlaySound(SoundID.PylonDrone, transform.position, 1f, 1, 0);
         if (!Complete)
         {
-            if (PlayersNearby || WaveActive)
+            if (PlayersNearby || WaveActive || (this is BossPylon bp && bp.AutoActivateTimer > 0))
                 ActiveAnim();
             else
                 DisableAnimation();
@@ -228,6 +228,6 @@ public class WavePylon : PylonBase
     }
     public override void OnActivation()
     {
-        WaveDirector.StartCardWave();
+        WaveDirector.StartCardWave(this);
     }
 }

@@ -1,8 +1,11 @@
+using Steamworks;
+using System.Collections.Generic;
 using UnityEngine;
 using static UnityEditor.PlayerSettings;
 
 public abstract class KnightBoss : Enemy
 {
+    public GameObject RedPartTemplate;
     public int BossesTotal => WaveDirector.BossEnemiesActive;
     public int KnightBossesActiveWhenISpawnedIn { get; private set; } = 1;
     /// <summary>
@@ -20,6 +23,9 @@ public abstract class KnightBoss : Enemy
     public bool HasScalingTeammateEffect = true;
     public int AIState = 0;
     public float AITimer = 0;
+    public List<SpriteRenderer> Border1 { get; private set; } = new();
+    public List<SpriteRenderer> Border2 { get; private set; } = new();
+    public List<SpriteRenderer> Border3 { get; private set; } = new();
     public override void OnSpawn()
     {
         base.OnSpawn();
@@ -44,6 +50,37 @@ public abstract class KnightBoss : Enemy
             originalPosition = transform.position;
         }
         MyCollider.enabled = false;
+        SpriteRenderer[] visualChildren = GetChildRenderers();
+        InitializeSecondarySpriteArray(visualChildren, Border1);
+        InitializeSecondarySpriteArray(visualChildren, Border2);
+        InitializeSecondarySpriteArray(visualChildren, Border3);
+    }
+    public void InitializeSecondarySpriteArray(SpriteRenderer[] visualChildren, List<SpriteRenderer> theList)
+    {
+        Transform redGroupParent = Visual.transform.GetChild(Visual.transform.childCount - 1);
+        foreach (SpriteRenderer visualChild in visualChildren)
+        {
+            var srcTransform = visualChild.transform;
+            SpriteRenderer r = Instantiate(
+                RedPartTemplate,
+                srcTransform.position,
+                srcTransform.rotation,
+                redGroupParent
+            ).GetComponent<SpriteRenderer>();
+
+#if UNITY_EDITOR
+            r.name = visualChild.name + "Red";
+#endif
+
+            r.sprite = visualChild.sprite;
+            r.transform.localScale = srcTransform.localScale;
+            r.color = Color.red;
+            r.flipX = visualChild.flipX;
+            r.flipY = visualChild.flipY;
+            r.material = Main.TextureAssets.AdditiveShader;
+
+            theList.Add(r);
+        }
     }
     public void UpdateArmorPositions(float t)
     {
@@ -108,9 +145,26 @@ public abstract class KnightBoss : Enemy
             }
         }
     }
+    public void UpdateGhostOutlines(List<SpriteRenderer> theList, float degreeOffset)
+    {
+        SpriteRenderer[] visualChildren = GetChildRenderers();
+        Vector3 circular = new Vector2(0.15f, 0).RotatedBy((World.GlobalTimeElapsedCounter * 180 + degreeOffset) * Mathf.Deg2Rad) - RB.velocity * Time.fixedDeltaTime * 4;
+        for (int i = 0; i < visualChildren.Length; i++)
+        {
+            SpriteRenderer Parent = visualChildren[i];
+            SpriteRenderer Second = theList[i];
+            Parent.transform.GetPositionAndRotation(out Vector3 pos, out Quaternion rot);
+            pos += circular;
+            Second.transform.SetPositionAndRotation(Vector2.Lerp(Second.transform.position, pos, 0.075f), rot);
+            Second.transform.localScale = Parent.transform.localScale;
+        }
+    }
     public sealed override bool PreFixedUpdate()
     {
-        if(AssemblyTimer >= 1.1f)
+        UpdateGhostOutlines(Border1, 0);
+        UpdateGhostOutlines(Border2, 120);
+        UpdateGhostOutlines(Border3, 240);
+        if (AssemblyTimer >= 1.1f)
         {
             if (MyCollider.enabled)
                 return true;

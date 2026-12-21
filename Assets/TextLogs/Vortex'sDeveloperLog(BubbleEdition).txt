@@ -70,7 +70,7 @@ Done:
 		1. This include a boss-bar type thing (pylon meter acts as boss health bar for now) and camera shifting near their requisite boss pylon
 	2. Added a (kinda) cool red particle aura for them, called "Boss Aura"
 TODO:
-	3. Maybe also red shaders to showcase their ghostliness? 
+	3. WIP ghostliness outline (not a shader)
 	4. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
 		1. For example, bird knight charge attack could now chain into multiple or potentially also release projectiles
 		2. Also attacks could get faster as other knights die, and can heal hp.
