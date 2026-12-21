@@ -673,6 +673,7 @@ MonoBehaviour:
   MyWorldCollider: {fileID: 4880290658008798335}
   MyShadow: {fileID: 5302205185412049246}
   AlreadyDead: 0
+  BossAura: {fileID: 4383116980653991441}
   RedPartTemplate: {fileID: 5948082202818804714, guid: 9ba4d592d2318414e8a22780ad04dd3b, type: 3}
   GorePieces:
   - {fileID: 6365088137416176101}
@@ -687,7 +688,6 @@ MonoBehaviour:
   HasScalingTeammateEffect: 1
   AIState: 0
   AITimer: 0
-  SecondarySprites: []
   Plume: {fileID: 5698081878312667842}
   AITimer2: 0
   AccelerationTimer: 0
@@ -2071,6 +2071,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3305373210209424923, guid: 54e6beb3d7d2b7e43999daa02881e78a, type: 3}
   m_PrefabInstance: {fileID: 540838946580311053}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4383116980653991441 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -4948744040137848292, guid: 54e6beb3d7d2b7e43999daa02881e78a, type: 3}
+  m_PrefabInstance: {fileID: 540838946580311053}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d481e8dc4a36cc34f8d064e8a014a3bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &7720939158520174177
 PrefabInstance:
   m_ObjectHideFlags: 0

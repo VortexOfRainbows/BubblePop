@@ -42,7 +42,7 @@ public class EntKnight : KnightBoss
     public void UpdateDirection(float i)
     {
         i = i >= 0 ? 1 : -1;
-        Visual.transform.localScale = new Vector3(i * 1.45f, 1.45f, 1);
+        Visual.transform.localScale = new Vector3(i * Mathf.Abs(Visual.transform.localScale.x), Visual.transform.localScale.y, 1);
     }
     public void DefaultMovement(Vector2 toTarget)
     {
@@ -258,7 +258,7 @@ public class EntKnight : KnightBoss
                         Vector2 velo = hammerToPlayer * 8;
                         Vector2 targetPos = (Vector2)Hammer.transform.position + velo;
                         Projectile.NewProjectile<HammerThrow>(Hammer.transform.position, velo, 1, this,
-                            targetPos.x, targetPos.y, Hammer.transform.eulerAngles.z, Utils.SignNoZero(Visual.transform.localScale.x), 3);
+                            targetPos.x, targetPos.y, Hammer.transform.eulerAngles.z, Utils.SignNoZero(Visual.transform.localScale.x), 3, Mathf.Abs(Visual.transform.localScale.x));
                         HammerExpendedTimer = 0;
                         RB.velocity -= toPlayer * 0.5f;
                         AudioManager.PlaySound(SoundID.Teleport, transform.position, 1f, 1.2f);

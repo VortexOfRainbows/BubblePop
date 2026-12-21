@@ -1,26 +1,26 @@
-using Steamworks;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 public abstract class KnightBoss : Enemy
 {
+    public BossAura BossAura;
     public GameObject RedPartTemplate;
     public int BossesTotal => WaveDirector.BossEnemiesActive;
-    public int KnightBossesActiveWhenISpawnedIn { get; private set; } = 1;
+    public int KnightBossesActiveWhenISpawnedIn { get; private set; } = -1;
     /// <summary>
     /// Number 1, 2, or 3 based on how hard the boss is supposed to be given the amount of currently alive knights/bosses.
     /// </summary>
     public int DifficultyLevel => HasScalingTeammateEffect ? 
-        Mathf.Clamp(4 - BossesTotal, 1, Mathf.Min(3, KnightBossesActiveWhenISpawnedIn)) :
+        Mathf.Clamp(4 - BossesTotal, 1, Mathf.Clamp(KnightBossesActiveWhenISpawnedIn, 1, 3)) :
         1; //Potentially make this influences by skull enemy status in the future?
+    public int PrevDifficulty { get; private set; } = 1;
     public Transform[] GorePieces;
     public KnightPiece[] KnightPieces;
-    public float AssemblyTimer = -2.5f;
+    public float AssemblyTimer { get; set; } = -2.5f;
     public float WaitingTime { get; set; } = 0;
     public Vector2 originalPosition = Vector2.zero;
     public bool LightningStrike = false;
-    public bool HasScalingTeammateEffect = true;
+    public bool HasScalingTeammateEffect { get; set; } = true;
     public int AIState = 0;
     public float AITimer = 0;
     public List<SpriteRenderer> Border1 { get; private set; } = new();
@@ -148,14 +148,15 @@ public abstract class KnightBoss : Enemy
     public void UpdateGhostOutlines(List<SpriteRenderer> theList, float degreeOffset)
     {
         SpriteRenderer[] visualChildren = GetChildRenderers();
-        Vector3 circular = new Vector2(0.15f, 0).RotatedBy((World.GlobalTimeElapsedCounter * 180 + degreeOffset) * Mathf.Deg2Rad) - RB.velocity * Time.fixedDeltaTime * 4;
+        float lerpFactor = 0.1f - 0.01f * DifficultyLevel; //.09, .08, .07
+        Vector3 circular = new Vector2(0.1f * DifficultyLevel, 0).RotatedBy((World.GlobalTimeElapsedCounter * 180 + degreeOffset) * Mathf.Deg2Rad) - 4 * Time.fixedDeltaTime * RB.velocity;
         for (int i = 0; i < visualChildren.Length; i++)
         {
             SpriteRenderer Parent = visualChildren[i];
             SpriteRenderer Second = theList[i];
             Parent.transform.GetPositionAndRotation(out Vector3 pos, out Quaternion rot);
             pos += circular;
-            Second.transform.SetPositionAndRotation(Vector2.Lerp(Second.transform.position, pos, 0.075f), rot);
+            Second.transform.SetPositionAndRotation(Vector2.Lerp(Second.transform.position, pos, lerpFactor), rot);
             Second.transform.localScale = Parent.transform.localScale;
         }
     }
@@ -166,8 +167,18 @@ public abstract class KnightBoss : Enemy
         UpdateGhostOutlines(Border3, 240);
         if (AssemblyTimer >= 1.1f)
         {
+            //Debug.Log($"Boss: {gameObject.name}, Difficulty: {DifficultyLevel}".WithColor("#FF0045"));
             if (MyCollider.enabled)
+            {
+                if(KnightBossesActiveWhenISpawnedIn == -1)
+                    KnightBossesActiveWhenISpawnedIn = BossesTotal;
+                if(PrevDifficulty < DifficultyLevel)
+                {
+                    OnPartnerDeath();
+                    PrevDifficulty = DifficultyLevel;
+                }
                 return true;
+            }
             if (WaveDirector.BossEnemiesActive >= 3 || !IsBoss)
             {
                 AssemblyTimer += Time.fixedDeltaTime;
@@ -185,7 +196,6 @@ public abstract class KnightBoss : Enemy
         {
             if (AssemblyTimer > 0 || WaveDirector.BossWaveActive) //replace this with some other parameter for whether to play the spawn animation
             {
-                KnightBossesActiveWhenISpawnedIn = BossesTotal;
                 if (LightningStrike && AssemblyTimer >= 0)
                 {
                     AudioManager.PlaySound(SoundID.PylonStart, transform.position, 1f, 2, 0);
@@ -221,6 +231,14 @@ public abstract class KnightBoss : Enemy
     }
     public override float HealthBarOffset => base.HealthBarOffset - 0.1f;
     public override float HealthBarSizeModifier => base.HealthBarSizeModifier * 1.1f;
+    public void OnPartnerDeath()
+    {
+        Visual.transform.localScale *= 1.4f;
+        BossAura.ParticleScaler.x *= 3;
+        BossAura.ForceUpdate();
+
+        Debug.Log($"Boss: {gameObject.name}, Grew!".WithColor("#FF0045"));
+    }
 }
 public class KnightPiece
 {

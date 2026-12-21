@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+
 public class HammerThrow : Projectile
 {
     public Vector2 Destination = Vector2.zero;
@@ -21,7 +20,8 @@ public class HammerThrow : Projectile
         Friendly = Hostile = false;
         startPos = transform.position;
         timer = 0;
-        transform.localScale = new Vector3(1.45f * Data[3], 1.45f, 1f); //This is the size of the ent multiplier rn?
+        float scale = Data[5];
+        transform.localScale = new Vector3(scale * Data[3], scale, 1f); 
         transform.SetLocalEulerZ(Data[2]);
         Destination = new(Data1, Data2);
         HeightMult = .4f + BounceNumber * 0.1f;
@@ -80,7 +80,7 @@ public class HammerThrow : Projectile
                 velocity = Vector2.Lerp(velocity, toTarget, 0.5f).normalized * velocity.magnitude;
             }
             Vector2 targetPos = (Vector2)transform.position + velocity;
-            NewProjectile<HammerThrow>(transform.position, velocity, 1, EnemyOwner, targetPos.x, targetPos.y, transform.localEulerAngles.z, Dir, BounceNumber - 1);
+            NewProjectile<HammerThrow>(transform.position, velocity, 1, EnemyOwner, targetPos.x, targetPos.y, transform.localEulerAngles.z, Dir, BounceNumber - 1, Data[5]);
 
             AudioManager.PlaySound(SoundID.BathBombBurst, transform.position, 0.5f, 0.9f - BounceNumber * 0.1f);
             for (int i = 0; i < 20; ++i)

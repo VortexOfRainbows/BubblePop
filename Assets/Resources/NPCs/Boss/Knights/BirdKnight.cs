@@ -28,7 +28,7 @@ public class BirdKnight : KnightBoss
     public void UpdateDirection(float i)
     {
         i = i >= 0 ? 1 : -1;
-        Visual.transform.localScale = new Vector3(i * 1.25f, 1.25f, 1);
+        Visual.transform.localScale = new Vector3(i * Mathf.Abs(Visual.transform.localScale.x), Visual.transform.localScale.y, 1);
     }
     public Transform Feather;
     public Transform LanceHand;
