@@ -47,15 +47,12 @@ public class ParticleManager : MonoBehaviour
         float rotation = type == ID.Fire ? 0 : Utils.RandFloat(360);
         if (color == default)
             color = type == ID.Bubble ? DefaultColor : Color.white;
-        SameScaleEmit = new()
-        {
-            position = pos,
-            rotation = rotation,
-            startColor = color,
-            velocity = new Vector2(Utils.RandFloat(-1f, 1f), Utils.RandFloat(-1f, 1f)) * randomizeFactor + velo,
-            startLifetime = lifeTime,
-            startSize = SizeCache[type] * size * Utils.RandFloat(0.9f, 1.1f),
-        };
+        SameScaleEmit.position = pos;
+        SameScaleEmit.rotation = rotation;
+        SameScaleEmit.startColor = color;
+        SameScaleEmit.velocity = new Vector2(Utils.RandFloat(-1f, 1f), Utils.RandFloat(-1f, 1f)) * randomizeFactor + velo;
+        SameScaleEmit.startLifetime = lifeTime;
+        SameScaleEmit.startSize = SizeCache[type] * size * Utils.RandFloat(0.9f, 1.1f);
         ParticleSystems[type].Emit(SameScaleEmit, 1);
     }
     // Reusable struct, but different as this one modifies 3D size
@@ -66,15 +63,12 @@ public class ParticleManager : MonoBehaviour
             return;
         if (color == default)
             color = type == ID.Bubble ? DefaultColor : Color.white;
-        SeparateScaleEmit = new()
-        {
-            position = pos,
-            rotation = rotation,
-            startColor = color,
-            velocity = new Vector2(Utils.RandFloat(-1f, 1f), Utils.RandFloat(-1f, 1f)) * randomizeFactor + velo,
-            startLifetime = lifeTime,
-            startSize3D = SizeCache[type] * new Vector3(size.x, size.y, 1)
-        };
+        SeparateScaleEmit.position = pos;
+        SeparateScaleEmit.rotation = rotation;
+        SeparateScaleEmit.startColor = color;
+        SeparateScaleEmit.velocity = new Vector2(Utils.RandFloat(-1f, 1f), Utils.RandFloat(-1f, 1f)) * randomizeFactor + velo;
+        SeparateScaleEmit.startLifetime = lifeTime;
+        SeparateScaleEmit.startSize3D = SizeCache[type] * new Vector3(size.x, size.y, 1);
         ParticleSystems[type].Emit(SeparateScaleEmit, 1);
     }
     public static void ForegroundLightning(Vector2 start, Vector2 end, Color c, float lifeMult = 0.6f, float whiteMult = 1.0f, float scaleX = 1.0f, float scaleY = 0.5f)
