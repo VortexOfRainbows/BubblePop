@@ -65,16 +65,20 @@ Done:
 	2. Added Attack1: Throws hammers that bounce and release waves of bullets, similar to the snow golem snow balls
 	3. Added Attack2: Slams hammer into the ground to release waves of bullets similar to ent death projectile, should be complete~!
 	4. Added Attack3: Explosion attack (only on death)
+	5. Difficulty Modifiers:
+		1. Increases attack counts for each teammate dead, and bullets fired at higher counts
+		2. Max acceleration goes up 2x -> 3x -> 4x
+		3. On final hammer slam or death at max teammates dead, releases spiral bullet pattern
 4. WIP Knight Bosses In General
 	1. Added an Animation for assembling from pieces on the ground when boss is activated.
 		1. This include a boss-bar type thing (pylon meter acts as boss health bar for now) and camera shifting near their requisite boss pylon
 	2. Added a (kinda) cool red particle aura for them, called "Boss Aura"
 	3. Added a ghostliness outline (not a shader)
-	4. Added an Animation for growing when other knights are killed: re-assembles and grows in size
+	4. Added an Animation for growing when other knights are killed: re-assembles and grows in size, and heals hp.
 TODO:
 	5. Attacks should become more interesting as the other knights are killed so the fight changes depending on order (similar to shadow pieces from dst)
 		1. For example, bird knight charge attack could now chain into multiple or potentially also release projectiles
-		2. Also attacks could get faster as other knights die, and can heal hp.
+		2. Also attacks could get faster as other knights die
 5. (FIX) Dialogue box is now visible in front of most other UI elements (specifically, powers)
 6. (FIX) Fix bug where looping was causing a buggy softlock
 7. WIP Stone tile by David (different from existing stone-brick tile)

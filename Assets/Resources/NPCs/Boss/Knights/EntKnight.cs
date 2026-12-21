@@ -16,7 +16,7 @@ public class EntKnight : KnightBoss
     }
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
-        data.BaseMaxLife = 100;
+        data.BaseMaxLife = 120;
         data.BaseMaxCoin = 25;
         data.BaseMinCoin = 25;
         data.Cost = 10;
@@ -177,7 +177,8 @@ public class EntKnight : KnightBoss
                     }
                     else if (recoveryPercent > 1f)
                     {
-                        if (AITimer2 < 2)
+                        int totalHits = DifficultyLevel;
+                        if (AITimer2 < totalHits)
                         {
                             AITimer = 160;
                             AITimer2++;
@@ -186,7 +187,7 @@ public class EntKnight : KnightBoss
                         else
                         {
                             AIState = 1;
-                            AITimer2 = 0;
+                            AITimer2++;
                             AITimer = -100;
                             shockWave = true;
                         }
@@ -197,13 +198,23 @@ public class EntKnight : KnightBoss
                         AudioManager.PlaySound(SoundID.WoodBreak, HammerEdge.position, 0.3f, 1.5f);
                         Vector2 HammerToPlayer = Target.Position - (Vector2)HammerEdge.position;
                         HammerToPlayer = HammerToPlayer.normalized;
-                        int hitNumber = (int)AITimer2 == 1 ? 0 : (int)AITimer2 == 2 ? 1 : 2;
-                        HammerToPlayer *= 7 + hitNumber * 2.5f;
+                        int hitNumber = (int)AITimer2 - 1;
                         int max = 4 + 4 * hitNumber;
+                        bool doubleBullets = hitNumber == 3;
+                        if (DifficultyLevel >= 3 && !doubleBullets)
+                            max += 2;
+                        HammerToPlayer *= 7 + hitNumber * 2.5f + (doubleBullets ? 2 : 0);
                         for (int i = 0; i < max; ++i)
                         {
                             float p = Utils.TwoPI * i / (float)max;
-                            Projectile.NewProjectile<Bullet>(HammerEdge.position, HammerToPlayer.RotatedBy(p), 1, this, 1 + hitNumber * 0.1f);
+                            if(doubleBullets)
+                            {
+                                Projectile.NewProjectile<Bullet>(HammerEdge.position, HammerToPlayer.RotatedBy(p), 1, this, 1.5f, 1, 0, 0, 1, 2f);
+                                Projectile.NewProjectile<Bullet>(HammerEdge.position, HammerToPlayer.RotatedBy(p), 1, this, 1.5f, 1, 0, 0, 1, -2f);
+                            }
+                            else
+                                Projectile.NewProjectile<Bullet>(HammerEdge.position, HammerToPlayer.RotatedBy(p), 1, this, 1 + hitNumber * 0.1f);
+
                         }
                         for (int i = 0; i < 30; ++i)
                         {
@@ -211,6 +222,8 @@ public class EntKnight : KnightBoss
                             circular.y *= 0.5f;
                             ParticleManager.NewParticle(HammerEdge.position, Utils.RandFloat(0.5f, 0.6f), circular * Utils.RandFloat(8, 10) + Vector2.up, 1, Utils.RandFloat(.5f, .6f), ParticleManager.ID.Trail, Color.red.WithAlpha(0.5f));
                         }
+                        if (AITimer < 0)
+                            AITimer2 = 0;
                         //Projectile.NewProjectile<HammerShockwave>(HammerEdge.position, Vector2.zero, 1, this);
                     }
                 }
@@ -256,15 +269,17 @@ public class EntKnight : KnightBoss
                         Vector2 hammerToPlayer = (Target.Position - (Vector2)Hammer.transform.position).normalized;
                         Vector2 velo = hammerToPlayer * 8;
                         Vector2 targetPos = (Vector2)Hammer.transform.position + velo;
+                        int bounceCount = DifficultyLevel + 1;
                         Projectile.NewProjectile<HammerThrow>(Hammer.transform.position, velo, 1, this,
-                            targetPos.x, targetPos.y, Hammer.transform.eulerAngles.z, Utils.SignNoZero(Visual.transform.localScale.x), 3, Mathf.Abs(Visual.transform.localScale.x));
+                            targetPos.x, targetPos.y, Hammer.transform.eulerAngles.z, Utils.SignNoZero(Visual.transform.localScale.x), bounceCount, Mathf.Abs(Visual.transform.localScale.x));
                         HammerExpendedTimer = 0;
                         RB.velocity -= toPlayer * 0.5f;
                         AudioManager.PlaySound(SoundID.Teleport, transform.position, 1f, 1.2f);
                     }
                     if (throwPercent > 1.0f)
                     {
-                        if (AITimer2 > 1)
+                        int bonusThrows = DifficultyLevel - 1;
+                        if (AITimer2 > bonusThrows)
                         {
                             AIState = 0;
                             AITimer = -HammerThrowRecoveryTime;
@@ -300,7 +315,7 @@ public class EntKnight : KnightBoss
             HammerExpendedTimer += 2f / HammerThrowRecoveryTime;
         HammerExpendedTimer = Mathf.Clamp01(HammerExpendedTimer);
         Hammer.transform.localScale = Vector3.one * (Mathf.Sin(Mathf.PI * HammerExpendedTimer) * 0.7f + HammerExpendedTimer);
-        AccelerationTimer = Mathf.Clamp(AccelerationTimer, 0, 2);
+        AccelerationTimer = Mathf.Clamp(AccelerationTimer, 0, 1 + DifficultyLevel);
 
         float dir = Utils.SignNoZero(Visual.transform.localScale.x);
         float tilt = Mathf.Sqrt(Mathf.Abs(RB.velocity.x)) * dir * -1f;
@@ -340,6 +355,17 @@ public class EntKnight : KnightBoss
             int count = j * 2 + 6;
             for (int i = 0; i < count; ++i)
                 Projectile.NewProjectile<Bullet>(transform.position, new Vector2(0, 6 + j * 1).RotatedBy(Utils.TwoPI * i / count), 1, this);
+        }
+        if(DifficultyLevel == 3)
+        {
+            int count = 10;
+            for (int i = 0; i < count; ++i)
+            {
+                float p = Utils.TwoPI * i / (float)count;
+                Vector2 velo = new Vector2(0, 10).RotatedBy(Utils.TwoPI * i / count);
+                Projectile.NewProjectile<Bullet>(transform.position, velo, 1, this, 1.25f, 1, 0, 0, 1, 2f);
+                Projectile.NewProjectile<Bullet>(transform.position, velo, 1, this, 1.25f, 1, 0, 0, 1, -2f);
+            }
         }
     }
     public override void UIAI()

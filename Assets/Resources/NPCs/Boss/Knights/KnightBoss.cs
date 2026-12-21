@@ -311,7 +311,10 @@ public abstract class KnightBoss : Enemy
     public void OnPartnerDeath()
     {
         AssemblyTimer = 0f;
-        AITimer = 0;
+        if(this is EntKnight e && e.HammerExpendedTimer < 1)
+            AITimer = -EntKnight.HammerThrowRecoveryTime;
+        else
+            AITimer = 0;
         AITimer2 = 0;
         LightningStrike = true;
         AwaitingGrowth = true;

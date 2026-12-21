@@ -18,7 +18,7 @@ public class HumanKnight : KnightBoss
     public override float Inertia => 0.95f;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
-        data.BaseMaxLife = 110;
+        data.BaseMaxLife = 140;
         data.BaseMaxCoin = 25;
         data.BaseMinCoin = 25;
         data.Cost = 10;
