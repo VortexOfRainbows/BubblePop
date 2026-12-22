@@ -9,7 +9,7 @@ public static class WaveDirector
     {
         public GameObject WaveSpecialBonusEnemy { get; set; } = null;
         public GameObject WaveSecondaryBonusEnemy { get; set; } = null;
-        public float EnemyScaling { get; set; } = 1.0f;
+        public float EnemyLifeScaling { get; set; } = 1.0f;
         public float CreditGatherScaling { get; set; } = 1.0f;
         public float InitialAmbush { get; set; } = 0.0f;
         public int BonusSkullWaves { get; set; } = 0;
@@ -17,7 +17,7 @@ public static class WaveDirector
         public void Reset()
         {
             WaveSpecialBonusEnemy = WaveSecondaryBonusEnemy = null;
-            EnemyScaling = CreditGatherScaling = 1;
+            EnemyLifeScaling = CreditGatherScaling = 1;
             InitialAmbush = 0.0f;
             BonusSkullWaves = 0;
             BonusSkullSwarm.Clear();
@@ -26,7 +26,7 @@ public static class WaveDirector
         {
             WaveSpecialBonusEnemy = other.WaveSpecialBonusEnemy;
             WaveSecondaryBonusEnemy = other.WaveSecondaryBonusEnemy;
-            EnemyScaling = other.EnemyScaling;
+            EnemyLifeScaling = other.EnemyLifeScaling;
             CreditGatherScaling = other.CreditGatherScaling;
             InitialAmbush = other.InitialAmbush;
             BonusSkullWaves = other.BonusSkullWaves;
@@ -64,7 +64,7 @@ public static class WaveDirector
     public static int WaveNum = 0;
     public static int HighScoreWaveNum = 0;
     public static float WaveMult { get; private set; } = 1.0f;
-    public static float EnemyScalingFactor => TemporaryModifiers.EnemyScaling;
+    public static float EnemyScalingFactor => TemporaryModifiers.EnemyLifeScaling;
     public static bool WaveActive { get; set; } = false;
     public static bool WaitingForCardDraw { get; set; } = false;
     public static int SkullEnemiesActive { get; set; } = 0;
@@ -177,7 +177,9 @@ public static class WaveDirector
             p.OnWaveStart(WaveNum);
         BossesFinishedSpawnAnimations = false;
         WaveActive = true;
-        CardManager.ApplyChosenCard(); //Applies permanent modifiers, updates temp modifiers, spawns loot
+        CardData.AddPermanentScalingModifiers(PermanentModifiers, TemporaryModifiers, WaveNum);
+        if(!BossWaveActive) //Boss waves do not come with a card, for now
+            CardManager.ApplyChosenCard(); //Applies permanent modifiers, updates temp modifiers, spawns loot
         CardsPlayed = 0;
         Credits = TemporaryModifiers.InitialAmbush;
         Credits += WaveNum;

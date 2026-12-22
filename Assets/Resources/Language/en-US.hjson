@@ -111,7 +111,7 @@
     WeaponUpgrade:
     {
       Title: Haste
-      Description: Increases Y:[attack speed] by Y:7% G:(+7% per stack)
+      Description: Increases Y:[attack speed] by Y:10% G:(+10% per stack)
       Brief: Increases attack speed
       Lore:
         '''
@@ -489,7 +489,7 @@
     FocusFizz:
     {
       Title: Focus Fizz
-      Description: Increases Y:[critical strike chance] by Y:5% G:(+5% per stack)
+      Description: Increases Y:[critical strike chance] by Y:10% G:(+10% per stack)
       Brief: Increases critical strike chance
       Lore:
         '''

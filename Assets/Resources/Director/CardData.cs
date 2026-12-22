@@ -43,11 +43,6 @@ public class CardData
             else
                 m.TemporaryModifiers.Insert(0, e.AlternativeModifier);
         }
-        if (UpcomingWave == 4)
-        {
-            float strength = 10;
-            m.PermanentModifiers.Insert(0, new EnemyStrengthModifier() { ApplicationStrength = strength * 10, IsPermanent = true, Free = true });
-        }
         if(Player.Instance.BonusCoinFromWaveRewards > 0)
             r.AddCashReward(new CoinReward(Player.Instance.BonusCoinFromWaveRewards), r.PostRewards);
         RegisterClause(e);
@@ -56,36 +51,57 @@ public class CardData
     }
     public void AddClauses(out EnemyClause e, out ModifierClause m, out RewardClause r)
     {
-        int difficultyNum = (int)Owner.DifficultyMultiplier;
         e = null;
         m = null;
         r = null;
         int waveNum = UpcomingWave;
-        if(waveNum % 15 == 0) //Every 15th wave is a "boss wave" for now
+        if(waveNum % 10 == 9) //Every 9th wave is a "mini-boss wave" for now
         {
             EnemyCard baseCard = EnemyClause.GenRandomEnemyPoolAddition(2, true, false);
             Enemy enemy = baseCard.EnemiesToAdd.First();
             //We don't want "Infector + Infector" tag teams, so it will replace with super sentinel if it rolls that
             e = new EnemyClause(AvailablePoints, new EnemyCard((enemy is Infector ? EnemyID.SuperSentinel : enemy.gameObject), EnemyID.Infector) { IsPermanent = true, Free = true });
         }
-        if (waveNum >= 5 && m == null)
+    }
+    public static void AddPermanentScalingModifiers(WaveDirector.WaveModifiers PermanentModifiers, WaveDirector.WaveModifiers TempModifiers, int WaveNum)
+    {
+        if (WaveNum == 4) //10% more hp on wave 4
+            PermanentModifiers.EnemyLifeScaling += 0.1f;
+        if (WaveNum > 5)
         {
-            if (waveNum % 3 == 0) //Previously, there was a 10% power boost with each wave number, so this should mimic the old system
+            int wave5 = WaveNum / 5;
+            PermanentModifiers.CreditGatherScaling += 0.08f + wave5 * 0.02f; //Starting from wave 6, +0.1 per wave, then on wave 10, + 12% until wave 15, then +14%
+            if(WaveNum % 3 == 1) //On wave 7 (+10%), 10 (+25%), 13 (+25%), 16 (+50%), 19 (+50%), 22 (+85%), 25 (+130%), etc...
             {
-                float strength = 240 + 30 * (int)(waveNum / 3);
-                m = new ModifierClause(AvailablePoints, 1, new DirectorCreditPowerModifier() { ApplicationStrength = strength, IsPermanent = true, Free = true });
+                float strength = .05f + .05f * wave5 * wave5;
+                PermanentModifiers.EnemyLifeScaling += strength;
             }
-            else if (waveNum % 3 == 1) //Previously, there was a 5% health boost with each wave number, so this should mimic the old system (with some changed scaling)
+            if (WaveNum % 10 == 0) //After every 10th wave, all skull waves get 1 extra skull and health further increases by 20%
             {
-                int roundedTo5 = waveNum / 5;
-                float strength = 5 + 5 * roundedTo5 * roundedTo5;
-                m = new ModifierClause(AvailablePoints, 1, new EnemyStrengthModifier() { ApplicationStrength = strength * 10, IsPermanent = true, Free = true });
+                PermanentModifiers.BonusSkullWaves += 1;
+                PermanentModifiers.EnemyLifeScaling += .2f;
             }
-            else if (waveNum % 3 == 2 && waveNum >= 14)
-            {
-                m = new ModifierClause(AvailablePoints, 1, new DirectorSkullWaveModifier() { ApplicationStrength = 50, IsPermanent = true, Free = true });
+                /* Old scaling, kept for references:
+                if (waveNum % 3 == 0) //Previously, there was a 10% power boost with each wave number, so this should mimic the old system
+                {
+                    float strength = 240 + 30 * (int)(waveNum / 3); //30% increase in strength, then 33%, then 36, etc.
+                    m = new ModifierClause(AvailablePoints, 1, new DirectorCreditPowerModifier() { ApplicationStrength = strength, IsPermanent = true, Free = true });
+                }
+                else if (waveNum % 3 == 1) //Previously, there was a 5% health boost with each wave number, so this should mimic the old system (with some changed scaling)
+                {
+                    int roundedTo5 = waveNum / 5;
+                    float strength = 5 + 5 * roundedTo5 * roundedTo5; //10% boost on wave 7, then 25% on wave 10, then 25% on 13, then 50% on 16, 50% on 19, 85% on 22, etc...
+                    m = new ModifierClause(AvailablePoints, 1, new EnemyStrengthModifier() { ApplicationStrength = strength * 10, IsPermanent = true, Free = true });
+                }
+                else if (waveNum % 10 == 0)
+                {
+                    m = new ModifierClause(AvailablePoints, 1, new DirectorSkullWaveModifier() { ApplicationStrength = 50, IsPermanent = true, Free = true });
+                } */
             }
-        }
+        Debug.Log($"Wave Director: Changed CGS {TempModifiers.CreditGatherScaling} -> {PermanentModifiers.CreditGatherScaling}".WithColor("#FF0044"));
+        Debug.Log($"Wave Director: Changed EHP {TempModifiers.EnemyLifeScaling} -> {PermanentModifiers.EnemyLifeScaling}".WithColor("#FF1155"));
+        Debug.Log($"Wave Director: Changed BSW {TempModifiers.BonusSkullWaves} -> {PermanentModifiers.BonusSkullWaves}".WithColor("#FF2266"));
+        TempModifiers.CloneValues(PermanentModifiers);
     }
     public void RegisterClause(CardClause c)
     {

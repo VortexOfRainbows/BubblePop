@@ -31,8 +31,7 @@ Need to do:
 6. Roof system for lighting (this will be slightly less torturous than previously expected... hopefully)
 7. Death screen to include score tallies related to stuff you obtained
 8. Knight Bosses (Needs to spawn in real runs, and needs balancing + buff icon for defense, but otherwise complete!)
-9. Make wave scaling hidden! Do not show "enemies permanently gain etc...". In order to streamline scaling factors
-10. Make the loading screen more serviceable, even if it remains somewhat incomplete!
+9. Make the loading screen more serviceable, even if it remains somewhat incomplete!
 
 Multiplayer Task List:
 1. Controller support (for oil king ability), and in general...
@@ -69,6 +68,13 @@ Done:
 	1. Reduce the restock quantity 3 -> 2
 	2. Made prices more expensive: (15, 25, 50, 100, 250) -> (25, 50, 100, 150, 250)
 		1. Choice, Research Notes 50 -> 75
+8. Haste buff 7% -> 10%
+9. Focus Fizz buff 5% -> 10%
+10. Universal permanent wave scaling factors no longer appear in card descriptions, except for ones specific to the choice. System has also been reworked to be more intuitive and happen even when no cards are presented.
+	1. (NERF) +1 permanent skull swarm now starts on wave 10 and happens every 10th wave (rather than 15 and every 3th wave)
+	2. Health scaling is unchanged
+	3. (NERF) Wave Power (director credit gather rate) scaling is roughly the same. Now operates at 1/3 the rate but on every wave 6+ instead of every third wave 6+
+		1. Overall, it is a bit weaker to start: ex) +10% rather than 30% on the first interval (it is always a bit behind the previous scaling implementation).
 
 11/23/26 to 11/26/26 and 12/2/26 to 12/3/26 and 12/12/26 to 12/21/26
 1. Added Fencing Fowl boss

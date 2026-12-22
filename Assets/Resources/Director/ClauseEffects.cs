@@ -103,7 +103,7 @@ public class EnemyStrengthModifier : DirectorModifier
     public override float PermanentMultiplier => 0.2f;
     public override void Apply()
     {
-        MyModifier.EnemyScaling += Percent;
+        MyModifier.EnemyLifeScaling += Percent;
     }
     public override string Description()
     {

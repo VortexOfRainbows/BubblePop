@@ -292,7 +292,7 @@ public class FocusFizz : PowerUp
     }
     public override void HeldEffect(Player p)
     {
-        p.CriticalStrikeChance += 0.05f * Stack;
+        p.CriticalStrikeChance += 0.1f * Stack;
     }
 }
 public class Coupons : PowerUp

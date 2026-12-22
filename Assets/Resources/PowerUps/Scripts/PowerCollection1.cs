@@ -111,7 +111,7 @@ public class WeaponUpgrade : PowerUp
     }
     public override void HeldEffect(Player p)
     {
-        p.AttackSpeedModifier += Stack * 0.07f;
+        p.AttackSpeedModifier += Stack * 0.1f;
     }
     public override Sprite GetTexture()
     {
