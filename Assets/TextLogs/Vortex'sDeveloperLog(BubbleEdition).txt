@@ -32,10 +32,7 @@ Need to do:
 7. Death screen to include score tallies related to stuff you obtained
 8. Knight Bosses (Needs to spawn in real runs, and needs balancing + buff icon for defense, but otherwise complete!)
 9. Make wave scaling hidden! Do not show "enemies permanently gain etc...". In order to streamline scaling factors
-10. Rebalance the shop (again)!
-	1. Reduce the restock quantity 3 -> 2
-	2. Make prices more expensive! Maybe try: (15, 25, 50, 100, 250) -> (25, 50, 100, 150, 250)
-11. Make the loading screen more serviceable, even if it remains somewhat incomplete!
+10. Make the loading screen more serviceable, even if it remains somewhat incomplete!
 
 Multiplayer Task List:
 1. Controller support (for oil king ability), and in general...
@@ -68,6 +65,10 @@ Done:
 4. Raft node now contains less dead-ends
 5. (FIX) fix bug where boxer could not be hit by Tachyon Accelerator beams
 6. Fix bug where quests could appear twice (was not happening in previous patch, though)
+7. Shop rebalance (again)!
+	1. Reduce the restock quantity 3 -> 2
+	2. Made prices more expensive: (15, 25, 50, 100, 250) -> (25, 50, 100, 150, 250)
+		1. Choice, Research Notes 50 -> 75
 
 11/23/26 to 11/26/26 and 12/2/26 to 12/3/26 and 12/12/26 to 12/21/26
 1. Added Fencing Fowl boss
@@ -90,7 +91,7 @@ Done:
 		3. Shield Defense 1 -> 2 -> 3
 		4. Shield Bash Acceleration Rate 0 -> .2 -> .6, Acceleration max 0 -> 1 -> 3
 		5. When both teammates are dead, attack cooldown is further reduced
-		6. Overall Speed Bonus 0 -> 0.1 -> 0.2
+		6. Overall Speed Bonus 0 -> 0.05 -> 0.15
 3. Added Ent Knight Boss
 	1. Import assets and assemble for primitive animations, add plume animations + compendium
 	2. Added Attack1: Throws hammers that bounce and release waves of bullets, similar to the snow golem snow balls

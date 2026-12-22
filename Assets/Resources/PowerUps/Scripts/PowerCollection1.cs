@@ -10,7 +10,7 @@ public class Choice : PowerUp
             PowerUp.TurnOnPowerUpSelectors();
         }
     }
-    public override int Cost => 50;
+    public override int Cost => 75;
     public override int CrucibleGems(bool dissolve = false)
     {
         return dissolve ? 10 : 25;

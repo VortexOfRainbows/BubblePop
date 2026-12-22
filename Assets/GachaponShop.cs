@@ -1,16 +1,16 @@
-using JetBrains.Annotations;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
 
 public class GachaponShop : GemUtility
 {
+    public const int DefaultRestockCount = 2;
     public RestockMachine RestockMachine;
     public static int SetDefaultGemRestockCost() => 5;
     public static int GlobalRestockCost { get; set; } = SetDefaultGemRestockCost();
     public int RestockCost => GlobalRestockCost;
-    public int RestockRemaining { get; set; } = 3;
-    public int PreviousStock { get; set; } = 3;
+    public int RestockRemaining { get; set; } = DefaultRestockCount;
+    public int PreviousStock { get; set; } = DefaultRestockCount;
     public static List<GachaponShop> AllShops { get; set; } = new();
     public GameObject[] Pedastal;
     public PowerUpObject[] Stock { get; private set; }

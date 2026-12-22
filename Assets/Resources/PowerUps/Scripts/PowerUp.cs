@@ -448,15 +448,15 @@ public abstract class PowerUp
     public int GetDefaultCost()
     {
         int rare = Rarity;
-        int cost = 15;
+        int cost = 25;
         if (rare == 5)
             cost = 250;
         else if (rare == 4)
-            cost = 100;
+            cost = 150;
         else if (rare == 3)
-            cost = 50;
+            cost = 100;
         else if (rare == 2)
-            cost = 25;
+            cost = 50;
         if (IsBlackMarket())
             cost *= 2;
         return cost;
