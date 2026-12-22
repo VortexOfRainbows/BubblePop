@@ -6,9 +6,9 @@ public class HumanKnight : KnightBoss
     public override float AddedSpeedMultiplier()
     {
         if (DifficultyLevel == 3)
-            return 0.2f;
+            return 0.15f;
         if (DifficultyLevel == 2)
-            return 0.1f;
+            return 0.05f;
         return 0;
     }
     public override void ModifyInfectionShaderProperties(ref Color outlineColor, ref Color inlineColor, ref float inlineThreshold, ref float outlineSize, ref float additiveColorPower)
@@ -242,8 +242,12 @@ public class HumanKnight : KnightBoss
         {
             if (toPlayerMagnitude > 10 || AITimer > 0)
             {
-                AITimer2 += 0.4f * DifficultyLevel * Time.fixedDeltaTime;
-                AITimer2 = Mathf.Clamp(AITimer2, 0, DifficultyLevel * 2 - 2);
+                if (DifficultyLevel >= 2)
+                {
+                    float scaler = DifficultyLevel == 2 ? 1 : 3;
+                    AITimer2 += 0.2f * scaler * Time.fixedDeltaTime;
+                    AITimer2 = Mathf.Clamp(AITimer2, 0, scaler);
+                }
                 if (AITimer > 20)
                 {
                     float windUpPercent = (AITimer - 20) / 40f;

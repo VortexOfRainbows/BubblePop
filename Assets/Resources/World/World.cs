@@ -225,6 +225,11 @@ public partial class World : MonoBehaviour
                     }
                     if (Pylons.Count > 0)
                         Pylons.Last().WavesRequired = 1;
+                    for(int j = 0; j <  Pylons.Count; j++)
+                    {
+                        WavePylon p = Pylons[j];
+                        p.WavesRequired = GetWavesPerPylon(j + 1);
+                    }
                     FinalPylon = PylonParent.GetChild(PylonParent.childCount - 1).GetComponent<WarpPylon>();
                     Player.ObjectsConsideredForUIInteraction.Add(FinalPylon.gameObject);
                     NodeID.ResetNodePositions();
@@ -294,12 +299,14 @@ public partial class World : MonoBehaviour
     /// </summary>
     public void PlaceNodeLocations()
     {
+        bool hasSpawnedForge = false;
+        bool hasSpawnedCrucible = false;
         int nodeCount = NodesToGenerate + nodes.Count + 1; //+1 for the end node
         WorldNode prevNode = null;
-        for (int i = 0; i < nodes.Count; ++i) //Assign all nodes 
+        for (int i = 0; i < nodes.Count; ++i) //Assign all nodes that were placed manually in the world in the Unity Editor!
         {
             if (!nodes[i].TryGetComponent(out WorldNode node))
-                prevNode = AssignNodeToTransform(nodes[i], i, nodeCount);
+                prevNode = AssignNodeToTransform(nodes[i], i, nodeCount, ref hasSpawnedForge, ref hasSpawnedCrucible);
             else
             {
                 NextToGenerate.Enqueue(node);
@@ -310,14 +317,14 @@ public partial class World : MonoBehaviour
         if (prevNode == null)
             throw new System.Exception("BUBBLE: FAILED TO FIND STARTING PROCEDURAL NODE");
         Vector2 toPrev = Utils.RandCircleEdge();
-        for(int i = nodes.Count; i < nodeCount; ++i)
+        for(int i = nodes.Count; i < nodeCount; ++i) //Generate the remaining nodes that are to be generated procedurally.
         {
             Transform t = nodes.Last();
             Vector3 prevPosition = t.position;
             GameObject arbitraryGameObject = new($"ProceduralNode[{i}]");
             arbitraryGameObject.transform.position = prevPosition;
             arbitraryGameObject.transform.parent = ProceduralGenParent;
-            WorldNode node = AssignNodeToTransform(arbitraryGameObject.transform, i, nodeCount);
+            WorldNode node = AssignNodeToTransform(arbitraryGameObject.transform, i, nodeCount, ref hasSpawnedForge, ref hasSpawnedCrucible);
             nodes.Add(arbitraryGameObject.transform);
             Rect prev = node.TileMap.GetRect(prevPosition.ToTilePosition(), true, 4);
             Rect current = node.TileMap.GetRect(arbitraryGameObject.transform.position.ToTilePosition(), true, 4);
@@ -354,23 +361,80 @@ public partial class World : MonoBehaviour
         }
         return c;
     }
-    public WorldNode AssignNodeToTransform(Transform t, int i, int totalNodes)
+    public int GetWavesPerPylon(int pylonNumber)
+    {
+        bool meadow = true; // for now only generate meadow nodes
+        if(meadow)
+        {
+            if (pylonNumber == 3 || pylonNumber == 6) //These are the shop nodes in the meadows!
+                return 2;
+        }
+        return 1;
+    }
+    public WorldNode AssignNodeToTransform(Transform t, int i, int totalNodes, ref bool hasSpawnedEarlyForge, ref bool hasSpawnedEarlyCrucible)
     {
         t.gameObject.SetActive(false);
-        bool shop = i == 2 || i == 4 || i == 6 || i == totalNodes - 2;
-        bool largo = i == totalNodes - 2;
-        bool? crucible = i % 3 == 1 && !largo ? Utils.RollWithLuck(0.5f) : null;
-        bool? forge = i > 4 && Utils.RollWithLuck(0.75f) ? true : (i > 2 ? null : false);
-        if (i <= 1) //Don't want crucible on first room
-            crucible = false;
-        WorldNode node;
-        if(i == totalNodes - 1)
-            node = NodeID.GetRandomNodeWithParameters(NodeID.EndNodes, 0, null, null, null, null);
-        else
-            node = NodeID.GetRandomNodeWithParameters(NodeID.Nodes, 0, shop, crucible, largo, forge);
-        node.TimesAlreadyPickedForGeneration++;
-        NodeID.PreviousNode = node;
-        NextToGenerate.Enqueue(node);
+        bool shopRoom = false;
+        bool largeRoom = false;
+        bool? crucibleRoom = false;
+        bool? forgeRoom = false;
+        bool meadow = true; // for now only generate meadow nodes
+        WorldNode node = null;
+        if(meadow)
+        {
+            int roomNumber = i; //Index starts at 1 as room 0 is the starting room
+            bool finalRoom = i == totalNodes - 1; //This is the exit node
+            //1. 1 wave
+            //2. 1 wave
+            if (roomNumber == 3) //3. 2 waves + shop + chance for forge
+            {
+                shopRoom = true;
+                if(Utils.RandBool(2))
+                {
+                    forgeRoom = true;
+                    hasSpawnedEarlyForge = true;
+                }
+            }
+            if (roomNumber == 4) //4. 1 wave + forge (if previous room did not have it)
+            {
+                if(!hasSpawnedEarlyForge)
+                    forgeRoom = true;
+            }
+            if (roomNumber == 5) //5. 1 wave + chance for crucible
+            {
+                if (Utils.RandBool(2))
+                {
+                    crucibleRoom = true;
+                    hasSpawnedEarlyCrucible = true;
+                }
+            }
+            if (roomNumber == 6) //6. 2 waves + shop + crucible (if previous room did not have it)
+            {
+                shopRoom = true;
+                if (!hasSpawnedEarlyCrucible)
+                    crucibleRoom = true;
+            }
+            if (roomNumber == 7) //7. 1 wave + infectors + forge + crucible
+            {
+                crucibleRoom = true;
+                forgeRoom = true;
+            }
+            if(roomNumber == 8) // 8. BOSS (no features)
+            {
+                crucibleRoom = forgeRoom = shopRoom = true; //For now it has features
+                largeRoom = true;
+            }
+            if (finalRoom)
+                node = NodeID.GetRandomNodeWithParameters(NodeID.EndNodes, 0);
+            else
+                node = NodeID.GetRandomNodeWithParameters(NodeID.Nodes, 0, shopRoom, crucibleRoom, largeRoom, forgeRoom);
+        }
+        if(node != null)
+        {
+            node.TimesAlreadyPickedForGeneration++;
+            NodeID.PreviousNode = node;
+            NextToGenerate.Enqueue(node);
+        }
         return node;
     }
     public Queue<WorldNode> NextToGenerate { get; private set; } = new();

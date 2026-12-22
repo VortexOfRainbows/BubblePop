@@ -451,11 +451,8 @@ public class WorldNode : MonoBehaviour
                         {
                             tile2 = existingTile.CountsAsWall() ? existingTile.MyTileVariant() : existingTile;
                             data.TileHeightLevel = 0;
-                            //need to correct tile height relations above if possible
-                            //CorrectTallWallWhenPaintingOver(v, Vector3Int.up);
-                            //CorrectTallWallWhenPaintingOver(v, Vector3Int.down);
                         }
-                        else if (existingTile == TileID.Dirt || existingTile == TileID.Grass)
+                        else if ((existingTile == TileID.Dirt || existingTile == TileID.Grass) && !tile.IsLiquid)
                         {
                             tile2 = tile;
                         }

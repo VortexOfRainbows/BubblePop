@@ -32,19 +32,10 @@ Need to do:
 7. Death screen to include score tallies related to stuff you obtained
 8. Knight Bosses (Needs to spawn in real runs, and needs balancing + buff icon for defense, but otherwise complete!)
 9. Make wave scaling hidden! Do not show "enemies permanently gain etc...". In order to streamline scaling factors
-10. Streamline wave counts: 10 waves!
-	1. 1 wave
-	2. 1 wave
-	3. 2 waves + shop
-	4. is 1 waves + printers
-	5. is 1 wave
-	6. is 2 waves + crucible + printer/shop (picked at random)
-	7. is 1 wave + infectors + shop/printer (whichever was not in the previous room)
-	8. is boss (remove shops, printers, crucibles from this type of room layout)
-11. Rebalance the shop (again)!
+10. Rebalance the shop (again)!
 	1. Reduce the restock quantity 3 -> 2
 	2. Make prices more expensive! Maybe try: (15, 25, 50, 100, 250) -> (25, 50, 100, 150, 250)
-12. Make the loading screen more serviceable, even if it remains somewhat incomplete!
+11. Make the loading screen more serviceable, even if it remains somewhat incomplete!
 
 Multiplayer Task List:
 1. Controller support (for oil king ability), and in general...
@@ -61,6 +52,22 @@ Sounds Needed:
 2. Ice breaking
 
 Done: 	
+
+12/22/26
+1. Change wave and room generation order: 
+	1 wave
+	1 wave
+	2 waves + shop + chance for forge
+	1 wave + forge (if previous room did not have it)
+	1 wave + chance for crucible
+	2 waves + shop + crucible (if previous room did not have it)
+	1 wave + infectors + forge + crucible
+	BOSS (no features)
+2. (FIX) Water should no longer remove existing grass/dirt tiles if intersecting rooms, which should stop some rare softlocks
+3. Shop subnode has been removed from the subnode pool, which means it should no longer generate between rooms. Black Market shop unchanged.
+4. Raft node now contains less dead-ends
+5. (FIX) fix bug where boxer could not be hit by Tachyon Accelerator beams
+6. Fix bug where quests could appear twice (was not happening in previous patch, though)
 
 11/23/26 to 11/26/26 and 12/2/26 to 12/3/26 and 12/12/26 to 12/21/26
 1. Added Fencing Fowl boss
@@ -81,7 +88,7 @@ Done:
 		1. Speed 0.125 -> 0.175 -> 0.225
 		2. Bullet density ~15 -> ~20 -> ~30, Velocity 8 -> 10 -> 12
 		3. Shield Defense 1 -> 2 -> 3
-		4. Shield Bash Acceleration Rate .4 -> .8 -> 1.2, Acceleration max 0 -> 2 -> 4
+		4. Shield Bash Acceleration Rate 0 -> .2 -> .6, Acceleration max 0 -> 1 -> 3
 		5. When both teammates are dead, attack cooldown is further reduced
 		6. Overall Speed Bonus 0 -> 0.1 -> 0.2
 3. Added Ent Knight Boss

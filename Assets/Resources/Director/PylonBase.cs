@@ -33,8 +33,6 @@ public class PylonBase : InteractableWorldObject
     public bool HasBeenActivated { get; protected set; } = false;
     public void Activate()
     {
-        if (HasBeenActivated)
-            return;
         OnActivation();
         HasBeenActivated = true;
     }

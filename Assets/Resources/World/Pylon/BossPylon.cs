@@ -37,10 +37,8 @@ public class BossPylon : WavePylon
                     CameraManager.EnqueueCameraFollower(CameraFollowData);
                 if(!Purified)
                     AutoActivateTimer += Time.fixedDeltaTime;
-                if(AutoActivateTimer >= TimeToAutoActivate)
-                {
+                if(AutoActivateTimer >= TimeToAutoActivate && !HasBeenActivated)
                     Activate();
-                }
             }
         }
     }
@@ -96,5 +94,7 @@ public class BossPylon : WavePylon
     public override void OnActivation()
     {
         WaveDirector.StartBossWave(this);
+        if (!HasBeenActivated)
+            AddQuests();
     }
 }

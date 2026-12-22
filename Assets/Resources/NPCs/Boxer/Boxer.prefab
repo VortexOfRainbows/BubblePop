@@ -1329,6 +1329,7 @@ GameObject:
   - component: {fileID: 36366166883103810}
   - component: {fileID: 3881358871278092928}
   - component: {fileID: 7659981253309175031}
+  - component: {fileID: 5462099530876232469}
   m_Layer: 9
   m_Name: Chassis
   m_TagString: Enemy
@@ -1450,6 +1451,19 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.5, y: 1.3}
   m_EdgeRadius: 0
+--- !u!114 &5462099530876232469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8460395007864031455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7962ca90111c87448a246e008b82320a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Target: {fileID: 5019940208306786305}
 --- !u!1 &9186793293513504730
 GameObject:
   m_ObjectHideFlags: 0
@@ -1525,8 +1539,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Visual: {fileID: 446247221795765296}
-  SpawnedIn: 0
-  HasCalledInit: 0
   RB: {fileID: 1104329810366391754}
   IndexInAllEnemyArray: -1
   MyCollider: {fileID: 7659981253309175031}

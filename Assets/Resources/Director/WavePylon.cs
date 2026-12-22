@@ -1,3 +1,4 @@
+using System.Data.SqlTypes;
 using UnityEngine;
 
 public class WavePylon : PylonBase
@@ -192,20 +193,19 @@ public class WavePylon : PylonBase
     }
     public virtual void AddQuests()
     {
-        if (WavesRequired == 1) //Right now, all final pylons have 1 wave (later different logic might be required)
-        {
-            WaveMeter.Instance.AddQuest(new Quest.QuestData(
-                "Survive against the invaders", $"Waves: 0/{WavesRequired}", Quest.QuestType.SurviveAgainstInvaders, new Quest.QuestData(
-                    "Stabilize the Pylon,", "Distance: 0", Quest.QuestType.StabilizePylon, new Quest.QuestData(
-                        "Travel to the next Destination,", "Distance: 0", Quest.QuestType.Escape))));
-        }
-        else if (WavesPassed == 0)
-        {
-            WaveMeter.Instance.AddQuest(new Quest.QuestData(
-                "Survive against the invaders", $"Waves: 0/{WavesRequired}", Quest.QuestType.SurviveAgainstInvaders, new Quest.QuestData(
-                    "Stabilize the Pylon,", "Distance: 0", Quest.QuestType.StabilizePylon, new Quest.QuestData(
-                        "Activate the next Pylon,", "Distance: 0", Quest.QuestType.ActivatePylon))));
-        }
+        //Now boss fights do this behavior, so all normal pylons should use normal behavior
+        //if (WavesRequired == 1) 
+        //{
+        //    WaveMeter.Instance.AddQuest(new Quest.QuestData(
+        //        "Survive against the invaders", $"Waves: 0/{WavesRequired}", Quest.QuestType.SurviveAgainstInvaders, new Quest.QuestData(
+        //            "Stabilize the Pylon,", "Distance: 0", Quest.QuestType.StabilizePylon, new Quest.QuestData(
+        //                "Travel to the next Destination,", "Distance: 0", Quest.QuestType.Escape))));
+        //}
+        //else if (WavesPassed == 0)
+        WaveMeter.Instance.AddQuest(new Quest.QuestData(
+            "Survive against the invaders", $"Waves: 0/{WavesRequired}", Quest.QuestType.SurviveAgainstInvaders, new Quest.QuestData(
+                "Stabilize the Pylon,", "Distance: 0", Quest.QuestType.StabilizePylon, new Quest.QuestData(
+                    "Activate the next Pylon,", "Distance: 0", Quest.QuestType.ActivatePylon))));
     }
     public void IncrementWave()
     {
@@ -229,5 +229,7 @@ public class WavePylon : PylonBase
     public override void OnActivation()
     {
         WaveDirector.StartCardWave(this);
+        if(!HasBeenActivated)
+            AddQuests();
     }
 }

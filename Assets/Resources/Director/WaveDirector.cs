@@ -188,9 +188,6 @@ public static class WaveDirector
         CurrentAssociatedWaveCardNumber = SkullEnemiesActive = 0;
         BossHealthMax = BossHealthTotal = BossEnemiesActive = 0;
         UnlockCondition.CheckAllUnlocksForCompletion();
-
-        if (Main.CurrentPylon != null)
-            Main.CurrentPylon.AddQuests();
     }
     public static bool WaveWasGatligator { get; private set; } = false;
     public static bool WaveWasInfector { get; private set; } = false;
