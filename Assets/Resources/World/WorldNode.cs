@@ -78,7 +78,7 @@ public static class NodeID
                     score += 1;
                 if (needsForge == null || needsForge.Value == n.HasForge)
                     score += 1;
-                if (needsLarge == null || needsLarge.Value == n.CountsAsLargeNode)
+                if (needsLarge == null || needsLarge.Value == n.BossNode)
                     score += 2;
                 if (w >= maxWeight)
                     score -= 2;
@@ -104,7 +104,7 @@ public static class NodeID
                         score += 1;
                     if (needsForge == null || needsForge.Value == n.HasForge)
                         score += 1;
-                    if (needsLarge == null || needsLarge.Value == n.CountsAsLargeNode)
+                    if (needsLarge == null || needsLarge.Value == n.BossNode)
                         score += 2;
                     if (w >= maxWeight)
                         score -= 2;
@@ -261,7 +261,7 @@ public class WorldNode : MonoBehaviour
     public bool HasShop = false;
     public bool HasCrucible = false;
     public bool HasForge = false;
-    public bool CountsAsLargeNode = false;
+    public bool BossNode = false;
     public int TimesAlreadyPickedForGeneration { get; set; } = 0; //Reduce rate of nodes spawning if they have already spawned. Right now only normal nodes are effected by this
     public void ResetWeight()
     {
