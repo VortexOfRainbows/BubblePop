@@ -41711,6 +41711,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BossPylon
       objectReference: {fileID: 0}
+    - target: {fileID: 6764894642106651905, guid: 2c5bd11639630924e943885f780923ee, type: 3}
+      propertyPath: BossType
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

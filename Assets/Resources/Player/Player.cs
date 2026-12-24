@@ -1258,7 +1258,7 @@ public partial class Player : Entity
     public void OnGameWin()
     {
         Body body = Instance.Body;
-        if ((WaveDirector.WaveNum >= 15 || Main.DebugCheats) && !HasWonThisCycle)
+        if ((WaveDirector.WaveNum >= 10 || Main.DebugCheats) && !HasWonThisCycle)
         {
             if (body is ThoughtBubble)
             {

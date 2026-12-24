@@ -9,7 +9,7 @@ public class WaveUnlock10 : UnlockCondition
         zone = Meadows;
         category = Completionist;
     }
-    protected override bool TryUnlockCondition => WaveDirector.HighScoreWaveNum > 10;
+    protected override bool TryUnlockCondition => WaveDirector.HighScoreWaveNum > 5;
     public override UnlockCondition PreReqUnlock => Get<BubblemancerUnlock>();
 }
 public class ChargeShot10 : UnlockCondition

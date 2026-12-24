@@ -26,7 +26,7 @@ public class HumanKnight : KnightBoss
     public override float Inertia => 0.95f;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
-        data.BaseMaxLife = 140;
+        data.BaseMaxLife = 290;
         data.BaseMaxCoin = 25;
         data.BaseMinCoin = 25;
         data.Cost = 10;
@@ -285,7 +285,7 @@ public class HumanKnight : KnightBoss
                     SetAnimationDefaults(1);
                     WindUpShield(windUpPercent);
                     ShieldBashAnimation(toPlayer, swingPercent);
-                    if (toPlayerMagnitude < 10)
+                    if (toPlayerMagnitude < 10 || swingPercent > 1)
                     {
                         AITimer++;
                         if (swingPercent > 2f)

@@ -30,7 +30,8 @@ Need to do:
 	2. Needs: Sheep!
 6. Roof system for lighting (this will be slightly less torturous than previously expected... hopefully)
 7. Death screen to include score tallies related to stuff you obtained
-8. Knight Bosses (Needs to spawn in real runs, and needs balancing + buff icon for defense, but otherwise complete!)
+8. Knight Bosses (Needs buff icon for defense, but otherwise complete!)'
+	1. Balancing: you can typically amass ~45 powers before the boss (so make sure to take this into account for testing room)
 9. Make the loading screen more serviceable, even if it remains somewhat incomplete!
 
 Multiplayer Task List:
@@ -49,9 +50,26 @@ Sounds Needed:
 
 Done: 	
 
-12/23/26
+12/23/26 to 12/24/26
 1. WIP moving nodes around in preparation for spawning bosses in run
 2. Modify some boss nodes to work with new system (still needs testing)
+	1. Now bosses spawn in the run!
+	2. All the older boss fight nodes with crucibles/forges/shops will no longer spawn. I am thinking of alternative spawn conditions for them but for now they simply won't.
+3. Boss Castle adapted to new boss system
+4. 2 New nodes for Boss Fights: "Coat of Arms" and "Old"
+5. (FIX for real this time) Water should no longer remove existing grass/dirt tiles if intersecting rooms, which should stop some rare softlocks
+6. Achievement for "You birds don't scare me!" wave 10 -> 5
+7. All victory achievements now unlock after wave 10 rather than wave 15
+8. Battle theme now plays during boss fights only
+9. Knight HPS (Bird, Ent, Human) (120, 120, 140) -> (270, 280, 290)
+	1. I'm just gonna keep playing around with these numbers until they feel appropriate
+10. Rock Golem wave 10 -> 9
+11. Ice Golem wave 9 -> 8
+12. Super Sentinel wave 14 -> 12
+13. Leonard wave 10 -> 11, health 50 -> 60
+14. Slightly adjusted attack range on Bird Knight (higher fencing range, lower piercing range) (24, 20) -> (26, 18)
+	1. Now also accelerates at 40% per second when too far away. Goes down by 100% per second when close enough. Max acceleration by difficulty (2x -> 2.5x -> 3x)
+15. All knights are now named "Anomalous Armor"
 
 12/22/26
 1. Change wave and room generation order: 
@@ -63,7 +81,7 @@ Done:
 	2 waves + shop + crucible (if previous room did not have it)
 	1 wave + infectors + forge + crucible
 	BOSS (no features)
-2. (FIX) Water should no longer remove existing grass/dirt tiles if intersecting rooms, which should stop some rare softlocks
+2. (FIX) Water should no longer remove existing tiles if intersecting rooms, which should stop some rare softlocks
 3. Shop subnode has been removed from the subnode pool, which means it should no longer generate between rooms. Black Market shop unchanged.
 4. Raft node now contains less dead-ends
 5. (FIX) fix bug where boxer could not be hit by Tachyon Accelerator beams

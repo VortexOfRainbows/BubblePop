@@ -24,7 +24,7 @@ public class EntKnight : KnightBoss
     }
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
-        data.BaseMaxLife = 120;
+        data.BaseMaxLife = 280;
         data.BaseMaxCoin = 25;
         data.BaseMinCoin = 25;
         data.Cost = 10;

@@ -21,7 +21,7 @@ public class IceGolem : Ent
         data.BaseMinCoin = 4;
         data.BaseMaxGem = 3;
         data.Cost = 6f;
-        data.WaveNumber = 9;
+        data.WaveNumber = 8;
         data.Rarity = 4;
     }
     public float AICounter = 0;

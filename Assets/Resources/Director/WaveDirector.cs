@@ -104,7 +104,7 @@ public static class WaveDirector
     }
     public static void FixedUpdate()
     {
-        if ((SkullEnemiesActive > 0 || WaveActive) && WaveNum >= 15)
+        if ((SkullEnemiesActive > 0 || WaveActive) && (WaveNum % 10 == 0 || BossWaveActive))
             AudioManager.SetMusic(AudioManager.BattleTheme, 1);
         if (!Main.FirstWaveStarted)
         {

@@ -13,13 +13,13 @@ public class EnemyBossDuck : EnemyDuck
     private int projectileTimer = -50;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
-        data.BaseMaxLife = 50;
+        data.BaseMaxLife = 60;
         data.BaseMaxCoin = 30;
         data.BaseMinCoin = 25;
         data.BaseMaxGem = 3;
         data.Cost = 10;
         data.Rarity = 5;
-        data.WaveNumber = 10;
+        data.WaveNumber = 11;
     }
     public override void AI()
     {

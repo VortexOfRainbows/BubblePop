@@ -15,11 +15,12 @@ public class BirdKnight : KnightBoss
         inlineThreshold = 0.05f;
         outlineSize *= 0.5f;
     }
-    public override float MoveSpeed => 0.13f;
+    public override float MoveSpeed => 0.13f * (1 + AccelerationTimer);
     public override float Inertia => 0.97f;
+    public float AccelerationTimer = 0;
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {
-        data.BaseMaxLife = 120;
+        data.BaseMaxLife = 270;
         data.BaseMaxCoin = 25;
         data.BaseMinCoin = 25;
         data.Cost = 10;
@@ -128,11 +129,22 @@ public class BirdKnight : KnightBoss
     {
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         Vector2 moveDir = GetPathfindingToPlayerNorm();
-        float distanceBeforeAttackInitiates = AIState == 0 ? 24 : 20;
+        float distanceBeforeAttackInitiates = AIState == 0 ? 26 : 18;
         if(AITimer > AttackDelay || AITimer < 0 || (HasLineOfSightWithTarget && toPlayer.magnitude < distanceBeforeAttackInitiates))
             AITimer++;
         else
             AITimer = 0;
+        if(toPlayer.magnitude > distanceBeforeAttackInitiates)
+        {
+            AccelerationTimer += Time.fixedDeltaTime * 0.4f;
+            AccelerationTimer = Mathf.Clamp(AccelerationTimer, 0, 0.5f + 0.5f * DifficultyLevel);
+        }
+        else
+        {
+            AccelerationTimer -= Time.fixedDeltaTime;
+            if (AccelerationTimer < 0)
+                AccelerationTimer = 0;
+        }
         if (AIState == 0) //ChargeAttack
         {
             if (AITimer > AttackDelay) // Begin winding up attack
@@ -161,9 +173,9 @@ public class BirdKnight : KnightBoss
                 else
                     HasPlayedChargeSound = false;
 
-                if (chargePercent >= 1f) 
+                if (chargePercent >= 1f)
                 {
-                    if(AITimer2 >= 0)
+                    if (AITimer2 >= 0)
                         AITimer2 = -DifficultyLevel;
                     AITimer = -110;
                     RB.velocity *= 0.5f;
@@ -204,7 +216,7 @@ public class BirdKnight : KnightBoss
                 if (AITimer == -1)
                 {
                     Vector2 norm = LockedInMoveDirection.normalized;
-                    if(DifficultyLevel != 3)
+                    if (DifficultyLevel != 3)
                     {
                         int count = DifficultyLevel == 1 ? 1 : 2;
                         for (int i = -count; i <= count; ++i)
@@ -233,9 +245,9 @@ public class BirdKnight : KnightBoss
             else //Default move behavior
                 DefaultMovement(moveDir);
         }
-        else if(AIState == 1) //ShotgunAttack
+        else if (AIState == 1) //ShotgunAttack
         {
-            if(AITimer >= AttackDelay)
+            if (AITimer >= AttackDelay)
             {
                 UpdateDirection(toPlayer.x);
                 RB.velocity *= Inertia * 0.95f;
@@ -243,9 +255,9 @@ public class BirdKnight : KnightBoss
                 float windUpPercent = (AITimer - AttackDelay) / FeatherThrowWindUpTime;
                 float throwPercent = (AITimer - AttackDelay - FeatherThrowWindUpTime) / FeatherThrowRate;
                 Vector2 ClawToPlayer = (Target.Position - (Vector2)ClawHand.transform.position).normalized;
-                if(throwPercent > 0.65f)
+                if (throwPercent > 0.65f)
                 {
-                    if(CanFireFeathers)
+                    if (CanFireFeathers)
                     {
                         float speed = DifficultyLevel * 2 + 1;
                         int count = (int)AITimer2 + 2;
@@ -263,12 +275,12 @@ public class BirdKnight : KnightBoss
                 if (throwPercent > 1)
                 {
                     int totalFeathers = DifficultyLevel * 2 + 1;
-                    if(AITimer2 < totalFeathers)
+                    if (AITimer2 < totalFeathers)
                     {
                         AITimer = AttackDelay + FeatherThrowWindUpTime + 10;
                         CanFireFeathers = true;
                     }
-                    else if(throwPercent > 1.5f)
+                    else if (throwPercent > 1.5f)
                     {
                         AITimer = 0;
                         AITimer2 = 0;

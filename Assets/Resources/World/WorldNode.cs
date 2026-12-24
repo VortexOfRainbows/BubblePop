@@ -190,11 +190,14 @@ public class WorldNode : MonoBehaviour
                     bool iAmSolid = ((Tile)tile).colliderType != Tile.ColliderType.None;
                     ref World.TileData existingTile = ref World.UnsafeGetTileData(v.x, v.y);
                     bool existingTileSolid = existingTile.IsSolid;
-                    bool canPlaceTile = !World.HasTile(v) || (existingTileSolid == iAmSolid); //If the world does not have a tile here currently, or the existing tile is the same solidness as me
-                    bool doNotPlaceSolid = !existingTileSolid && iAmSolid && !canPlaceTile; //If the existing tile is a floor tile, but I am solid, and I do not already have placement permission, place the tile as floor instead
-                    if(canPlaceTile || doNotPlaceSolid)
+                    bool alrHasTile = World.HasTile(v);
+                    bool canPlaceTile = !alrHasTile || (existingTileSolid == iAmSolid); //If the world does not have a tile here currently, or the existing tile is the same solidness as me
+                    bool doNotPlaceSolid = !existingTileSolid && !canPlaceTile && iAmSolid; //If the existing tile is a floor tile, but I am solid, and I do not already have placement permission, place the tile as floor instead
+                    if (canPlaceTile || doNotPlaceSolid)
                     {
                         var dualTile = tile.GetTileID();
+                        if (dualTile.IsLiquid && alrHasTile && !existingTileSolid)
+                            return;
                         bool iAmWall = dualTile.CountsAsWall();
                         //Might have to correct walls if painting over an existing tall wall.
                         //Another approach may be to move wall determination to a post-processing type layer, after all calculations have been done, such that tall walls.
