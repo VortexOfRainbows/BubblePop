@@ -421,7 +421,7 @@ public partial class World : MonoBehaviour
             }
             if(roomNumber == 8) // 8. BOSS (no features)
             {
-                crucibleRoom = forgeRoom = shopRoom = true; //For now it has features
+                crucibleRoom = forgeRoom = shopRoom = false;
                 largeRoom = true;
             }
             if (finalRoom)

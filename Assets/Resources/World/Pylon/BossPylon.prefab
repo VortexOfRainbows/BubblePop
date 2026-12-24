@@ -85,10 +85,12 @@ MonoBehaviour:
   PointerAlpha: -3
   Portal: {fileID: 5073240737405581928}
   sound: {fileID: 0}
-  WavesRequired: 2
+  WavesRequired: 1
   EndlessPylon: 0
   animCounter: 0
   CompleteAnimCounter: 0
+  BossType: 0
+  CanAutomaticallyActivate: 1
 --- !u!1 &5073240737405581928 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 345508249380879589, guid: 0b26dc147182f5244972d420c420ce32, type: 3}
