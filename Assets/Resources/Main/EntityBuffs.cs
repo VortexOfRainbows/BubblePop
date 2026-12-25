@@ -6,10 +6,14 @@ public partial class Entity : MonoBehaviour
     private BuffAnchorLayoutGroup BuffIconParent = null;
     public readonly List<Buff> buffs = new();
     private readonly List<BuffIcon> BuffIcons = new();
+    public virtual Vector2 BuffOffset => new(0, 2.5f);
     public void AddBuff<T>(float time, int stacks = 1) where T: Buff, new()
     {
         if(BuffIconParent == null)
+        {
             BuffIconParent = Instantiate(BuffIcon.BuffIconParentPrefab, transform, false).GetComponent<BuffAnchorLayoutGroup>();
+            BuffIconParent.transform.localPosition = BuffOffset;
+        }
         Buff existing = GetBuff<T>();
         if (existing == null)
         {

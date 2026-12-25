@@ -150,7 +150,7 @@ public class HumanKnight : KnightBoss
         Vector2 toPlayer = Target.Position - (Vector2)transform.position;
         float toPlayerMagnitude = toPlayer.magnitude;
         Vector2 moveDir = GetPathfindingToPlayerNorm();
-
+        int defenseBuffAmt = 0;
         if (AIState == 0) //Sword Swing
         {
             if (toPlayerMagnitude < 10 || AITimer > 0)
@@ -229,7 +229,6 @@ public class HumanKnight : KnightBoss
                 }
                 SetAnimationDefaults(0.05f);
                 DefaultMovement(moveDir);
-                DefenseStacks = 0;
                 if(toPlayerMagnitude > 12) //if my attack has not started and the player is far away, switch to shield bash state (to get closer to player)
                 {
                     AITimer = -100;
@@ -274,12 +273,11 @@ public class HumanKnight : KnightBoss
                     }
                     if (swingPercent < 1)
                     {
-                        DefenseStacks = 0;
                         AITimer++;
                     }
                     else
                     {
-                        DefenseStacks = DifficultyLevel;
+                        defenseBuffAmt = DifficultyLevel;
                     }
                     UpdateDirection(RB.velocity.x);
                     SetAnimationDefaults(1);
@@ -293,12 +291,10 @@ public class HumanKnight : KnightBoss
                             WindUpSword(1);
                             AITimer = 60;
                             AIState = 0;
-                            DefenseStacks = 0;
                         }
                         else if(swingPercent > 1)
                         {
-                            WindUpSword(swingPercent - 1);
-                            DefenseStacks = 1;
+                            defenseBuffAmt = 1;
                         }
                     }
                 }
@@ -313,7 +309,6 @@ public class HumanKnight : KnightBoss
             else
             {
                 AITimer2 = 0;
-                DefenseStacks = 0;
                 if (AITimer < 0)
                     AITimer++;
                 SetAnimationDefaults(0.05f);
@@ -325,6 +320,16 @@ public class HumanKnight : KnightBoss
                 }
             }
         }
+
+        if (defenseBuffAmt > 0)
+        {
+            if (TryGetBuff<Defense>(out Defense existing))
+                existing.Stacks = defenseBuffAmt;
+            else
+                AddBuff<Defense>(10000, defenseBuffAmt);
+        }
+        else
+            RemoveBuff<Defense>(-1);
         Plume.transform.LerpLocalEulerZ(Mathf.Clamp(RB.velocity.x * 10f * Utils.SignNoZero(Visual.transform.localScale.x) + RB.velocity.y * 10f, -20, 20), 0.1f);
     }
     public override void OnKill()
@@ -346,4 +351,5 @@ public class HumanKnight : KnightBoss
         DeathParticles(50, 0.5f, ColorHelper.LesserGray);
         AudioManager.PlaySound(SoundID.GhostDeath, transform.position, 1.1f, 0.25f);
     }
+    public override Vector2 BuffOffset => new(0, 3.5f);
 }

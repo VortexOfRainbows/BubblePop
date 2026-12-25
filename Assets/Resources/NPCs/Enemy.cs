@@ -487,6 +487,7 @@ public class Enemy : Entity, IImpactedByProjIFrames
         if (FramesAlive % 5 == 0)
             TargetAcquisitionUpdate();
         ResetBuffStats();
+        DefenseStacks = 0; //Defense stacks is reset in buff
         UpdateBuffs();
         if (ChampionType != -1 || HasBeenImplantedOnce)
             UpdateImplantShader();

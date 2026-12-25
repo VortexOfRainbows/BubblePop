@@ -80,10 +80,10 @@ public abstract class Buff
     }
     public virtual void RemoveStack(int stacksToRemove = 1)
     {
-        if(StackSeparately) //Completely remove the buff if it stacks separately
-        {
+        if(stacksToRemove < 0)
+            Stacks = 0;
+        else if(StackSeparately) //Completely remove the buff if it stacks separately
             Stacks = -1000;
-        }
         else
             Stacks -= stacksToRemove;
         if (Stacks <= 0)
@@ -245,4 +245,15 @@ public class OmniBoost : Buff
         }
     }
     public override bool StackSeparately => true;
+}
+public class Defense : Buff
+{
+    public override void Update(Entity e)
+    {
+        if (e is Enemy enemy)
+        {
+            enemy.DefenseStacks += Stacks;
+        }
+    }
+    public override bool StackSeparately => false;
 }
