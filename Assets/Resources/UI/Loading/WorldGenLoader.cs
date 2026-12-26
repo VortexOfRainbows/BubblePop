@@ -7,7 +7,6 @@ using System.Collections;
 
 public class WorldGenLoader : MonoBehaviour
 {
-    public static WorldGenLoader Instance { get; private set; }
     public void LoadScene(int sceneID)
     {
         StartCoroutine(LoadSceneAsync(sceneID));
@@ -15,7 +14,7 @@ public class WorldGenLoader : MonoBehaviour
     IEnumerator LoadSceneAsync(int sceneID)
     {
         AsyncOperation operation = SceneManager.LoadSceneAsync(sceneID);
-        LoadingScreen.SetActive(true);
+        ResetLoader(); //Arbitrary Number To Reset The Loading Screen
         while (!operation.isDone)
             yield return null;
     }
@@ -31,21 +30,15 @@ public class WorldGenLoader : MonoBehaviour
     private float targetProgress = 0f;
     public float ProgressFollower { get; private set; }
 
-    public void WorldLoader(int maxSteps)
+    public void ResetLoader(int maxSteps = 1)
     {
-        currentStep = 0;
+        ProgressFollower = currentStep = 0;
         totalSteps = maxSteps;
+        Update();
         LoadingScreen.SetActive(true);
-    }
-    public void Start()
-    {
-        Instance = this;
     }
     public void Update() // TODO: Check if step has changed so that it can surge past
     {
-        Instance = this;
-        if (!LoadingScreen.activeSelf) return;
-
         targetProgress = (float)currentStep / totalSteps;
 
         if (ProgressFollower < (float)(currentStep - 1) / totalSteps)

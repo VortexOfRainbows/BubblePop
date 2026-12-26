@@ -86,7 +86,7 @@ public partial class World : MonoBehaviour
     public static readonly List<WavePylon> Pylons = new();
     public static WarpPylon FinalPylon { get; private set; }
     public static readonly List<Roadblock> Roadblocks = new();
-    public WorldGenLoader WorldLoader;
+    public static WorldGenLoader WorldLoader => Main.UIManager.LoadingScript;
     public void FirstInitialization()
     {
         OriginalNodeCount = nodes.Count;
@@ -113,9 +113,9 @@ public partial class World : MonoBehaviour
         System.Diagnostics.Stopwatch watch = new();
         watch.Start();
 
-        FrameBudgeter = new FrameBudget(10);
-        WorldLoader.WorldLoader(7);
         FinishedLoadingWorld = false;
+        WorldLoader.ResetLoader(7);
+        FrameBudgeter = new FrameBudget(10);
 
         WorldgenStep_Reset(firstInit, watch);
 
