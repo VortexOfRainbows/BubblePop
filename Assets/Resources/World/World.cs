@@ -86,7 +86,7 @@ public partial class World : MonoBehaviour
     public static readonly List<WavePylon> Pylons = new();
     public static WarpPylon FinalPylon { get; private set; }
     public static readonly List<Roadblock> Roadblocks = new();
-    public static WorldGenLoader WorldLoader => Main.UIManager.LoadingScript;
+    public static WorldGenLoader WorldLoader => WorldGenLoader.Instance;
     public void FirstInitialization()
     {
         OriginalNodeCount = nodes.Count;
@@ -127,10 +127,6 @@ public partial class World : MonoBehaviour
         catch (OperationCanceledException)
         {
             Debug.Log("ERROR WITH LOADING SCREEN");
-        }
-        finally
-        {
-            await WorldLoader.LoadFinished();
         }
     }
     public void WorldgenStep_Reset(bool firstInit, System.Diagnostics.Stopwatch watch)

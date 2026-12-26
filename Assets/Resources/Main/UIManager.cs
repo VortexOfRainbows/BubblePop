@@ -21,7 +21,6 @@ public partial class Main : MonoBehaviour
         public Canvas MainCanvas, ScalingHelperCanvas;
         public GameObject PauseMenu, DebugMenu, MultiplayerMenu;
         public TextMeshProUGUI DeadHighscoreText;
-        public WorldGenLoader LoadingScript;
         public void OpenMultiplayerMenu(bool pause)
         {
             if (pause)
@@ -91,7 +90,7 @@ public partial class Main : MonoBehaviour
         public static void Play(int scene)
         {
             CoinManager.AfterDeathReset();
-            UIManager.LoadingScript.LoadScene(scene);
+            WorldGenLoader.Instance.LoadScene(scene);
             UnpauseGame();
             StaticPlaySound();
         }

@@ -4,11 +4,12 @@ public class PersistentGameObjectLoader : MonoBehaviour
 {
     public static GameObject CompendiumPrefab => Resources.Load<GameObject>("UI/Compendium/CompendiumCanvas");
     public static GameObject SettingsPrefab => Resources.Load<GameObject>("UI/Settings/Settings");
+    public static GameObject LoadingScreenPrefab => Resources.Load<GameObject>("UI/Loading/LoadingCanvas");
     //public static GameObject CursorFollowerPrefab => Resources.Load<GameObject>("UI/Cursor/CursorCanvas");
     public static PersistentGameObjectLoader Instance { get; private set; }
     private GameObject CompendiumCanvas;
     private GameObject SettingsCanvas;
-    private GameObject CursorFollowerCanvas;
+    private GameObject LoadingScreen;
     private void Start()
     {
         if(Instance == null)
@@ -26,7 +27,7 @@ public class PersistentGameObjectLoader : MonoBehaviour
     {
         LoadCompendium();
         LoadSettings();
-        //LoadCursorThing();
+        PrepareLoadScreen();
     }
     private void LoadCompendium()
     {
@@ -44,10 +45,11 @@ public class PersistentGameObjectLoader : MonoBehaviour
         //c.worldCamera = CameraManager.UICamera;
         SettingsCanvas.GetComponent<SettingsMenu>().Init();
     }
-    //private void LoadCursorThing()
-    //{
-    //    CursorFollowerCanvas = Instantiate(CursorFollowerPrefab, transform);
-    //}
+    private void PrepareLoadScreen()
+    {
+        LoadingScreen = Instantiate(LoadingScreenPrefab, transform);
+        WorldGenLoader.Instance = LoadingScreen.GetComponent<WorldGenLoader>();
+    }
     public void Update()
     {
         bool isMainMenu = Main.SceneMainMenu;

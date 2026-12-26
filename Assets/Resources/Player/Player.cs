@@ -513,7 +513,7 @@ public partial class Player : Entity
     {
         Vector2 velocity = RB.velocity;
         float cSpeed = speed * MoveSpeedMod;
-        if (DialogueController.DialogueMenuOpen)
+        if (DialogueController.DialogueMenuOpen || !WorldGenLoader.FinishedLoading)
         {
             cSpeed = 0;
             velocity *= 0.95f;
