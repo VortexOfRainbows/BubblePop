@@ -108,6 +108,8 @@ public partial class World : MonoBehaviour
     private FrameBudget FrameBudgeter;
     public async void ResetWorld(bool firstInit)
     {
+        if (Main.GamePaused)
+            Main.UnpauseGame();
         System.Diagnostics.Stopwatch watch = new();
         watch.Start();
 

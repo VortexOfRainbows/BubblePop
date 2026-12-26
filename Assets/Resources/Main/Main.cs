@@ -229,6 +229,8 @@ public partial class Main : MonoBehaviour
         bool isMainMenu = SceneMainMenu;
         if (!isMainMenu)
         {
+            if (!World.FinishedLoadingWorld)
+                return;
             if (UIManager.MultiplayerMenu == null || !UIManager.MultiplayerMenu.activeSelf)
             {
                 if (WarpUI.IsCurrentlyOpen)
