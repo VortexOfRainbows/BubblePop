@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.Tilemaps;
-using static UnityEditor.PlayerSettings;
 
 public partial class World : MonoBehaviour
 {
