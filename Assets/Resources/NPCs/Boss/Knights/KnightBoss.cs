@@ -64,10 +64,13 @@ public abstract class KnightBoss : Enemy
             originalPosition = transform.position;
         }
         MyCollider.enabled = false;
-        SpriteRenderer[] visualChildren = GetChildRenderers();
-        InitializeSecondarySpriteArray(visualChildren, Border1);
-        InitializeSecondarySpriteArray(visualChildren, Border2);
-        InitializeSecondarySpriteArray(visualChildren, Border3);
+        if(!IsDummy)
+        {
+            SpriteRenderer[] visualChildren = GetChildRenderers();
+            InitializeSecondarySpriteArray(visualChildren, Border1);
+            InitializeSecondarySpriteArray(visualChildren, Border2);
+            InitializeSecondarySpriteArray(visualChildren, Border3);
+        }
     }
     public void ResetAssemblePositions()
     {

@@ -19,7 +19,7 @@ public class HumanKnight : KnightBoss
     public override void ModifyUIOffsets(ref Vector2 offset, ref float scale)
     {
         scale *= 0.545f;
-        offset.x += 0.725f;
+        offset.x += 0.8f;
         offset.y -= 1.05f;
     }
     public override float MoveSpeed => 0.075f + DifficultyLevel * 0.05f;

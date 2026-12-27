@@ -19,8 +19,8 @@ public class EntKnight : KnightBoss
     public override void ModifyUIOffsets(ref Vector2 offset, ref float scale)
     {
         offset.y -= 0.25f;
-        offset.x -= 0.4f;
-        scale *= 0.9f;
+        offset.x -= 0.3f;
+        scale *= 0.875f;
     }
     public override void InitStatics(ref EnemyID.StaticEnemyData data)
     {

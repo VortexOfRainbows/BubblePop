@@ -31,6 +31,8 @@ Need to do:
 6. Roof system for lighting (this will be slightly less torturous than previously expected... hopefully)
 7. Death screen to include score tallies related to stuff you obtained
 8. Knight Bosses Balancing: you can typically amass ~45 powers before the boss (so make sure to take this into account for testing room)
+9. Add the Shadow Bird boss
+10. Maybe maintain zoom-out in boss fights?
 
 Multiplayer Task List:
 1. Controller support (for oil king ability), and in general...
@@ -41,12 +43,19 @@ Bug Watchlist:
 1. (This should've been fixed with the wave card rework, but keep an eye out for this) With pause on card select off, enemies appear strangely offset from their cards (seemingly only minez can replicate this)
 2. Soup sometimes causes power numbers to spazz out
 3. Secret rooms can sometimes attach to water making them currently inaccessible
+4. Sometimes red border between stages is not appearing (idk how to replicate this right now)
 
 Sounds Needed:
 1. Debuff detonation (fire)
 2. Ice breaking
 
 Done: 	
+
+12/27/26
+1. Shop subnodes are actually removed, now (except for the Black Market and Single Pedestal)
+2. Ent Knight now has a slightly bigger Plume
+3. Knight Bosses in the compendium no longer have red outlines
+4. Slightly adjust UI offsets for Ent and Human knight.
 
 -- Dev 4.1 Released on Steam --
 
