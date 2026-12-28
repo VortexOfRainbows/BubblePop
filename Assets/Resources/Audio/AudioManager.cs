@@ -104,12 +104,18 @@ public class AudioManager : MonoBehaviour
         //    MusicSource.Play();
         //}
         ResetToSceneMusic();
+        AmbientMusicCheck();
     }
     public static void ResetToSceneMusic()
     {
         CurrentTheme = SceneManager.GetActiveScene().buildIndex == 0 ? MenuTheme :
             Lighting.IsNight ? NightTheme : MeadowTheme;
         MusicPriority = 0;
+    }
+    public static void AmbientMusicCheck()
+    {
+        if ((WaveDirector.SkullEnemiesActive > 0 || WaveDirector.WaveActive) && (WaveDirector.WaveNum % 10 == 0 || WaveDirector.BossWaveActive))
+            SetMusic(BattleTheme, 1);
     }
     public static void SetMusic(AudioClip Music, int Priority = 1)
     {
