@@ -676,6 +676,19 @@ public partial class World : MonoBehaviour
                 RoadblockTilemap.SetTile(new(ttop, DepthTile, c, Matrix4x4.identity), true);
             if (SolidTile(tbot))
                 RoadblockTilemap.SetTile(new(tbot, DepthTile, c, Matrix4x4.identity), true);
+            //ref TileData left = ref UnsafeGetTileData(pos.x - 1, pos.y);
+            //ref TileData right = ref UnsafeGetTileData(pos.x + 1, pos.y);
+            //ref TileData top = ref UnsafeGetTileData(pos.x, pos.y + 1);
+            //ref TileData bot = ref UnsafeGetTileData(pos.x, pos.y - 1);
+            //Color c = RoadblockColor(data.ProgressionNumber);
+            //if (left.IsSolid && left.ProgressionNumber == 0)
+            //    RoadblockTilemap.SetTile(new(new Vector3Int(pos.x - 1, pos.y), DepthTile, c, Matrix4x4.identity), true);
+            //if (right.IsSolid && right.ProgressionNumber == 0)
+            //    RoadblockTilemap.SetTile(new(new Vector3Int(pos.x + 1, pos.y), DepthTile, c, Matrix4x4.identity), true);
+            //if (top.IsSolid && top.ProgressionNumber == 0)
+            //    RoadblockTilemap.SetTile(new(new Vector3Int(pos.x, pos.y + 1), DepthTile, c, Matrix4x4.identity), true);
+            //if (bot.IsSolid && bot.ProgressionNumber == 0)
+            //    RoadblockTilemap.SetTile(new(new Vector3Int(pos.x, pos.y - 1), DepthTile, c, Matrix4x4.identity), true);
         }
         if (data.TileType.CountsAsWall())
         {

@@ -205,7 +205,7 @@ public class WorldNode : MonoBehaviour
                         //For now we will continue to use the current approach until bugs appear or functionality is needed .
                         World.SetTile(v, dualTile, iAmWall ? 2 : iAmSolid && !doNotPlaceSolid ? 1 : 0);
                         ref World.TileData data = ref World.SafeGetTileData(v);
-                        if (canPlaceTile && data.ProgressionNumber == 0)
+                        if (canPlaceTile && data.ProgressionNumber == 0) //Ungenerated tiles have progression number 0
                         {
                             data.ProgressionNumber = GenerationNumber;
                             data.IsRoadblock = IsSubNode;
@@ -448,12 +448,12 @@ public class WorldNode : MonoBehaviour
                         if (existingTile.IsLiquid)
                         {
                             tile2 = TileID.Grass;
-                            CountAsRoadblocks = false;
+                            CountAsRoadblocks = false; //Don't put roadblocks on liquid tiles, as that can make the bounds of the area inconsistent
                         }
                         else if(existingTile.CountsAsWall() || data.TileHeightLevel == 2)
                         {
                             tile2 = existingTile.CountsAsWall() ? existingTile.MyTileVariant() : existingTile;
-                            data.TileHeightLevel = 0;
+                            //data.TileHeightLevel = 0;
                         }
                         else if ((existingTile == TileID.Dirt || existingTile == TileID.Grass) && !tile.IsLiquid)
                         {
@@ -463,11 +463,16 @@ public class WorldNode : MonoBehaviour
                         {
                             tile2 = existingTile;
                         }
+                        if(data.IsSolid)
+                            CountAsRoadblocks = false; //Don't put roadblocks on tiles broken in the room
                         World.SetTile(v, tile2, 0);
                     }
-                    data.IsRoadblock = CountAsRoadblocks; //Don't put roadblocks on liquid tiles, as that can make the bounds of the area inconsistent
-                    data.ProgressionNumber = GenerationNumber;
-                    World.CreateRoadblockTileVisuals(v, ref data);
+                    if(CountAsRoadblocks)
+                    {
+                        data.IsRoadblock = true;
+                        data.ProgressionNumber = GenerationNumber;
+                        World.CreateRoadblockTileVisuals(v, ref data);
+                    }
                     canGenerate = true;
                 }
                 if (i == 0 && j == 0 && canGenerate)

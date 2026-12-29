@@ -43,8 +43,6 @@ Bug Watchlist:
 1. (This should've been fixed with the wave card rework, but keep an eye out for this) With pause on card select off, enemies appear strangely offset from their cards (seemingly only minez can replicate this)
 2. Soup sometimes causes power numbers to spazz out
 3. Secret rooms can sometimes attach to water making them currently inaccessible
-4. Sometimes red border between stages is not appearing
-	1. This seems to be a product of when paths are bridged over water. It removes the roadblock visual, but not the roadblock itself.
 
 Sounds Needed:
 1. Debuff detonation (fire)
@@ -58,6 +56,10 @@ Done:
 3. Knight Bosses in the compendium no longer have red outlines
 4. Slightly adjust UI offsets for Ent and Human knight.
 5. Adjusted logic for when boss music plays, which should fix some bugs where it wasn't playing on high framerate
+6. Fix bug where the bridge tiles were considered border tiles even when they showed no border visual
+7. Roadblock/Border generation no longer converts solid tiles on nodes into borders
+	1. Generally, this means the playable area should be larger and detached/isolated border segments should no longer appear in the middle of nodes.
+	2. On some nodes where playable areas had large amounts of solid tiles, this might create situations where you can play inside the path, but this should generally be okay
 
 -- Dev 4.1 Released on Steam --
 
