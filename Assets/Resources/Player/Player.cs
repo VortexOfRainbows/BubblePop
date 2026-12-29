@@ -763,6 +763,8 @@ public partial class Player : Entity
                 else
                     size = 16;
             }
+            if(Main.CurrentPylon != null && Main.CurrentPylon is BossPylon bp && !bp.Purified)
+                size = 20;
             PlayerCameraFollower.Set(average, size, 0.1f, 0.03f, 0);
         }
         ImmuneFlashing();

@@ -48,7 +48,7 @@ public class BreakableObject : MonoBehaviour, IImpactedByProjIFrames
     }
     public void ReceiveProjectileImpact(Projectile p)
     {
-        if (AlreadyBroken)
+        if (AlreadyBroken || World.Hub())
             return;
         if (!p.SpecializedImmuneFrames.Contains(this) && ((p.Damage > 0 && p.Friendly) || p.Hostile))
         {

@@ -66,7 +66,7 @@ public partial class World : MonoBehaviour
     public static World Instance => m_Instance == null ? (m_Instance = FindFirstObjectByType<World>()) : m_Instance;
     private static World m_Instance;
     private static WorldTilemap RealTileMap => Instance.Tilemap;
-    public static bool IsInHub() => Instance.IsHubWorld;
+    public static bool Hub() => Instance.IsHubWorld;
     [SerializeField] private bool IsHubWorld = false;
     [SerializeField] private WorldTilemap Tilemap;
     [SerializeField] private Tilemap DepthTilemap, RoadblockTilemap, InverseRoadblockMap, OcclusionMap, WaterCollisionMap;
