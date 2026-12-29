@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using UnityEditor.ShaderKeywordFilter;
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.Tilemaps;
@@ -65,6 +66,8 @@ public partial class World : MonoBehaviour
     public static World Instance => m_Instance == null ? (m_Instance = FindFirstObjectByType<World>()) : m_Instance;
     private static World m_Instance;
     private static WorldTilemap RealTileMap => Instance.Tilemap;
+    public static bool IsInHub() => Instance.IsHubWorld;
+    [SerializeField] private bool IsHubWorld = false;
     [SerializeField] private WorldTilemap Tilemap;
     [SerializeField] private Tilemap DepthTilemap, RoadblockTilemap, InverseRoadblockMap, OcclusionMap, WaterCollisionMap;
     public Tilemap LightingTilemapFront;
@@ -109,6 +112,7 @@ public partial class World : MonoBehaviour
     {
         if (Main.GamePaused)
             Main.UnpauseGame();
+
         System.Diagnostics.Stopwatch watch = new();
         watch.Start();
 
@@ -130,6 +134,12 @@ public partial class World : MonoBehaviour
     }
     public void WorldgenStep_Reset(bool firstInit, System.Diagnostics.Stopwatch watch)
     {
+        if (IsHubWorld)
+        {
+            uint HubWorldRandSeed = 1337;
+            UnityEngine.Random.InitState((int)HubWorldRandSeed);
+            Utils.rand.InitState(HubWorldRandSeed);
+        }
         Main.PylonProgressionNumber = 0;
         if (!firstInit)
         {
@@ -155,9 +165,6 @@ public partial class World : MonoBehaviour
     }
     private async Task GenerateWorldAsync(bool firstInit, System.Diagnostics.Stopwatch watch)
     {
-        //UnityEngine.Random.InitState(1337);
-        //Utils.rand.InitState(1337);
-
         for (int s = 0; s <= WorldLoader.totalSteps; ++s)
         {
             switch (WorldLoader.currentStep = s)
@@ -310,6 +317,8 @@ public partial class World : MonoBehaviour
                 prevNode = node;
             }
         }
+        if (IsHubWorld)
+            return;
         FinalProgNumber = (NodesToGenerate < 1 ? (byte)0 : (byte)(NodesToGenerate - 1)); //Minus 1 as the final node is never cleared. the first node starts cleared
         if (prevNode == null)
             throw new System.Exception("BUBBLE: FAILED TO FIND STARTING PROCEDURAL NODE");
@@ -504,8 +513,8 @@ public partial class World : MonoBehaviour
             prevNode = node;
             await FrameBudgeter.YieldIfNeeded();
         }
-        PlaceBonusNodes();
-        GenerateBonusNodes();
+        if (!IsHubWorld)
+            PlaceBonusNodes();
     }
     public void PlaceBonusNodes()
     {
@@ -584,10 +593,6 @@ public partial class World : MonoBehaviour
 
         Vector2 dir = (Vector2)n.transform.position - new Vector2(bestEndLocation.x, bestEndLocation.y);
         node.GeneratePath(new Vector2(bestEndLocation.x, bestEndLocation.y) * 2, (Vector2)n.transform.position - dir.normalized * 10, false, -1);
-    }
-    public void GenerateBonusNodes()
-    {
-
     }
     public async Task CreateWorldOuterFill()
     {

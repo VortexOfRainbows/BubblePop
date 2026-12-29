@@ -43,6 +43,7 @@ Bug Watchlist:
 1. (This should've been fixed with the wave card rework, but keep an eye out for this) With pause on card select off, enemies appear strangely offset from their cards (seemingly only minez can replicate this)
 2. Soup sometimes causes power numbers to spazz out
 3. Secret rooms can sometimes attach to water making them currently inaccessible
+4. When the knights get damaged too much, they go invisible for some reason?
 
 Sounds Needed:
 1. Debuff detonation (fire)
@@ -50,7 +51,10 @@ Sounds Needed:
 
 Done: 	
 
-12/26/26 to 12/27/26
+12/28/26
+1. WIP getting the hubworld to generate properly!
+
+12/26/26 to 12/28/26
 1. Shop subnodes are actually removed, now (except for the Black Market and Single Pedestal)
 2. Ent Knight now has a slightly bigger Plume
 3. Knight Bosses in the compendium no longer have red outlines
@@ -60,6 +64,7 @@ Done:
 7. Roadblock/Border generation no longer converts solid tiles on nodes into borders
 	1. Generally, this means the playable area should be larger and detached/isolated border segments should no longer appear in the middle of nodes.
 	2. On some nodes where playable areas had large amounts of solid tiles, this might create situations where you can play inside the path, but this should generally be okay
+8. Raft node is now slightly bigger in a few areas
 
 -- Dev 4.1 Released on Steam --
 

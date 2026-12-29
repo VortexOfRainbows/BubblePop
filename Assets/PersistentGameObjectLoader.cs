@@ -10,7 +10,7 @@ public class PersistentGameObjectLoader : MonoBehaviour
     private GameObject CompendiumCanvas;
     private GameObject SettingsCanvas;
     private GameObject LoadingScreen;
-    private void Start()
+    private void Awake()
     {
         if(Instance == null)
         {
