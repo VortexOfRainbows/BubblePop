@@ -623,26 +623,23 @@ public partial class Player : Entity
     public override void OnFixedUpdate()
     {
         //Debug.Log(World.GetTileData(World.RealTileMap.Map.WorldToCell(transform.position)).testID);
-
-
         Body.Player = Accessory.Player = Weapon.Player = Hat.Player = this; //There's probably a better way to do this
-        if (!HasRunStartingGear && Main.FirstWaveStarted)
-        {
-            foreach (Equipment e in Equips)
-            {
-                e.OnStartWith();
-                e.TotalTimesUsed = e.TotalTimesUsed + 1;
-            }
-            HasRunStartingGear = true;
-            //HasAttacked = false;
-            TimesHitThisRun = 0;
-            DifferentTypesOfSkullEnemiesZappedThisRun.Clear();
-            DifferentTypesOfInfectedEnemiesKilledThisRun.Clear();
-            RocksKilledThisRun = 0;
-        }
-        WaveDirector.FixedUpdate();
         if (!HasRunStartingGear)
         {
+            if(Main.AllowGameworldInteractions() && CharacterSelect.Instance.HasLoaded)
+            {
+                foreach (Equipment e in Equips)
+                {
+                    e.OnStartWith();
+                    e.TotalTimesUsed = e.TotalTimesUsed + 1;
+                }
+                HasRunStartingGear = true;
+                //HasAttacked = false;
+                TimesHitThisRun = 0;
+                DifferentTypesOfSkullEnemiesZappedThisRun.Clear();
+                DifferentTypesOfInfectedEnemiesKilledThisRun.Clear();
+                RocksKilledThisRun = 0;
+            }
             MaxLife = Life = Shield = 0;
             //These must go in a certain order, since body establishes the health first, so dont change this to a for loop
             Body.ModifyLifeStats(ref MaxLife, ref Life, ref Shield);
@@ -654,12 +651,13 @@ public partial class Player : Entity
                 MaxLife += 2;
                 Life += 2;
             }
-            if(InstanceID == 0)
+            if (InstanceID == 0)
                 PlayerStatUI.SetHeartsToPlayerLife();
-            if(CharacterSelect.Instance != null && CharacterSelect.Instance.HasLoaded)
+            if (CharacterSelect.Instance != null && CharacterSelect.Instance.HasLoaded)
                 ModifyAscensionLevel(0); //Might be better to move this to the place where body is set or changed, but this works for now.
             RequestColorReload();
         }
+        WaveDirector.FixedUpdate();
         UpdatePowerUps();
         UpdateBuffs();
         HomingRangeSqrt = Mathf.Sqrt(HomingRange);

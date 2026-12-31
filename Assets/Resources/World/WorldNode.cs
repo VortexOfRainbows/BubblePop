@@ -452,10 +452,11 @@ public class WorldNode : MonoBehaviour
                         }
                         else if(existingTile.CountsAsWall() || data.TileHeightLevel == 2)
                         {
-                            tile2 = existingTile.CountsAsWall() ? existingTile.MyTileVariant() : existingTile;
-                            //data.TileHeightLevel = 0;
+                            tile2 = existingTile.CountsAsWall() ? existingTile.MyTileVariant() : existingTile; 
+                            if (tile2 == TileID.Dirt || tile2 == TileID.Grass)
+                                tile2 = tile;
                         }
-                        else if ((existingTile == TileID.Dirt || existingTile == TileID.Grass) && !tile.IsLiquid)
+                        else if (existingTile == TileID.Dirt || existingTile == TileID.Grass)
                         {
                             tile2 = tile;
                         }

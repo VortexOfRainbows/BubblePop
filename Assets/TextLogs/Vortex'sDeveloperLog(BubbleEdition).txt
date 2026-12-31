@@ -33,6 +33,8 @@ Need to do:
 8. Knight Bosses Balancing: you can typically amass ~45 powers before the boss (so make sure to take this into account for testing room)
 9. Add the Shadow Bird boss
 10. Special Visual Opacity should effect thunder bubbles
+11. Menu buttons from game world should navigate back to Hub/Farm, rather than main menu (only let hub/farm go to main menu)
+12. Hub world needs "boss rush"/"boss test" capability
 
 Multiplayer Task List:
 1. Controller support (for oil king ability), and in general...
@@ -48,6 +50,7 @@ Bug Watchlist:
 Sounds Needed:
 1. Debuff detonation (fire)
 2. Ice breaking
+3. Knight boss SFX
 
 Done: 	
 
@@ -55,9 +58,15 @@ Done:
 1. WIP getting the hubworld to generate properly!
 	1. Hub NPCs do not spawn unless unlocked, have special dialogue
 	2. Dialogue is now stored in a more readable format internally, which should make development easier!
-	3. WIP Hubworld to gameworld transition
+	3. WIP Hubworld to Gameworld transition
 	4. Character selected from Hub is locked in game world
 2. Screen remains zoomed out during boss fights!
+3. When loading the game from Hub, the following things now happen:
+	1. Character is locked (no character select screen in the game world)
+		1. Also locks ascensions
+	2. Keys can now be picked up immediately in the Gameworld instead of after the first pylon
+	3. On-start powers now immediately give their starting yields
+4. When loading the Gameworld directly through unity, the old systems still work.
 
 12/26/26 to 12/28/26
 1. Shop subnodes are actually removed, now (except for the Black Market and Single Pedestal)

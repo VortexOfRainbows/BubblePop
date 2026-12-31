@@ -68,7 +68,7 @@ public class PlayerStatUI : MonoBehaviour
     }
     public void Update()
     {
-        if(Main.FirstWaveStarted)
+        if(Main.AllowGameworldInteractions() && Player.Instance != null)
         {
             CurrencyParent.gameObject.SetActive(true);
             moneyText.text = $"${CoinManager.CurrentCoins}";
