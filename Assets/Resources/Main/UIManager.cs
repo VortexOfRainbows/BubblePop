@@ -79,14 +79,9 @@ public partial class Main : MonoBehaviour
         {
             Play(SceneManager.GetActiveScene().buildIndex);
         }
-        public static void Play()
-        {
-            Play(1);
-        }
-        public static void PlayMult()
-        {
-            Play(2);
-        }
+        public static void Play() => Play(1);
+        public static void PlayMult() => Play(2);
+        public static void PlayHub() => Play(3);
         public static void Play(int scene)
         {
             CoinManager.AfterDeathReset();

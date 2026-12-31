@@ -58,7 +58,7 @@ public class StandardButton : Button
     {
         Dictionary<ButtonDestinationType, UnityEngine.Events.UnityAction> ButtonToActionDict = new();
         ButtonToActionDict[ButtonDestinationType.None] = DoNothing;
-        ButtonToActionDict[ButtonDestinationType.Play] = Main.CanvasManager.Play;
+        ButtonToActionDict[ButtonDestinationType.Play] = Main.CanvasManager.PlayHub;
         ButtonToActionDict[ButtonDestinationType.LocalMultiplayer] = Main.CanvasManager.PlayMult;
         ButtonToActionDict[ButtonDestinationType.Resume] = Main.CanvasManager.Resume;
         ButtonToActionDict[ButtonDestinationType.ReturnToMenu] = Main.CanvasManager.MainMenu;

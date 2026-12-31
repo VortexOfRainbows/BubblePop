@@ -770,7 +770,14 @@ public partial class World : MonoBehaviour
         if(RunOnceFirstQuest)
         {
             RunOnceFirstQuest = false;
-            WaveMeter.Instance.AddQuest(new Quest.QuestData("Activate the first Pylon,", "Distance: 0", Quest.QuestType.ActivatePylon));
+            if(IsHubWorld)
+            {
+                WaveMeter.Instance.AddQuest(new Quest.QuestData("Teleport to the destabilized area,", "Distance: 0", Quest.QuestType.Escape));
+            }
+            else
+            {
+                WaveMeter.Instance.AddQuest(new Quest.QuestData("Activate the first Pylon,", "Distance: 0", Quest.QuestType.ActivatePylon));
+            }
         }
     }
     public void LateUpdate()

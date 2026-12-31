@@ -85,14 +85,14 @@ public class WarpUI : MonoBehaviour
                 ChooseContinueButton = true;
         }
     }
-    public void OnContinue()
+    public static void OnContinue()
     {
         Close();
         Player.GameWin();
         //Reset world
         World.Instance.ResetWorld(false);
     }
-    public void OnEnd()
+    public static void OnEnd()
     {
         Close();
         Player.GameWin();
