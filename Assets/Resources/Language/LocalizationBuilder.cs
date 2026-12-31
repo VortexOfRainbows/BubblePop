@@ -40,11 +40,11 @@ public static class Localization
 #endif
         }
     }
-    public static string TryGetVariant(string key, string variant)
+    public static string GetWithFallback(string fallbackString, string VariantString)
     {
-        if(TryGet(key + variant, out string ret)) 
+        if(TryGet(VariantString, out string ret)) 
             return ret;
-        return Get(key);
+        return Get(fallbackString);
     }
     public static bool TryGet(string key, out string value)
     {

@@ -1922,71 +1922,175 @@
   }
   Dialogue:
   {
-    GachaponShop1_1: Welcome to my shop!
-    GachaponShop1_2: (player) (focused) I'm here for powers.
-    GachaponShop1_3: (proud) You've come to the right place!
-    GachaponShop1_2B: (player) (focused) It's urgent, I need powers to help with the invaders!
-    GachaponShop1_3B: (devious) Don't think I'll give you a discount just 'cause you're saving the world.
-    GachaponShop1_1G: What brings a good looker like yourself to my establishment?
-    GachaponShop1_2G: (player) (proud) For some quality wares, of course!
-    GachaponShop1_2F: (player) (wow) Wow you got some poppin' good stuff in here!
-    GachaponShop1_3F: (proud) You've got a keen eye, kid!
-    GachaponShop1_1T: Still need more powers?
-    GachaponShop1_2T: (player) (serious) Obviously.
-    GachaponShop1_3T: (skip)
-    GachaponShop1_1K: (skeptical) Never thought I'd see you purchase from me!
-    GachaponShop1_2K: (player) (sad) Consider it a sign of the times.
-    GachaponShop1_3K: (skip)
-    GachaponShop2_1: (proud) Supersale! 50% off, get your powers now!
-    GachaponShop2_2: (skip)
-    GachaponShop2_3: (player) (doubtful) These prices don't look any lower?
-    GachaponShop2_4: (skip)
-    GachaponShop2_5: (devious) There was a 100% markup before you got here.
-    GachaponShop2_3T: (player) (mad) . . .
-    GachaponShop2_5T: (devious) Yeah, I'm lying. Teehee!
-    GachaponShop2_2G: (devious) There was a 100% markup before you got here.
-    GachaponShop2_3G: (player) (money) A discount after a markup! You know some great business practices!
-    GachaponShop2_5G: (proud) You flatter me!
-    GachaponShop2_2K: (devious) There was a 100% markup before you got here.
-    GachaponShop2_3K: (player) (amused) You make me look like a saint.
-    GachaponShop2_5K: (skip)
-    GachaponShop3_1: (money) Got cash? Spend it all!
-    GachaponShop3_2: (skip)
-    GachaponShop3_2T: (player) (eureka) I'll consider it.
-    GachaponShop3_2K: (player) (puffed) We'd be here all day.
-    GachaponShop4_1: (player) (dazed) How can you be at all these shops at once?
-    GachaponShop4_2: (devious) Don't question it!
-    GachaponShop4_3: (skip)
-    GachaponShop4_1F: (player) (grin) You must be fast, running between all these shops all day!
-    GachaponShop4_2F: (devious)I use portals.
-    GachaponShop4_3F: (player) (exasperated) PORTALS!?
-    GachaponShop4_1T: (player) (eureka) Curious. How are you able run all these shops simultaneously?
-    GachaponShop4_2T: (money) Franchising, of course!
-    GachaponShop4_3T: (mad) (player) . . .
-    GachaponShop4_1K: (player) (stove) How are you able run all these shops simultaneously?
-    GachaponShop4_2K: (desuwa) Not telling you~! It's a trade secret~!
-    GachaponShop4_1G: (player) (proud) What's in stock?
-    GachaponShop4_2G: (proud) High-quality wares, of course!
-    GachaponMansion1_1: (proud) Welcome to my forest mansion! Make yourself at home!
-    GachaponMansion1_2: (player) (focused) No time! There's invaders here!
-    GachaponMansion1_3: (disappointed) A shame.
-    GachaponMansion1_1T: Thought Bubble, why don't we share a cup of tea, at your leisure?
-    GachaponMansion1_2T: (player) (cry) I'm here on business.
-    GachaponMansion1_1K: (devious) Your majesty, why don't we discuss business over a cup of tea?
-    GachaponMansion1_2K: (player) (sad) I'm here on leisure.
-    GachaponMansion1_2G: (player) (proud) Quite a beautiful place you got here.
-    GachaponMansion1_3G: (proud) I know, right?
-    ShadyShop1_1: (notice) Hurry up and buy! The feds are after me!
-    ShadyShop1_2: (player) (doubtful) Do I know you from somewhere?
-    ShadyShop1_3: (nervous) Uh... no...
-    ShadyShop1_2K: (player) (doubtful) I'm literally not after you.
-    ShadyShop1_3K: (alarm) Really..?
-    ShadyShop1_1G: (notice) How'd a pretty lady such as yourself end up in a shady shop like this?
-    ShadyShop1_2G: (player) (money) So many rare powers all in one place! I had to check it out!
-    ShadyShop1_3G: (skip)
-    ShadyShop1_2T: (player) (doubtful) You're not fooling anyone with that disguise.
-    ShadyShop1_3T: (nervous) . . .
-    ShadyShop2_1: (alert) Psst. I'm selling rare goods over here, just don't make a fuss!
-    ShadyShop3_1: (alert) Looking for a power boost? You've come to the right place.
+    TBHub:
+    {
+      1: Dialogue.TBHub.1
+    }
+    BubblemancerHub:
+    {
+      1: Dialogue.BubblemancerHub.1
+    }
+    GachaponHub:
+    {
+      1: Dialogue.GachaponHub.1
+    }
+    KingOilHub:
+    {
+      1: Dialogue.KingOilHub.1
+    }
+    FizzyHub:
+    {
+      1: Dialogue.FizzyHub.1
+    }
+    GachaponShop1:
+    {
+      1: Welcome to my shop!
+      2: (player) (focused) I'm here for powers.
+      3: (proud) You've come to the right place!
+      Bubblemancer:
+      {
+        2: (player) (focused) It's urgent, I need powers to help with the invaders!
+        3: (devious) Don't think I'll give you a discount just 'cause you're saving the world.
+      }
+      Gachapon:
+      {
+        1: What brings a good looker like yourself to my establishment?
+        2: (player) (proud) For some quality wares, of course!
+      }
+      Fizzy:
+      {
+        2: (player) (wow) Wow you got some poppin' good stuff in here!
+        3: (proud) You've got a keen eye, kid!
+      }
+      ThoughtBubble:
+      {
+        1: Still need more powers?
+        2: (player) (serious) Obviously.
+        3: (skip)
+      }
+      KingOil:
+      {
+        1: (skeptical) Never thought I'd see you purchase from me!
+        2: (player) (sad) Consider it a sign of the times.
+        3: (skip)
+      }
+    }
+    GachaponShop2:
+    {
+      1: (proud) Supersale! 50% off, get your powers now!
+      2: (skip)
+      3: (player) (doubtful) These prices don't look any lower?
+      4: (skip)
+      5: (devious) There was a 100% markup before you got here.
+      ThoughtBubble:
+      {
+        3: (player) (mad) . . .
+        5: (devious) Yeah, I'm lying. Teehee!
+      }
+      Gachapon:
+      {
+        2: (devious) There was a 100% markup before you got here.
+        3: (player) (money) A discount after a markup! You know some great business practices!
+        5: (proud) You flatter me!
+      }
+      KingOil:
+      {
+        2: (devious) There was a 100% markup before you got here.
+        3: (player) (amused) You make me look like a saint.
+        5: (skip)
+      }
+    }
+    GachaponShop3:
+    {
+      1: (money) Got cash? Spend it all!
+      2: (skip)
+      ThoughtBubble:
+      {
+        2: (player) (eureka) I'll consider it.
+      }
+      KingOil:
+      {
+        2: (player) (puffed) We'd be here all day.
+      }
+    }
+    GachaponShop4:
+    {
+      1: (player) (dazed) How can you be at all these shops at once?
+      2: (devious) Don't question it!
+      3: (skip)
+      Fizzy:
+      {
+        1: (player) (grin) You must be fast, running between all these shops all day!
+        2: (devious)I use portals.
+        3: (player) (exasperated) PORTALS!?
+      }
+      ThoughtBubble:
+      {
+        1: (player) (eureka) Curious. How are you able run all these shops simultaneously?
+        2: (money) Franchising, of course!
+        3: (mad) (player) . . .
+      }
+      KingOil:
+      {
+        1: (player) (stove) How are you able run all these shops simultaneously?
+        2: (desuwa) Not telling you~! It's a trade secret~!
+      }
+      Gachapon:
+      {
+        1: (player) (proud) What's in stock?
+        2: (proud) High-quality wares, of course!
+      }
+    }
+    GachaponMansion1:
+    {
+      1: (proud) Welcome to my forest mansion! Make yourself at home!
+      2: (player) (focused) No time! There's invaders here!
+      3: (disappointed) A shame.
+      ThoughtBubble:
+      {
+        1: Thought Bubble, why don't we share a cup of tea, at your leisure?
+        2: (player) (cry) I'm here on business.
+      }
+      KingOil:
+      {
+        1: (devious) Your majesty, why don't we discuss business over a cup of tea?
+        2: (player) (sad) I'm here on leisure.
+      }
+      Gachapon:
+      {
+        2: (player) (proud) Quite a beautiful place you got here.
+        3: (proud) I know, right?
+      }
+    }
+    ShadyShop1:
+    {
+      1: (notice) Hurry up and buy! The feds are after me!
+      2: (player) (doubtful) Do I know you from somewhere?
+      3: (nervous) Uh... no...
+      KingOil:
+      {
+        2: (player) (doubtful) I'm literally not after you.
+        3: (alarm) Really..?
+      }
+      Gachapon:
+      {
+        1: (notice) How'd a pretty lady such as yourself end up in a shady shop like this?
+        2: (player) (money) So many rare powers all in one place! I had to check it out!
+        3: (skip)
+      }
+      ThoughtBubble:
+      {
+        2: (player) (doubtful) You're not fooling anyone with that disguise.
+        3: (nervous) . . .
+      }
+    }
+    ShadyShop2:
+    {
+      1: (alert) Psst. I'm selling rare goods over here, just don't make a fuss!
+    }
+    ShadyShop3:
+    {
+      1: (alert) Looking for a power boost? You've come to the right place.
+    }
   }
 }

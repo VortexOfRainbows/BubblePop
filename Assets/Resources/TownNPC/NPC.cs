@@ -6,15 +6,15 @@ public class NPC : Entity
 {
     public static Dictionary<NPCType, string> DialogueVariantPair = new()
     {
-        {NPCType.None, ""},
-        {NPCType.Bubblemancer, "B"},
-        {NPCType.ThoughtBubble, "T"},
-        {NPCType.Gachapon, "G"},
-        {NPCType.Fizzy, "F"},
-        {NPCType.OilKing, "K"},
-        {NPCType.Shady, "S"},
+        {NPCType.None, "None"},
+        {NPCType.Bubblemancer, "Bubblemancer"},
+        {NPCType.ThoughtBubble, "ThoughtBubble"},
+        {NPCType.Gachapon, "Gachapon"},
+        {NPCType.Fizzy, "Fizzy"},
+        {NPCType.OilKing, "KingOil"},
+        {NPCType.Shady, "ShadyGachapon"},
     };
-    public static string GetDialogueVariant(NPCType type) => DialogueVariantPair[type];
+    public static string GetDialogueCharacter(NPCType type) => DialogueVariantPair[type];
     public enum NPCType
     {
         None,
@@ -31,6 +31,11 @@ public class NPC : Entity
         GachaponShop,
         GachaponMansion,
         ShadyShop,
+        KingOilHub,
+        GachaponHub,
+        ThoughtBubbleHub,
+        FizzyHub,
+        BubblemancerHub,
     }
     public NPCType Type = NPCType.None;
     public DialogueType Dialogue = DialogueType.None;
@@ -138,9 +143,9 @@ public class NPC : Entity
         }
     }
     //It might be good to make a version of this with (string, NPCType, out string EXPRESSION) where expression could be determined in the hjson file!
-    public static DialogueController.DialogueEvent GetDialogueSegmentWithArguments(string segment, NPCType variant, NPCType Right = NPCType.None, string LeftExpression = null, string RightExpression = null)
+    public static DialogueController.DialogueEvent GetDialogueSegmentWithArguments(string chain, int passageNumber, NPCType variant, NPCType Right = NPCType.None, string LeftExpression = null, string RightExpression = null)
     {
-        string rawSegment = GetDialogueSegment(segment, variant);
+        string rawSegment = GetDialogueSegment(chain, passageNumber, variant);
         int argumentSectionEnd = rawSegment.LastIndexOf(')') + 1;
         string[] parts = rawSegment[..argumentSectionEnd].Split(' ');
         string expression = default;
@@ -164,11 +169,17 @@ public class NPC : Entity
             expression = playerTalking ? LeftExpression : RightExpression;
         return new(dialogue, playerTalking, variant, Right, playerTalking ? expression : LeftExpression, playerTalking ? RightExpression : expression);
     }
-    public static string GetDialogueSegment(string segment, NPCType variant) => Localization.TryGetVariant($"Dialogue.{segment}", GetDialogueVariant(variant));
+    public static string GetDialogueSegment(string segment, int passageNumber, NPCType variant)
+    {
+        string defaultSegment = $"Dialogue.{segment}.{passageNumber}";
+        string variantSegment = $"Dialogue.{segment}.{GetDialogueCharacter(variant)}.{passageNumber}";
+        return Localization.GetWithFallback(defaultSegment, variantSegment);
+    }
     public void StartDialogue()
     {
         HasOpenedDialogueAlready = true;
         NPCType p = Player.Instance.Body.DialogueType;
+        int n = 1;
         switch(Dialogue)
         {
             case DialogueType.GachaponShop:
@@ -176,42 +187,42 @@ public class NPC : Entity
                 if(rand == 0)
                 {
                     DialogueController.EnqueueDialogueChain(
-                        GetDialogueSegmentWithArguments("GachaponShop1_1", p, NPCType.Gachapon, "default", "default"),
-                        GetDialogueSegmentWithArguments("GachaponShop1_2", p),
-                        GetDialogueSegmentWithArguments("GachaponShop1_3", p)
+                        GetDialogueSegmentWithArguments("GachaponShop1", n++, p, NPCType.Gachapon, "default", "default"),
+                        GetDialogueSegmentWithArguments("GachaponShop1", n++, p),
+                        GetDialogueSegmentWithArguments("GachaponShop1", n++, p)
                         );
                 }
                 else if(rand == 1)
                 {
                     DialogueController.EnqueueDialogueChain(
-                        GetDialogueSegmentWithArguments("GachaponShop2_1", p, NPCType.Gachapon, "default", "default"),
-                        GetDialogueSegmentWithArguments("GachaponShop2_2", p),
-                        GetDialogueSegmentWithArguments("GachaponShop2_3", p),
-                        GetDialogueSegmentWithArguments("GachaponShop2_4", p),
-                        GetDialogueSegmentWithArguments("GachaponShop2_5", p)
+                        GetDialogueSegmentWithArguments("GachaponShop2", n++, p, NPCType.Gachapon, "default", "default"),
+                        GetDialogueSegmentWithArguments("GachaponShop2", n++, p),
+                        GetDialogueSegmentWithArguments("GachaponShop2", n++, p),
+                        GetDialogueSegmentWithArguments("GachaponShop2", n++, p),
+                        GetDialogueSegmentWithArguments("GachaponShop2", n++, p)
                         );
                 }
                 else if (rand == 2)
                 {
                     DialogueController.EnqueueDialogueChain(
-                        GetDialogueSegmentWithArguments("GachaponShop3_1", p, NPCType.Gachapon, "default", "default"),
-                        GetDialogueSegmentWithArguments("GachaponShop3_2", p)
+                        GetDialogueSegmentWithArguments("GachaponShop3", n++, p, NPCType.Gachapon, "default", "default"),
+                        GetDialogueSegmentWithArguments("GachaponShop3", n++, p)
                         );
                 }
                 else if (rand == 3)
                 {
                     DialogueController.EnqueueDialogueChain(
-                        GetDialogueSegmentWithArguments("GachaponShop4_1", p, NPCType.Gachapon, "default", "default"),
-                        GetDialogueSegmentWithArguments("GachaponShop4_2", p),
-                        GetDialogueSegmentWithArguments("GachaponShop4_3", p)
+                        GetDialogueSegmentWithArguments("GachaponShop4", n++, p, NPCType.Gachapon, "default", "default"),
+                        GetDialogueSegmentWithArguments("GachaponShop4", n++, p),
+                        GetDialogueSegmentWithArguments("GachaponShop4", n++, p)
                         );
                 }
                 break;
             case DialogueType.GachaponMansion:
                 DialogueController.EnqueueDialogueChain(
-                    GetDialogueSegmentWithArguments("GachaponMansion1_1", p, NPCType.Gachapon, "default", "default"),
-                    GetDialogueSegmentWithArguments("GachaponMansion1_2", p),
-                    GetDialogueSegmentWithArguments("GachaponMansion1_3", p)
+                    GetDialogueSegmentWithArguments("GachaponMansion1", n++, p, NPCType.Gachapon, "default", "default"),
+                    GetDialogueSegmentWithArguments("GachaponMansion1", n++, p),
+                    GetDialogueSegmentWithArguments("GachaponMansion1", n++, p)
                     );
                 break;
             case DialogueType.ShadyShop:
@@ -219,15 +230,40 @@ public class NPC : Entity
                 if(rand == 0)
                 {
                     DialogueController.EnqueueDialogueChain(
-                        GetDialogueSegmentWithArguments("ShadyShop1_1", p, NPCType.Shady, "default", "default"),
-                        GetDialogueSegmentWithArguments("ShadyShop1_2", p),
-                        GetDialogueSegmentWithArguments("ShadyShop1_3", p)
+                        GetDialogueSegmentWithArguments("ShadyShop1", n++, p, NPCType.Shady, "default", "default"),
+                        GetDialogueSegmentWithArguments("ShadyShop1", n++, p),
+                        GetDialogueSegmentWithArguments("ShadyShop1", n++, p)
                         );
                 }
                 else
                 {
-                    DialogueController.EnqueueDialogueChain(GetDialogueSegmentWithArguments(Utils.RandBool(2) ? "ShadyShop2_1" : "ShadyShop3_1", p, NPCType.Shady, "default", "default"));
+                    DialogueController.EnqueueDialogueChain(GetDialogueSegmentWithArguments(Utils.RandBool(2) ? "ShadyShop2" : "ShadyShop3", n++, p, NPCType.Shady, "default", "default"));
                 }
+                break;
+            case DialogueType.ThoughtBubbleHub:
+                DialogueController.EnqueueDialogueChain(
+                    GetDialogueSegmentWithArguments("TBHub", n++, p, NPCType.ThoughtBubble, "default", "default")
+                    );
+                break;
+            case DialogueType.KingOilHub:
+                DialogueController.EnqueueDialogueChain(
+                    GetDialogueSegmentWithArguments("KingOilHub", n++, p, NPCType.OilKing, "default", "default")
+                    );
+                break;
+            case DialogueType.FizzyHub:
+                DialogueController.EnqueueDialogueChain(
+                    GetDialogueSegmentWithArguments("FizzyHub", n++, p, NPCType.Fizzy, "default", "default")
+                    );
+                break;
+            case DialogueType.GachaponHub:
+                DialogueController.EnqueueDialogueChain(
+                    GetDialogueSegmentWithArguments("GachaponHub", n++, p, NPCType.Gachapon, "default", "default")
+                    );
+                break;
+            case DialogueType.BubblemancerHub:
+                DialogueController.EnqueueDialogueChain(
+                    GetDialogueSegmentWithArguments("BubblemancerHub", n++, p, NPCType.Bubblemancer, "default", "default")
+                    );
                 break;
         }
     }
