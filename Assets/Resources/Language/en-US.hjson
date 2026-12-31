@@ -1922,26 +1922,6 @@
   }
   Dialogue:
   {
-    TBHub:
-    {
-      1: Dialogue.TBHub.1
-    }
-    BubblemancerHub:
-    {
-      1: Dialogue.BubblemancerHub.1
-    }
-    GachaponHub:
-    {
-      1: Dialogue.GachaponHub.1
-    }
-    KingOilHub:
-    {
-      1: Dialogue.KingOilHub.1
-    }
-    FizzyHub:
-    {
-      1: Dialogue.FizzyHub.1
-    }
     GachaponShop1:
     {
       1: Welcome to my shop!
@@ -2091,6 +2071,46 @@
     ShadyShop3:
     {
       1: (alert) Looking for a power boost? You've come to the right place.
+    }
+    TBHub:
+    {
+      1: There are more locations that still need to be stabilized.
+      2: (eureka) I've prepared a teleporter to help you get into action.
+      3: (smile) You've got this, kid.
+      ThoughtBubble:
+      {
+        3: (serious) It's time to get to work.
+      }
+      KingOil:
+      {
+        3: (smile) Glad you're finally on our side.
+      }
+      Gachapon:
+      {
+        3: (cry) Of course, I'll compensate you fairly.
+      }
+    }
+    BubblemancerHub:
+    {
+      1: (confident) What do you think about my sheep? 
+      2: (starstruck) Aren't they the cutest?!
+    }
+    GachaponHub:
+    {
+      1: You've got a pretty cool farm out here!
+      2: (proud) It's not as awesome as my mansion, but that's okay.
+      3: (desuwa) Not everyone is as amazing as I!
+    }
+    KingOilHub:
+    {
+      1: I've prepared some training grounds for you.
+      2: (amused) Would you be interested in a Boss Rush?
+    }
+    FizzyHub:
+    {
+      1: (serious) Bro...
+      2: This place NEEDS a skatepark.
+      3: (grin) Your sheep are pretty cool, though!
     }
   }
 }

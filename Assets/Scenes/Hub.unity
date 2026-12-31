@@ -134,6 +134,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GachaponTown
       objectReference: {fileID: 0}
+    - target: {fileID: 1256371823627931884, guid: 020ea256667aa584aba0b669a80c3648, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2532931707597747353, guid: 020ea256667aa584aba0b669a80c3648, type: 3}
       propertyPath: Dialogue
       value: 1
@@ -385,7 +389,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3073002857559638217, guid: 5aa70733119c04e47a090e10049808a4, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 2000.0002
+      value: 2000.0001
       objectReference: {fileID: 0}
     - target: {fileID: 3253462896526281300, guid: 5aa70733119c04e47a090e10049808a4, type: 3}
       propertyPath: m_AnchorMax.y
@@ -706,7 +710,6 @@ Transform:
   - {fileID: 87970682}
   - {fileID: 1912213366}
   - {fileID: 718743593}
-  - {fileID: 2117218029}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &406022493
@@ -1203,7 +1206,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 406022492}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 445244214166816051, guid: a9ce47bdc7a7e5f43a2490a5a516bfae, type: 3}
       propertyPath: m_Name
@@ -1372,11 +1375,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7c211201a5085f642af80cd6d41e7fe1, type: 3}
---- !u!4 &2117218029 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8646479885160805761, guid: a9ce47bdc7a7e5f43a2490a5a516bfae, type: 3}
-  m_PrefabInstance: {fileID: 1570698186}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2143365877
 GameObject:
   m_ObjectHideFlags: 0
@@ -1419,3 +1417,4 @@ SceneRoots:
   - {fileID: 1148355494}
   - {fileID: 406022492}
   - {fileID: 34745977}
+  - {fileID: 1570698186}

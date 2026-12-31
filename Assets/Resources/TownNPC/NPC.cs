@@ -242,27 +242,36 @@ public class NPC : Entity
                 break;
             case DialogueType.ThoughtBubbleHub:
                 DialogueController.EnqueueDialogueChain(
-                    GetDialogueSegmentWithArguments("TBHub", n++, p, NPCType.ThoughtBubble, "default", "default")
+                    GetDialogueSegmentWithArguments("TBHub", n++, p, NPCType.ThoughtBubble, "default", "default"),
+                    GetDialogueSegmentWithArguments("TBHub", n++, p),
+                    GetDialogueSegmentWithArguments("TBHub", n++, p)
                     );
                 break;
             case DialogueType.KingOilHub:
                 DialogueController.EnqueueDialogueChain(
-                    GetDialogueSegmentWithArguments("KingOilHub", n++, p, NPCType.OilKing, "default", "default")
+                    GetDialogueSegmentWithArguments("KingOilHub", n++, p, NPCType.OilKing, "default", "default"),
+                    GetDialogueSegmentWithArguments("KingOilHub", n++, p)
+
                     );
                 break;
             case DialogueType.FizzyHub:
                 DialogueController.EnqueueDialogueChain(
-                    GetDialogueSegmentWithArguments("FizzyHub", n++, p, NPCType.Fizzy, "default", "default")
+                    GetDialogueSegmentWithArguments("FizzyHub", n++, p, NPCType.Fizzy, "default", "default"),
+                    GetDialogueSegmentWithArguments("FizzyHub", n++, p),
+                    GetDialogueSegmentWithArguments("FizzyHub", n++, p)
                     );
                 break;
             case DialogueType.GachaponHub:
                 DialogueController.EnqueueDialogueChain(
-                    GetDialogueSegmentWithArguments("GachaponHub", n++, p, NPCType.Gachapon, "default", "default")
+                    GetDialogueSegmentWithArguments("GachaponHub", n++, p, NPCType.Gachapon, "default", "default"),
+                    GetDialogueSegmentWithArguments("GachaponHub", n++, p),
+                    GetDialogueSegmentWithArguments("GachaponHub", n++, p)
                     );
                 break;
             case DialogueType.BubblemancerHub:
                 DialogueController.EnqueueDialogueChain(
-                    GetDialogueSegmentWithArguments("BubblemancerHub", n++, p, NPCType.Bubblemancer, "default", "default")
+                    GetDialogueSegmentWithArguments("BubblemancerHub", n++, p, NPCType.Bubblemancer, "default", "default"),
+                    GetDialogueSegmentWithArguments("BubblemancerHub", n++, p)
                     );
                 break;
         }
