@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class CharacterSelect : MonoBehaviour
@@ -117,14 +118,16 @@ public class CharacterSelect : MonoBehaviour
     public void OnUpdate()
     {
         Instance = this;
-        if(!HasLoaded && Player.Instance != null)
+        if (Player.Instance == null)
+            return;
+        if (!HasLoaded)
         {
             HasLoaded = true;
             LoadData();
             UpdateSelectedEquipmentBox(LastSelectedBody);
             InfoScreen.SetUIElement(Player.Instance.Body);
         }
-        if (!Main.FirstWaveStarted)
+        if (!Main.AllowGameworldInteractions())
         {
             visual.SetActive(true);
         }
@@ -133,6 +136,7 @@ public class CharacterSelect : MonoBehaviour
             if(visual.activeSelf)
             {
                 visual.SetActive(false);
+                SelectEquipUpdate();
                 SaveData();
                 Player.Instance.Body.SaveData();
             }
@@ -178,7 +182,6 @@ public class CharacterSelect : MonoBehaviour
             else
                 InfoHover.transform.LerpLocalScale(new Vector2(1.0f, 1.0f), lerpFactor);
         }
-        Rect canvasRect = myCanvas.pixelRect;
         if (selectMenuOpen)
         {
             prevPosition = HangerButton.transform.position;

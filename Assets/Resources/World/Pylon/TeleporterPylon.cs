@@ -6,6 +6,7 @@ public class TeleporterPylon : WarpPylon
 {
     public override void OnActivation()
     {
+        Main.LoadedFromHub = true;
         Main.CanvasManager.Play();
     }
 }

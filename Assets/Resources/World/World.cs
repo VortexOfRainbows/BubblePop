@@ -91,6 +91,8 @@ public partial class World : MonoBehaviour
     public static WorldGenLoader WorldLoader => WorldGenLoader.Instance;
     public void FirstInitialization()
     {
+        if (IsHubWorld)
+            Main.LoadedFromHub = false;
         OriginalNodeCount = nodes.Count;
         //TestColorProgRelations();
         m_Instance = this;
@@ -251,10 +253,7 @@ public partial class World : MonoBehaviour
         FinishedLoadingWorld = true;
         RunOnceFirstQuest = true;
     }
-    public void Start()
-    {
-        FirstInitialization();
-    }
+    public void Start() => FirstInitialization();
     private void ReplaceTransform(ref Transform original, Transform replacement)
     {
         Vector3 originalScale = original.localScale;
@@ -772,7 +771,7 @@ public partial class World : MonoBehaviour
             RunOnceFirstQuest = false;
             if(IsHubWorld)
             {
-                WaveMeter.Instance.AddQuest(new Quest.QuestData("Teleport to the destabilized area,", "Distance: 0", Quest.QuestType.Escape));
+                WaveMeter.Instance.AddQuest(new Quest.QuestData("Teleport to the unstable area,", "Distance: 0", Quest.QuestType.Escape));
             }
             else
             {

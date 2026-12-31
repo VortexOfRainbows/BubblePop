@@ -20,6 +20,12 @@ public partial class Main : MonoBehaviour
     public static bool GameFinishedLoading { get; private set; }
     public static int GameUpdateCount = 0;
     public static bool DebugCheats { get; set; } = false;
+    /// <summary>
+    /// Whether the game has loaded the hub but is not the hub scene. 
+    /// This is to make sure the character menu no longer appears outside the hub, but that it may still appear in other scenes when loaded manually in Unity (such as starting in a gameworld scene).
+    /// </summary>
+    public static bool LoadedFromHub { get; set; } = false; 
+    public static bool AllowGameworldInteractions() => FirstWaveStarted || LoadedFromHub;
     public static bool PlayerNearPylon => CurrentPylon != null && CurrentPylon.PlayersNearby && !CurrentPylon.Complete;
     public static Vector2 PylonPositon => CurrentPylon == null ? Player.Instance1Pos : CurrentPylon.transform.position;
     public static WavePylon CurrentPylon { get; private set; } = null;
