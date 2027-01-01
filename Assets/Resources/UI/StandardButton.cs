@@ -29,13 +29,14 @@ public class StandardButton : Button
         Resume = 3,
         ReturnToMenu = 4,
         Restart = 5,
-        //UnleashWave = 6,
+        ReturnToFarm = 6,
         Settings = 7,
         Quit = 8,
         DebugMenu = 9,
         CloseTutorial = 10,
         OpenCompendium = 11,
         ChangeAscensionLevel = 12,
+        DynamicReturnToHub = 13,
 
         CrucibleQuantityUp = 20,
         CrucibleQuantityDown = 21,
@@ -53,6 +54,13 @@ public class StandardButton : Button
         GraphicsSettings = 52,
         UIUndoButton = 100,
     }
+    public static void ReturnToHub()
+    {
+        if (World.Hub())
+            Main.CanvasManager.MainMenu();
+        else
+            Main.CanvasManager.PlayHub();
+    }
     public static Dictionary<ButtonDestinationType, UnityEngine.Events.UnityAction> ButtonActions;
     public static Dictionary<ButtonDestinationType, UnityEngine.Events.UnityAction> InitDict()
     {
@@ -63,13 +71,14 @@ public class StandardButton : Button
         ButtonToActionDict[ButtonDestinationType.Resume] = Main.CanvasManager.Resume;
         ButtonToActionDict[ButtonDestinationType.ReturnToMenu] = Main.CanvasManager.MainMenu;
         ButtonToActionDict[ButtonDestinationType.Restart] = Main.CanvasManager.Restart;
-        //ButtonToActionDict[ButtonDestinationType.UnleashWave] = Main.StartGame;
+        ButtonToActionDict[ButtonDestinationType.ReturnToFarm] = Main.CanvasManager.PlayHub;
         ButtonToActionDict[ButtonDestinationType.Settings] = Main.CanvasManager.ToggleSettings;
         ButtonToActionDict[ButtonDestinationType.Quit] = Main.CanvasManager.QuitGame;
         ButtonToActionDict[ButtonDestinationType.DebugMenu] = Main.CanvasManager.ToggleDebugMenu;
         ButtonToActionDict[ButtonDestinationType.CloseTutorial] = Main.CanvasManager.CloseMultiplayerMenu;
         ButtonToActionDict[ButtonDestinationType.OpenCompendium] = Compendium.StaticToggleActive;
         ButtonToActionDict[ButtonDestinationType.ChangeAscensionLevel] = IncrementAscensionLevel;
+        ButtonToActionDict[ButtonDestinationType.DynamicReturnToHub] = ReturnToHub;
 
 
         ButtonToActionDict[ButtonDestinationType.CrucibleQuantityUp] = PowerUpCheatUI.UpQuantity;
@@ -220,6 +229,9 @@ public class StandardButton : Button
             else if (DestinationType == ButtonDestinationType.Resume)
                 GetComponentInChildren<TextMeshProUGUI>().text = "Try Again";
         }
+        if (DestinationType == ButtonDestinationType.DynamicReturnToHub)
+            if (!World.Hub())
+                GetComponentInChildren<TextMeshProUGUI>().text = "Exit to Hub";
     }
 }
 

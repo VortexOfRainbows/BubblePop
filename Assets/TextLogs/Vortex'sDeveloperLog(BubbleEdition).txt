@@ -33,8 +33,7 @@ Need to do:
 8. Knight Bosses Balancing: you can typically amass ~45 powers before the boss (so make sure to take this into account for testing room)
 9. Add the Shadow Bird boss
 10. Special Visual Opacity should effect thunder bubbles
-11. Menu buttons from game world should navigate back to Hub/Farm, rather than main menu (only let hub/farm go to main menu)
-12. Hub world needs "boss rush"/"boss test" capability
+11. Hub world needs "boss rush"/"boss test" capability
 
 Multiplayer Task List:
 1. Controller support (for oil king ability), and in general...
@@ -67,6 +66,8 @@ Done:
 	2. Keys can now be picked up immediately in the Gameworld instead of after the first pylon
 	3. On-start powers now immediately give their starting yields
 4. When loading the Gameworld directly through unity, the old systems still work.
+5. Button navigation now leads through the hubworld first before going to main menu!
+6. Import new sfx assets (no implementation as of now)
 
 12/26/26 to 12/28/26
 1. Shop subnodes are actually removed, now (except for the Black Market and Single Pedestal)
