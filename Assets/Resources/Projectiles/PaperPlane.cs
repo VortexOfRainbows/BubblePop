@@ -114,6 +114,7 @@ public class LatentCharge : Projectile
     public override void Init()
     {
         ColorVar = Color.Lerp(Player.ProjectileColor, Data[1] == -1 ? Color.red : Color.blue, 0.5f);
+        ColorVar = ColorVar.WithAlphaMultiplied(PlayerData.SpecialVisualOpacity);
         SpriteRenderer.sprite = Main.TextureAssets.BubbleSmall;
         SpriteRendererGlow.sprite = Main.TextureAssets.Shadow;
         SpriteRenderer.color = Color.clear;

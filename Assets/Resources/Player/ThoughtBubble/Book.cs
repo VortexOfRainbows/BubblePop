@@ -151,7 +151,11 @@ public class Book : Weapon
             if (Open)
                 InClosingAnimation = true;
             OpeningAnimationTimer++;
-            float timeToOpenClose = 80f * (0.6f + 0.4f * Player.SecondaryAttackSpeedModifier);
+            float timeToOpenClose;
+            if (WantsOpen)
+                timeToOpenClose = 50 + 10 * Player.SecondaryAttackSpeedModifier;
+            else
+                timeToOpenClose = 48 + 24 * Player.SecondaryAttackSpeedModifier;
             float dir2 = Open ? -1 : 1;
             float percent = ClosingPercent = OpeningAnimationTimer / timeToOpenClose;
             float iPer = 1 - percent;

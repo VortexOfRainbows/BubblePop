@@ -220,6 +220,8 @@ public class ThunderLightSpearCaster : Projectile
             SpriteRendererGlow.color = new Color(1f, 0f, 0f, 0.5f);
         else
             SpriteRendererGlow.color = new Color(0.996f, 0.9765f, 0.2314f, 0.5f);
+        SpriteRendererGlow.color = SpriteRendererGlow.color.WithAlphaMultiplied(PlayerData.SpecialVisualOpacity);
+        SpriteRenderer.color = SpriteRenderer.color.WithAlphaMultiplied(PlayerData.SpecialVisualOpacity);
         Friendly = false;
         Hostile = false;
         transform.localScale *= 0.75f;
@@ -249,10 +251,10 @@ public class ThunderLightSpearCaster : Projectile
                     HasClosed = true;
                     if (MyTrail != null)
                     {
-                        MyTrail.Trail.startColor = MyTrail.Trail.startColor.WithAlpha(iPer * 0.9f);
+                        MyTrail.Trail.startColor = MyTrail.Trail.startColor.WithAlpha(iPer * 0.9f * PlayerData.SpecialVisualOpacity);
                         MyTrail.originalAlpha = iPer * 0.9f;
-                        SpriteRendererGlow.color = SpriteRendererGlow.color.WithAlpha(0.5f * iPer);
-                        SpriteRenderer.color = SpriteRenderer.color.WithAlpha(iPer);
+                        SpriteRendererGlow.color = SpriteRendererGlow.color.WithAlpha(0.5f * iPer * PlayerData.SpecialVisualOpacity);
+                        SpriteRenderer.color = SpriteRenderer.color.WithAlpha(iPer * PlayerData.SpecialVisualOpacity);
                     }
                 }
             }
@@ -269,7 +271,7 @@ public class ThunderLightSpearCaster : Projectile
             {
                 float rangeBonus = Data[2];
                 Vector2 shootFromPos = SpriteRendererGlow.transform.position;
-                if (Bulb.LaunchSpear(shootFromPos, out Vector2 norm, new(), PlayerOwner, PlayerOwner.LightChainReact, bonusRange: 3 + total * 0.5f + rangeBonus, 0f, Damage))
+                if (Bulb.LaunchSpear(shootFromPos, out _, new(), PlayerOwner, PlayerOwner.LightChainReact, bonusRange: 3 + total * 0.5f + rangeBonus, 0f, Damage))
                     HasShot = true;
                 timer -= speed;
             }

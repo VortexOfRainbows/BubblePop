@@ -329,6 +329,7 @@ public class ThunderBubble : Projectile
                 North = false;
             }
         }
+        ColorVar = ColorVar.WithAlphaMultiplied(PlayerData.SpecialVisualOpacity);
         SpriteRenderer.color = ColorVar.WithAlphaMultiplied(0.3f);
         SpriteRenderer.sprite = Main.TextureAssets.BubbleSmall;
         SpriteRendererGlow.sprite = Main.TextureAssets.Shadow;
@@ -449,7 +450,7 @@ public class ThunderBubble : Projectile
             {
                 Vector2 norm = velo.normalized;
                 Vector2 targetPos = Recalled ? PlayerOwner.Weapon.transform.position : (Vector2)transform.position - 2.5f * transform.localScale.x * norm;
-                ParticleManager.SummonLightningPylon2(transform.position, targetPos, ColorVar, 0.15f);
+                ParticleManager.SummonLightningPylon2(transform.position, targetPos, ColorVar, 0.15f, whiteMult: PlayerData.SpecialVisualOpacity);
             }
         }
         RB.velocity = velo;
@@ -487,7 +488,7 @@ public class ThunderBubble : Projectile
                 ParticleManager.NewParticle((Vector2)transform.position, transform.localScale.x * 2.3f, Vector2.zero, 0.4f, 0.4f, 2,
                     SpriteRendererGlow.color.WithAlphaMultiplied(.6f));
             }
-            ParticleManager.SummonLightningPylon2(transform.position, PlayerOwner.Weapon.transform.position, ColorVar * 0.66f, 0.33f, 0.66f);
+            ParticleManager.SummonLightningPylon2(transform.position, PlayerOwner.Weapon.transform.position, ColorVar * 0.66f, 0.33f, 0.66f * PlayerData.SpecialVisualOpacity);
             if (PlayerOwner.EchoBubbles > 0)
                 NewProjectile<LatentCharge>(transform.position, Vector2.zero, 0, PlayerOwner, PlayerOwner.EchoBubbles, North ? 1 : -1, -1);
         }
@@ -527,7 +528,7 @@ public class ThunderBubble : Projectile
     {
         float recalled = Recalled ? 0.8f : 1.2f;
         AudioManager.PlaySound(SoundID.ElectricZap, target.transform.position, 0.2f, recalled);
-        ParticleManager.SummonLightningPylon2(transform.position, target.transform.position, ColorVar, 0.6f);
+        ParticleManager.SummonLightningPylon2(transform.position, target.transform.position, ColorVar, 0.6f, whiteMult: PlayerData.SpecialVisualOpacity);
     }
 }
 public class ThoughtBubbleThunderAura : Projectile
