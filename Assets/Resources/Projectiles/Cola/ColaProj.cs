@@ -49,7 +49,7 @@ public class ColaProj : Projectile
 
         float dist = startPos.Distance(Destination);
         float timeNeeded = SpeedLockContribution + dist / speed;
-        float percent = timer / 100f;
+        float percent = timer / 90f;
         timer += speedMult / timeNeeded;
         if (percent > 1)
         {
@@ -67,7 +67,7 @@ public class ColaProj : Projectile
     }
     public void DoShadow()
     {
-        float percent = timer / 100f;
+        float percent = timer / 90f;
         float sin = Mathf.Sin(percent * Mathf.PI);
         Vector3 drawPos = Vector2.Lerp(playerStartPos, Destination, percent);
         drawPos.y -= 0.5f;

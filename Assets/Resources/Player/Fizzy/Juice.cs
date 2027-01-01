@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Juice : Cola
 {
@@ -11,8 +12,8 @@ public class Juice : Cola
         description.RequestAbilitySlots(Ability.ID.Primary, Ability.ID.Secondary, Ability.ID.Passive);
     }
     protected override UnlockCondition UnlockCondition => UnlockCondition.Get<FizzyThirdDay>();
-    protected override int AttackRate => 25;
-    protected override float RightAttackSpeed => base.RightAttackSpeed - 10;
+    protected override int AttackRate => base.AttackRate + 15;
+    protected override float RightAttackSpeed => base.RightAttackSpeed - 5;
     public override int GetRarity()
     {
         return 5;

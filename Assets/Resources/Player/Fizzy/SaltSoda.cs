@@ -22,7 +22,7 @@ public class SaltSoda : Cola
         base.EquipUpdate();
         Player.ChoiceOnHeal += 1;
     }
-    protected override int AttackRate => 12;
+    protected override int AttackRate => base.AttackRate + 2;
     protected override float AttackCooldown => base.AttackCooldown - 10;
     public override int GetRarity()
     {

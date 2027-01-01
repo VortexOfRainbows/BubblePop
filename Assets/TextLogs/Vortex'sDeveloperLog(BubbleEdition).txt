@@ -60,6 +60,23 @@ Done:
 	2. Close speed (Max, Min): (80, 32) -> (72, 24)
 	3. Open speed (Max, Min): (80, 32) -> (60, 10)
 	4. Overall (Max, Min): (160, 64) -> (132, 34)
+3. Soda Weapons
+	X. All of these have a hard cap to their burst cooldown. They can't be removed completely as that would destroy the purpose of being burst weapons.
+	Y. However, they feel sluggish and worse than the Bubblewand/Gun in the current form. 
+	Z. As such, all soda weapons now are faster (the attack speed algorithm has also been slightly modified here and should feel far more impactful):
+	1. Cola (Burst Rate, Cooldown Max, Cooldown Min): (10, 60, 30) -> (9, 50, 20) 
+	2. Salt: (12, 50, 20) -> (11, 40, 10) 
+	3. Focus: (8, 65, 35) -> (7, 55, 25)  
+	4. Hill: (30, 80, 40) -> (27, 80, 32) 
+	5. Juice: (25, 50, 20) -> (24, 45, 15) 
+	6. Since cooldown is shared between left/right click, this also means throw recovery will be faster on average
+	7. Additionally, right click windup speed is now faster for all of them
+		1. Cola, Salt, Focus (Max, Min): (120, 50) -> (100, 40)
+		2. Hill: (140, 70) -> (120, 60)
+		3. Juice: (115, 45) -> (95, 35)
+	8. Right click also travels through the air faster: base speed 100 -> 90
+4. New node: PlacidLake (Wes)
+
 
 12/28/26 to 12/31/26
 1. WIP getting the hubworld to generate properly!

@@ -14,8 +14,8 @@ public class HillSoda : Cola
         description.RequestAbilitySlots(Ability.ID.Primary, Ability.ID.Secondary, Ability.ID.Passive);
     }
     protected override UnlockCondition UnlockCondition => UnlockCondition.Get<FizzyStuffed>();
-    protected override int AttackRate => 30;
-    protected override float AttackCooldown => Mathf.Max(40, 83f - Player.AttackSpeedModifier * 3);
+    protected override int AttackRate => base.AttackRate * 3;
+    protected override float AttackCooldown => base.AttackCooldown * 1.6f;
     protected override float RightAttackSpeed => base.RightAttackSpeed + 20;
     public override int GetRarity()
     {

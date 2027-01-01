@@ -42,8 +42,8 @@ public class Cola : Weapon
     {
         transform.localScale = Vector3.zero;
     }
-    protected virtual float AttackCooldown => Mathf.Max(30, 62f - Player.AttackSpeedModifier * 2);
-    protected virtual float RightAttackSpeed => 70 + Player.SecondaryAttackSpeedModifier * 50;
+    protected virtual float AttackCooldown => 30 / Player.AttackSpeedModifier + 20;
+    protected virtual float RightAttackSpeed => 60 + Player.SecondaryAttackSpeedModifier * 40;
     public override void StartAttack(bool alternate)
     {
         if (AttackLeft < -AttackCooldown && AttackRight < -AttackCooldown)
@@ -64,7 +64,7 @@ public class Cola : Weapon
     }
     public Vector2 recoil = Vector2.zero;
     public float bonusPointDirOffset = 0;
-    protected virtual int AttackRate => 10;
+    protected virtual int AttackRate => 9;
     protected virtual float SpreadDegrees => 180;
     private void WandUpdate()
     {
@@ -132,7 +132,7 @@ public class Cola : Weapon
         if (AttackRight > 0)
         {
             if (AttackRight == RightAttackSpeed)
-                AudioManager.PlaySound(SoundID.ChargePoint, transform.position, 0.75f, 0.75f * RightAttackSpeed / 120f, 0);
+                AudioManager.PlaySound(SoundID.ChargePoint, transform.position, 0.75f, 0.75f * RightAttackSpeed / 100f, 0);
             float percent = 1 - AttackRight / RightAttackSpeed;
             float firstPercent = Mathf.Min(percent * 2, 1);
             float secondPercent = Mathf.Clamp(percent * 1.5f - 0.5f, 0, 1);

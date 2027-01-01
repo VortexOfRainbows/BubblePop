@@ -18,7 +18,7 @@ public class FocusFizzSoda : Cola
         base.EquipUpdate();
         Player.SecondaryAttackSpeedModifier += 0.1f;
     }
-    protected override int AttackRate => 8;
+    protected override int AttackRate => base.AttackRate - 2;
     protected override float AttackCooldown => base.AttackCooldown + 5;
     protected override float SpreadDegrees => 45;
     public override void OnStartWith()
